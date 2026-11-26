@@ -1,0 +1,26 @@
+# Initial candidate values (Table 8). The full grids are large; narrow them on the command line.
+# FALCON on multivariate data: add algorithm.design=multivariate (p is then ignored).
+
+set:
+  alpha_list: [1e-7, 1e-6, 1e-5, 1e-4, 1e-3, 1e-2, 1e-1]
+  lambda_list: [0.1, 0.3, 0.5, 0.8, 1, 2, 5]
+  eta_list: [0.1, 0.2, 0.5, 1, 1.5]
+  gamma_list: [1e-6, 1e-5, 1e-4, 1e-3, 1e-2, 1e-1, 1]
+
+flh:
+  alpha_list: [0.05, 0.1, 0.3, 0.5, 0.7, 0.9, 1, 2, 5]
+  lambda_list: [0.1, 0.3, 0.5, 0.8, 1, 2, 5]
+  eta_list: [0.1, 0.2, 0.5, 1, 1.5]
+  gamma_list: [1e-6, 1e-5, 1e-4, 1e-3, 1e-2, 1e-1, 1]
+
+falcon:
+  p_list: [1, 2, 3, 5, 7]
+  beta_list: [0.1, 0.4, 0.5, 1, 1.5, 2, 5, 8, 10]
+
+kliep:
+  window_size_list: [20, 30, 50]
+  sigma_list: [0.05, 0.1, 0.5, 0.8, 1, 1.5, 2, 2.5, 3, 4, 5, 6, 7, 10]
+
+mstat:
+  window_size_list: [20, 30, 50]
+  sigma_list: [0.05, 0.1, 0.5, 0.8, 1, 1.5, 2, 2.5, 3, 4, 5, 6, 7, 10]

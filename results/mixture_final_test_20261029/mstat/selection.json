@@ -1,0 +1,192 @@
+{
+  "name": "MSTAT",
+  "validation_file": "results/mixture_mstat_search_3/mstat_degree0_seed20261016/validation.json",
+  "candidate": {
+    "candidate_id": 16,
+    "parameters": {
+      "window_size": 64,
+      "sigma": 0.35
+    },
+    "algorithm": {
+      "_target_": "algorithms.m_statistic.Mstatistic",
+      "window_size": 64,
+      "sigma": 0.35
+    },
+    "eligible": true,
+    "FA": 0,
+    "ND": 0,
+    "detections": 10,
+    "DD_mean": 41.4,
+    "DD_std": 16.889049706836676,
+    "threshold": 4.664404655664767,
+    "calibration_maxima": [
+      1.8071943799241,
+      1.6666611870087387,
+      1.424395478408976,
+      3.3188758992763394,
+      1.4666730819526501,
+      1.766279509734529,
+      3.0727049503007895,
+      3.9119412355847043,
+      4.664404655664767,
+      2.8371637883412704
+    ],
+    "validation_runs": [
+      {
+        "run": 0,
+        "alarm_time": 169,
+        "outcome": "detected",
+        "delay": 19
+      },
+      {
+        "run": 1,
+        "alarm_time": 212,
+        "outcome": "detected",
+        "delay": 62
+      },
+      {
+        "run": 2,
+        "alarm_time": 187,
+        "outcome": "detected",
+        "delay": 37
+      },
+      {
+        "run": 3,
+        "alarm_time": 216,
+        "outcome": "detected",
+        "delay": 66
+      },
+      {
+        "run": 4,
+        "alarm_time": 206,
+        "outcome": "detected",
+        "delay": 56
+      },
+      {
+        "run": 5,
+        "alarm_time": 198,
+        "outcome": "detected",
+        "delay": 48
+      },
+      {
+        "run": 6,
+        "alarm_time": 201,
+        "outcome": "detected",
+        "delay": 51
+      },
+      {
+        "run": 7,
+        "alarm_time": 166,
+        "outcome": "detected",
+        "delay": 16
+      },
+      {
+        "run": 8,
+        "alarm_time": 183,
+        "outcome": "detected",
+        "delay": 33
+      },
+      {
+        "run": 9,
+        "alarm_time": 176,
+        "outcome": "detected",
+        "delay": 26
+      }
+    ],
+    "status": "ok",
+    "statistic_paths": [
+      {
+        "run": 0,
+        "before_change": 0.9433188044061298,
+        "prechange_min": 0.0,
+        "prechange_max": 0.9433188044061298,
+        "postchange_max": 8.359361725149025
+      },
+      {
+        "run": 1,
+        "before_change": 1.1349012345462421,
+        "prechange_min": 0.0,
+        "prechange_max": 2.076345524576948,
+        "postchange_max": 8.066144876446748
+      },
+      {
+        "run": 2,
+        "before_change": 2.056616835468281,
+        "prechange_min": 0.0,
+        "prechange_max": 4.570049042973524,
+        "postchange_max": 8.732954090915154
+      },
+      {
+        "run": 3,
+        "before_change": 1.0127242441053752,
+        "prechange_min": 0.0,
+        "prechange_max": 3.322580192019249,
+        "postchange_max": 9.590018236835578
+      },
+      {
+        "run": 4,
+        "before_change": 1.1142195299142217,
+        "prechange_min": 0.0,
+        "prechange_max": 1.7787583557817988,
+        "postchange_max": 5.10176748127161
+      },
+      {
+        "run": 5,
+        "before_change": 1.107208634608342,
+        "prechange_min": 0.0,
+        "prechange_max": 3.2712680057301573,
+        "postchange_max": 6.394167837525085
+      },
+      {
+        "run": 6,
+        "before_change": 0.8920465904792422,
+        "prechange_min": 0.0,
+        "prechange_max": 1.2750125085149018,
+        "postchange_max": 7.865910111627931
+      },
+      {
+        "run": 7,
+        "before_change": 1.007495429071143,
+        "prechange_min": 0.0,
+        "prechange_max": 1.007495429071143,
+        "postchange_max": 11.62960107985233
+      },
+      {
+        "run": 8,
+        "before_change": 1.6580135332685708,
+        "prechange_min": 0.0,
+        "prechange_max": 1.9175335436026617,
+        "postchange_max": 13.137639082861837
+      },
+      {
+        "run": 9,
+        "before_change": 0.8682975330087895,
+        "prechange_min": 0.0,
+        "prechange_max": 1.4811434468972307,
+        "postchange_max": 17.836029683509405
+      }
+    ]
+  },
+  "source_fingerprints": {
+    "algorithms/m_statistic.py": "a05878342d858bce2513cbf702f1c883af8692353bdaa6b32ef667c43f7912b9",
+    "datasets/mixture.py": "a808fea700437f871f8cd51874a086d00b4b43ea410d2afd3cad37f450f6bb81",
+    "mixture_runner.py": "4b2ca302365586916af8cb13b6547084b71dc433500ba7f09765f82146acd9d1"
+  },
+  "validation_sha256": "92e94436e4ab5c15ae3b897f48da3b7bf5cfe4db42c30ac61f3f2dc86365b4b4",
+  "test_data": {
+    "_target_": "datasets.mixture.SymmetricGaussianMixture",
+    "a_pre": 0.5,
+    "a_post": 0.9,
+    "seed": 20261016,
+    "runs": 10,
+    "calibration_runs": 10,
+    "calibration_size": 150,
+    "size": 300,
+    "cps": 150,
+    "dim": 1,
+    "part": "test"
+  },
+  "test_bank_sha256": "ac5cf4c299f8c2b578e9d5657934314b6dc90a20507708b869ca8877c1e87760",
+  "allow_ineligible": false,
+  "evaluation_source_sha256": "f88093db89b1bec5e5b4eb6cc94b1a757f524a950cd5a5446fbe4d379b8691fd"
+}

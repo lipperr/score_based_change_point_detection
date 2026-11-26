@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+.idea/
+.vscode/
+.venv/
+venv/
+outputs/
+
+# Large hyperparameter-search output, kept locally
+/results/mixture_*
+!/results/mixture_final_test_20261029/
+!/results/mixture__set_degree2_0/
+data/CENSREC/*.wav

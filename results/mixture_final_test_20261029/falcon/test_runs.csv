@@ -1,0 +1,11 @@
+run,alarm_time,outcome,delay
+0,250,detected,100
+1,242,detected,92
+2,206,detected,56
+3,210,detected,60
+4,221,detected,71
+5,199,detected,49
+6,189,detected,39
+7,192,detected,42
+8,194,detected,44
+9,185,detected,35

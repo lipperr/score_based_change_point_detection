@@ -1,83 +1,101 @@
+"""Calibrate thresholds or evaluate one method on one data set.
+
+runner.mode=stationary   writes the calibrated threshold of every configuration;
+runner.mode=changepoint  evaluates on data.part=val or data.part=test.
+"""
+
 import hydra
 from hydra.utils import instantiate
-from omegaconf import DictConfig
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import numpy as np
 import pandas as pd
-from pathlib import Path
 
-from utils import generate_filenames, get_algorithm_name
+from run_procedure import run_changepoint, tune_threshold
+from utils import (LABELS, candidate_configs, dataset_label, find_threshold, load_thresholds,
+                   method_name, output_directory)
 
-ROOT_PATH = Path(__file__).absolute().resolve().parent
-
-
-from test_functions import test_ew, test_falcon, test_kliep_mstat
+RESULT_COLUMNS = ["threshold", "detected", "FA", "ND", "DD_mean", "DD_std"]
 
 
-def get_test_function(alg):
+def calibrate(candidates, dataset):
+    rows = []
+    for parameters, algorithm in candidates:
+        try:
+            threshold = tune_threshold(algorithm, dataset.get_data_stat())
+        except (FloatingPointError, np.linalg.LinAlgError) as error:
+            print(f"Calibration failed for {parameters}: {error}")
+            threshold = np.nan
+        rows.append({**parameters, "threshold": threshold})
+        print(rows[-1], flush=True)
+    return rows
+
+
+def evaluate(candidates, dataset, thresholds):
+    """``thresholds`` holds one value per candidate, in the same order.
+
+    Returns the result rows and the statistics of the successful rows by row number.
     """
-    Maps algorithm instances to their corresponding test functions.
-    
-    Args:
-        alg: Algorithm instance
-        
-    Returns:
-        Test function corresponding to the algorithm
-    """
-    alg_class_name = alg.__class__.__name__
-    
-    if alg_class_name in ["FS", "FLH"]:
-        return test_ew
-    elif alg_class_name == "FALCON":
-        return test_falcon
-    elif alg_class_name in ["KLIEP", "Mstatistic"]:
-        return test_kliep_mstat
-    else:
-        raise ValueError(f"Unknown algorithm class: {alg_class_name}. "
-                        f"Supported algorithms: FS, FLH, FALCON, KLIEP, Mstatistic")
+    rows, paths = [], {}
+    for (parameters, algorithm), threshold in zip(candidates, thresholds):
+        row = {**parameters, **dict.fromkeys(RESULT_COLUMNS), "threshold": threshold}
+        if np.isfinite(threshold):
+            try:
+                statistics, summary = run_changepoint(algorithm, dataset, threshold)
+                row.update(summary)
+                paths[len(rows) + 1] = np.concatenate(statistics)
+            except (FloatingPointError, np.linalg.LinAlgError) as error:
+                print(f"Evaluation failed for {parameters}: {error}")
+        rows.append(row)
+        print(row, flush=True)
+    return rows, paths
+
+
+def plot_statistics(paths, dataset, title, filename):
+    fig, ax = plt.subplots(figsize=(10, 5))
+    for number, path in paths.items():
+        ax.plot(np.arange(1, len(path) + 1), path, label=f"row {number}")
+    for cp in dataset.get_cps_plot():
+        ax.axvline(cp + 0.5, color="black", ls=":")
+    ax.set(title=title, xlabel="Time", ylabel="Test statistic")
+    if 0 < len(paths) <= 12:
+        ax.legend()
+    fig.tight_layout()
+    fig.savefig(filename)
+    plt.close(fig)
+
 
 @hydra.main(version_base=None, config_path="configs", config_name="run")
-def main(config: DictConfig):
+def main(config):
     mode = config.runner.mode
+    if mode not in ("stationary", "changepoint"):
+        raise ValueError("runner.mode must be 'stationary' or 'changepoint'")
+    if config.data.part not in ("val", "test"):
+        raise ValueError("data.part must be 'val' or 'test'")
+    method = method_name(config.algorithm)
+    candidates = list(candidate_configs(config.algorithm, config.kwargs))
     dataset = instantiate(config.data)
-    alg = instantiate(config.algorithm)
+    directory, label = output_directory(config), dataset_label(config)
 
-    test_func = get_test_function(alg)
-    
-    dataset_name = config.runner.dataset_name
-    custom_names = None
-    if hasattr(config.runner, 'output_names'):
-        custom_names = config.runner.output_names
-    
-    
-    filenames = generate_filenames(alg, dataset_name, mode, 
-                                   config.runner.save_path, custom_names)
-    
-    
-    kwargs = config.kwargs if hasattr(config, 'kwargs') else {}
-    alg_name = get_algorithm_name(alg)
-    if alg_name in kwargs:
-        kwargs = dict(kwargs[alg_name])
+    if mode == "stationary":
+        rows = calibrate(candidates, dataset)
     else:
-        kwargs = {}
+        label = f"{label}_{config.data.part}"
+        path = config.runner.thresholds_csv_path
+        if path:
+            table = load_thresholds(path, method)
+            thresholds = [find_threshold(table, parameters) for parameters, _ in candidates]
+        else:
+            thresholds = [row["threshold"] for row in calibrate(candidates, dataset)]
+        rows, paths = evaluate(candidates, dataset, thresholds)
+        plot_statistics(paths, dataset, f"{LABELS[method]}, {label}",
+                        directory / f"{mode}_{method}_{label}.png")
 
-    kwargs["dataset_name"] = dataset_name
-    if hasattr(config.runner, 'thresholds_csv_path'):
-        kwargs['thresholds_csv_path'] = config.runner.thresholds_csv_path
-
-    if hasattr(config.runner, 'threshold_scaling_path'):
-        kwargs['threshold_scaling_path'] = config.runner.threshold_scaling_path
-
-    if mode == "changepoint":
-        kwargs['plot_path'] = filenames['plot']
-    
-    
-    results = test_func(alg, mode, dataset, **kwargs)
-    results = pd.DataFrame(results)
-    results.to_csv(filenames['csv'], index=False)
-    
-    print(f"Results saved to: {filenames['csv']}")
-    if mode == "changepoint":
-        print(f"Plot saved to: {filenames['plot']}")
+    filename = directory / f"{mode}_{method}_{label}_ths.csv"
+    pd.DataFrame(rows).to_csv(filename, index=False)
+    print(f"Results saved to: {filename}")
 
 
-if __name__ == "__main__": 
+if __name__ == "__main__":
     main()

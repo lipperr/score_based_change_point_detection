@@ -1,0 +1,26 @@
+# CENSREC-1-C, clean: configurations selected in the paper.
+
+set:
+  alpha_list: [1e-5]
+  lambda_list: [0.3]
+  eta_list: [0.1]
+  gamma_list: [0.01]
+
+flh:
+  alpha_list: [0.1]
+  lambda_list: [0.3]
+  eta_list: [0.1]
+  gamma_list: [1e-3]
+
+falcon:
+  p_list: [3]
+  beta_list: [0.5]
+
+kliep:
+  window_size_list: [50]
+  sigma_list: [0.9]
+
+mstat:
+  # Table 5 prints b = 0.25; the printed delay comes from b = 0.2
+  window_size_list: [50]
+  sigma_list: [0.2]

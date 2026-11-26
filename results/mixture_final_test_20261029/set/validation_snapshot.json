@@ -1,0 +1,678 @@
+{
+  "data": {
+    "_target_": "datasets.mixture.SymmetricGaussianMixture",
+    "a_pre": 0.5,
+    "a_post": 0.9,
+    "seed": 20261016,
+    "runs": 10,
+    "calibration_runs": 10,
+    "calibration_size": 150,
+    "size": 300,
+    "cps": 150,
+    "dim": 1,
+    "part": "val"
+  },
+  "numpy_version": "2.4.4",
+  "source_fingerprints": {
+    "algorithms/ew.py": "938011112b7c23981fe0e7ce1836ad1fab2915ba924ac36a46b0c8744657a9f0",
+    "algorithms/fs.py": "8da07ac357928f9192718eb426f25e84373f5ba69d22a8f8ad461194dbeeb368",
+    "datasets/mixture.py": "a808fea700437f871f8cd51874a086d00b4b43ea410d2afd3cad37f450f6bb81",
+    "mixture_runner.py": "51840d7057338f89f6a443a0019cdfaa9c4f68b20f8b6bedf8c48649ca6bda34"
+  },
+  "candidates": [
+    {
+      "candidate_id": 0,
+      "parameters": {
+        "alpha": 1e-05,
+        "lambda": 0.5,
+        "eta": 0.275,
+        "gamma": 1.5
+      },
+      "algorithm": {
+        "_target_": "algorithms.fs.FS",
+        "alpha": 1e-05,
+        "ew_params": {
+          "xdim": 1,
+          "lambda_": 0.5,
+          "eta": 0.275,
+          "gamma": 1.5,
+          "basis": {
+            "_target_": "algorithms.ew.PolyBasis",
+            "degree": 4,
+            "xdim": 1,
+            "include_cross": false
+          },
+          "reference_score": false,
+          "eta_type": "const"
+        }
+      },
+      "eligible": false,
+      "FA": 1,
+      "ND": 0,
+      "detections": 9,
+      "DD_mean": 33.888888888888886,
+      "DD_std": 8.130114724411875,
+      "threshold": 0.026319666171104927,
+      "calibration_maxima": [
+        0.0019764634141754556,
+        0.002802501446979022,
+        0.0006146193809142275,
+        0.004214532569193352,
+        0.026319666171104927,
+        0.018500637813048115,
+        0.0024639132445400946,
+        0.0027434349854971174,
+        0.024476884589887504,
+        0.0009865235513144555
+      ],
+      "validation_runs": [
+        {
+          "run": 0,
+          "alarm_time": 177,
+          "outcome": "detected",
+          "delay": 27
+        },
+        {
+          "run": 1,
+          "alarm_time": 182,
+          "outcome": "detected",
+          "delay": 32
+        },
+        {
+          "run": 2,
+          "alarm_time": 172,
+          "outcome": "detected",
+          "delay": 22
+        },
+        {
+          "run": 3,
+          "alarm_time": 196,
+          "outcome": "detected",
+          "delay": 46
+        },
+        {
+          "run": 4,
+          "alarm_time": 194,
+          "outcome": "detected",
+          "delay": 44
+        },
+        {
+          "run": 5,
+          "alarm_time": 173,
+          "outcome": "detected",
+          "delay": 23
+        },
+        {
+          "run": 6,
+          "alarm_time": 186,
+          "outcome": "detected",
+          "delay": 36
+        },
+        {
+          "run": 7,
+          "alarm_time": 189,
+          "outcome": "detected",
+          "delay": 39
+        },
+        {
+          "run": 8,
+          "alarm_time": 186,
+          "outcome": "detected",
+          "delay": 36
+        },
+        {
+          "run": 9,
+          "alarm_time": 20,
+          "outcome": "false_alarm",
+          "delay": null
+        }
+      ],
+      "status": "ok"
+    },
+    {
+      "candidate_id": 1,
+      "parameters": {
+        "alpha": 1e-05,
+        "lambda": 0.75,
+        "eta": 0.275,
+        "gamma": 1.5
+      },
+      "algorithm": {
+        "_target_": "algorithms.fs.FS",
+        "alpha": 1e-05,
+        "ew_params": {
+          "xdim": 1,
+          "lambda_": 0.75,
+          "eta": 0.275,
+          "gamma": 1.5,
+          "basis": {
+            "_target_": "algorithms.ew.PolyBasis",
+            "degree": 4,
+            "xdim": 1,
+            "include_cross": false
+          },
+          "reference_score": false,
+          "eta_type": "const"
+        }
+      },
+      "eligible": false,
+      "FA": 1,
+      "ND": 0,
+      "detections": 9,
+      "DD_mean": 31.0,
+      "DD_std": 8.082903768654761,
+      "threshold": 0.04331219170364875,
+      "calibration_maxima": [
+        0.0023137651546285554,
+        0.0037107850535065268,
+        0.0009619568024561431,
+        0.00448320962867399,
+        0.04331219170364875,
+        0.026818452579966845,
+        0.002577405576204228,
+        0.0026028138265008494,
+        0.03100136208041704,
+        0.0009258173149442328
+      ],
+      "validation_runs": [
+        {
+          "run": 0,
+          "alarm_time": 178,
+          "outcome": "detected",
+          "delay": 28
+        },
+        {
+          "run": 1,
+          "alarm_time": 172,
+          "outcome": "detected",
+          "delay": 22
+        },
+        {
+          "run": 2,
+          "alarm_time": 171,
+          "outcome": "detected",
+          "delay": 21
+        },
+        {
+          "run": 3,
+          "alarm_time": 196,
+          "outcome": "detected",
+          "delay": 46
+        },
+        {
+          "run": 4,
+          "alarm_time": 179,
+          "outcome": "detected",
+          "delay": 29
+        },
+        {
+          "run": 5,
+          "alarm_time": 173,
+          "outcome": "detected",
+          "delay": 23
+        },
+        {
+          "run": 6,
+          "alarm_time": 185,
+          "outcome": "detected",
+          "delay": 35
+        },
+        {
+          "run": 7,
+          "alarm_time": 189,
+          "outcome": "detected",
+          "delay": 39
+        },
+        {
+          "run": 8,
+          "alarm_time": 186,
+          "outcome": "detected",
+          "delay": 36
+        },
+        {
+          "run": 9,
+          "alarm_time": 20,
+          "outcome": "false_alarm",
+          "delay": null
+        }
+      ],
+      "status": "ok"
+    },
+    {
+      "candidate_id": 2,
+      "parameters": {
+        "alpha": 1e-05,
+        "lambda": 1.0,
+        "eta": 0.275,
+        "gamma": 1.5
+      },
+      "algorithm": {
+        "_target_": "algorithms.fs.FS",
+        "alpha": 1e-05,
+        "ew_params": {
+          "xdim": 1,
+          "lambda_": 1.0,
+          "eta": 0.275,
+          "gamma": 1.5,
+          "basis": {
+            "_target_": "algorithms.ew.PolyBasis",
+            "degree": 4,
+            "xdim": 1,
+            "include_cross": false
+          },
+          "reference_score": false,
+          "eta_type": "const"
+        }
+      },
+      "eligible": true,
+      "FA": 0,
+      "ND": 0,
+      "detections": 10,
+      "DD_mean": 27.6,
+      "DD_std": 10.248902380255165,
+      "threshold": 0.05714834248050238,
+      "calibration_maxima": [
+        0.002682538196933981,
+        0.005098961391119872,
+        0.0016913286931270477,
+        0.004668905283523372,
+        0.05714834248050238,
+        0.03312228783453719,
+        0.002669787422419745,
+        0.0024178223670450194,
+        0.035795649901615434,
+        0.0008162939868341379
+      ],
+      "validation_runs": [
+        {
+          "run": 0,
+          "alarm_time": 177,
+          "outcome": "detected",
+          "delay": 27
+        },
+        {
+          "run": 1,
+          "alarm_time": 164,
+          "outcome": "detected",
+          "delay": 14
+        },
+        {
+          "run": 2,
+          "alarm_time": 166,
+          "outcome": "detected",
+          "delay": 16
+        },
+        {
+          "run": 3,
+          "alarm_time": 194,
+          "outcome": "detected",
+          "delay": 44
+        },
+        {
+          "run": 4,
+          "alarm_time": 178,
+          "outcome": "detected",
+          "delay": 28
+        },
+        {
+          "run": 5,
+          "alarm_time": 173,
+          "outcome": "detected",
+          "delay": 23
+        },
+        {
+          "run": 6,
+          "alarm_time": 185,
+          "outcome": "detected",
+          "delay": 35
+        },
+        {
+          "run": 7,
+          "alarm_time": 189,
+          "outcome": "detected",
+          "delay": 39
+        },
+        {
+          "run": 8,
+          "alarm_time": 186,
+          "outcome": "detected",
+          "delay": 36
+        },
+        {
+          "run": 9,
+          "alarm_time": 164,
+          "outcome": "detected",
+          "delay": 14
+        }
+      ],
+      "status": "ok"
+    },
+    {
+      "candidate_id": 3,
+      "parameters": {
+        "alpha": 1e-05,
+        "lambda": 1.25,
+        "eta": 0.275,
+        "gamma": 1.5
+      },
+      "algorithm": {
+        "_target_": "algorithms.fs.FS",
+        "alpha": 1e-05,
+        "ew_params": {
+          "xdim": 1,
+          "lambda_": 1.25,
+          "eta": 0.275,
+          "gamma": 1.5,
+          "basis": {
+            "_target_": "algorithms.ew.PolyBasis",
+            "degree": 4,
+            "xdim": 1,
+            "include_cross": false
+          },
+          "reference_score": false,
+          "eta_type": "const"
+        }
+      },
+      "eligible": false,
+      "FA": 1,
+      "ND": 0,
+      "detections": 9,
+      "DD_mean": 28.333333333333332,
+      "DD_std": 9.38083151964686,
+      "threshold": 0.06746472986833396,
+      "calibration_maxima": [
+        0.0030236256574007747,
+        0.00680155649855152,
+        0.0025024361203165313,
+        0.004773313733636542,
+        0.06746472986833396,
+        0.037649807715059325,
+        0.0027317491686176254,
+        0.0022169087415457867,
+        0.039312039749006544,
+        0.0007093437015264215
+      ],
+      "validation_runs": [
+        {
+          "run": 0,
+          "alarm_time": 175,
+          "outcome": "detected",
+          "delay": 25
+        },
+        {
+          "run": 1,
+          "alarm_time": 124,
+          "outcome": "false_alarm",
+          "delay": null
+        },
+        {
+          "run": 2,
+          "alarm_time": 166,
+          "outcome": "detected",
+          "delay": 16
+        },
+        {
+          "run": 3,
+          "alarm_time": 192,
+          "outcome": "detected",
+          "delay": 42
+        },
+        {
+          "run": 4,
+          "alarm_time": 174,
+          "outcome": "detected",
+          "delay": 24
+        },
+        {
+          "run": 5,
+          "alarm_time": 173,
+          "outcome": "detected",
+          "delay": 23
+        },
+        {
+          "run": 6,
+          "alarm_time": 185,
+          "outcome": "detected",
+          "delay": 35
+        },
+        {
+          "run": 7,
+          "alarm_time": 189,
+          "outcome": "detected",
+          "delay": 39
+        },
+        {
+          "run": 8,
+          "alarm_time": 186,
+          "outcome": "detected",
+          "delay": 36
+        },
+        {
+          "run": 9,
+          "alarm_time": 165,
+          "outcome": "detected",
+          "delay": 15
+        }
+      ],
+      "status": "ok"
+    },
+    {
+      "candidate_id": 4,
+      "parameters": {
+        "alpha": 1e-05,
+        "lambda": 1.5,
+        "eta": 0.275,
+        "gamma": 1.5
+      },
+      "algorithm": {
+        "_target_": "algorithms.fs.FS",
+        "alpha": 1e-05,
+        "ew_params": {
+          "xdim": 1,
+          "lambda_": 1.5,
+          "eta": 0.275,
+          "gamma": 1.5,
+          "basis": {
+            "_target_": "algorithms.ew.PolyBasis",
+            "degree": 4,
+            "xdim": 1,
+            "include_cross": false
+          },
+          "reference_score": false,
+          "eta_type": "const"
+        }
+      },
+      "eligible": false,
+      "FA": 1,
+      "ND": 0,
+      "detections": 9,
+      "DD_mean": 27.333333333333332,
+      "DD_std": 9.47511360236793,
+      "threshold": 0.07465772505779,
+      "calibration_maxima": [
+        0.0033344219881028536,
+        0.008702203918645068,
+        0.0033424705990015013,
+        0.004812298417832039,
+        0.07465772505779,
+        0.04076482954343774,
+        0.0027691545310233323,
+        0.0020170740710896418,
+        0.04187472215431853,
+        0.000616700518598301
+      ],
+      "validation_runs": [
+        {
+          "run": 0,
+          "alarm_time": 175,
+          "outcome": "detected",
+          "delay": 25
+        },
+        {
+          "run": 1,
+          "alarm_time": 124,
+          "outcome": "false_alarm",
+          "delay": null
+        },
+        {
+          "run": 2,
+          "alarm_time": 165,
+          "outcome": "detected",
+          "delay": 15
+        },
+        {
+          "run": 3,
+          "alarm_time": 190,
+          "outcome": "detected",
+          "delay": 40
+        },
+        {
+          "run": 4,
+          "alarm_time": 168,
+          "outcome": "detected",
+          "delay": 18
+        },
+        {
+          "run": 5,
+          "alarm_time": 173,
+          "outcome": "detected",
+          "delay": 23
+        },
+        {
+          "run": 6,
+          "alarm_time": 184,
+          "outcome": "detected",
+          "delay": 34
+        },
+        {
+          "run": 7,
+          "alarm_time": 189,
+          "outcome": "detected",
+          "delay": 39
+        },
+        {
+          "run": 8,
+          "alarm_time": 186,
+          "outcome": "detected",
+          "delay": 36
+        },
+        {
+          "run": 9,
+          "alarm_time": 166,
+          "outcome": "detected",
+          "delay": 16
+        }
+      ],
+      "status": "ok"
+    },
+    {
+      "candidate_id": 5,
+      "parameters": {
+        "alpha": 1e-05,
+        "lambda": 2.0,
+        "eta": 0.275,
+        "gamma": 1.5
+      },
+      "algorithm": {
+        "_target_": "algorithms.fs.FS",
+        "alpha": 1e-05,
+        "ew_params": {
+          "xdim": 1,
+          "lambda_": 2.0,
+          "eta": 0.275,
+          "gamma": 1.5,
+          "basis": {
+            "_target_": "algorithms.ew.PolyBasis",
+            "degree": 4,
+            "xdim": 1,
+            "include_cross": false
+          },
+          "reference_score": false,
+          "eta_type": "const"
+        }
+      },
+      "eligible": false,
+      "FA": 1,
+      "ND": 0,
+      "detections": 9,
+      "DD_mean": 26.444444444444443,
+      "DD_std": 9.911958110295206,
+      "threshold": 0.0819764452277667,
+      "calibration_maxima": [
+        0.004089709051146251,
+        0.012770453813651272,
+        0.00497228535357408,
+        0.004757916114868976,
+        0.0819764452277667,
+        0.044018600015450104,
+        0.002794941635777093,
+        0.0016533746463416321,
+        0.04491329476593364,
+        0.0004746440171370103
+      ],
+      "validation_runs": [
+        {
+          "run": 0,
+          "alarm_time": 175,
+          "outcome": "detected",
+          "delay": 25
+        },
+        {
+          "run": 1,
+          "alarm_time": 124,
+          "outcome": "false_alarm",
+          "delay": null
+        },
+        {
+          "run": 2,
+          "alarm_time": 160,
+          "outcome": "detected",
+          "delay": 10
+        },
+        {
+          "run": 3,
+          "alarm_time": 188,
+          "outcome": "detected",
+          "delay": 38
+        },
+        {
+          "run": 4,
+          "alarm_time": 167,
+          "outcome": "detected",
+          "delay": 17
+        },
+        {
+          "run": 5,
+          "alarm_time": 173,
+          "outcome": "detected",
+          "delay": 23
+        },
+        {
+          "run": 6,
+          "alarm_time": 184,
+          "outcome": "detected",
+          "delay": 34
+        },
+        {
+          "run": 7,
+          "alarm_time": 189,
+          "outcome": "detected",
+          "delay": 39
+        },
+        {
+          "run": 8,
+          "alarm_time": 185,
+          "outcome": "detected",
+          "delay": 35
+        },
+        {
+          "run": 9,
+          "alarm_time": 167,
+          "outcome": "detected",
+          "delay": 17
+        }
+      ],
+      "status": "ok"
+    }
+  ]
+}

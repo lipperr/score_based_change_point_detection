@@ -21,9 +21,6 @@ class WISDM:
 
         self.preprocess()
 
-    def __call__(self):
-       pass
-    
     def preprocess(self):
         N = self.raw_data.shape[0] // self.bandwidth
         for t in range(N):
@@ -41,6 +38,8 @@ class WISDM:
         self.data_stationary = [self.data[:180], self.data[181:360], self.data[361:540], self.data[541:720]]
         scale = np.max([np.max(self.data_stationary[i], axis=0) for i in range(len(self.data_stationary))], axis=0)
         self.data = self.data / scale
+        # Calibration uses the same normalization as validation and test data
+        self.data_stationary = [segment / scale for segment in self.data_stationary]
 
         # Validation part: a part with several change points to tune the hyperparameters
         val_start = 0

@@ -1,0 +1,29 @@
+# Gaussian mixtures: configurations selected in the paper (Table 3).
+
+set:
+  alpha_list: [1e-5]
+  lambda_list: [1]
+  eta_list: [0.275]
+  gamma_list: [1.5]
+  degree_list: [4]
+
+flh:
+  alpha_list: [0.2]
+  lambda_list: [15]
+  eta_list: [0.02]
+  gamma_list: [0.1]
+  degree_list: [4]
+
+falcon:
+  p_list: [5]
+  beta_list: [4]
+  n_out_min_list: [10]
+
+kliep:
+  window_size_list: [64]
+  sigma_list: [4.5]
+  n_centers_list: [48]
+
+mstat:
+  window_size_list: [64]
+  sigma_list: [0.35]

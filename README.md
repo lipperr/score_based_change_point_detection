@@ -1,481 +1,185 @@
-# Score-Based Change Point Detection
+# Score-based Expert Tracking (SET)
 
-This repository contains code for numerical experiments and implementations of several online change point detection algorithms. The description of the experiments can be found in the paper "Score-based change point detection via tracking the best of infinitely many experts" by A. Markovich, N. Puchkin available at .
+Code for the paper **"Score-based Change Point Detection via Tracking the Best of Infinitely Many Experts"** by Anna Markovich and Nikita Puchkin ([arXiv:2408.14073](https://arxiv.org/abs/2408.14073)).
 
-## Table of Contents
+SET is an online change point detector. Each observation defines a quadratic score-matching loss, which needs no density normalizing constants. The test statistic is the cumulative loss of an exponentially weighted average (EW) forecaster minus that of a fixed share (FS) forecaster over the continuous expert class R^d. An alarm is raised when the statistic first exceeds a threshold.
 
-- [Overview](#overview)
-- [Installation](#installation)
-- [Project Structure](#project-structure)
-- [Algorithms](#algorithms)
-- [Datasets](#datasets)
-- [Configuration System](#configuration-system)
-- [Usage](#usage)
-- [Output Formats](#output-formats)
-- [Features](#advanced-features)
-- [Examples](#examples)
-
-## Overview
-
-This project implements and evaluates multiple online change point detection algorithms:
-- **FS** (Score-based): Score-based change point detection via tracking the best of infinitely many experts
-- **FLH**: Follow-the-Leading-History
-- **FALCON**: Fast online contrastive change point detection
-- **KLIEP**: Kullback–Leibler importance estimation procedure
-- **M-statistic**: Kernel change point detector with M-statistic
-
-The framework supports two evaluation modes:
-- **Stationary mode**: Tune thresholds on stationary data
-- **Changepoint mode**: Evaluate algorithms on data with change points, compute metrics (false alarms, detection delays, non-detections)
+The repository contains SET, four competing detectors (FLH, FALCON, KLIEP, M-statistic), the data sets, the configurations of all experiments, and the plotting scripts.
 
 ## Installation
 
-### Prerequisites
-
-- Python 3.8+
-- Required packages:
-  - `hydra-core` (for configuration management)
-  - `omegaconf` (for config handling)
-  - `numpy`
-  - `pandas`
-  - `matplotlib`
-  - `scipy`
-
-### Setup
+Python 3.11 or newer (tested with 3.13):
 
 ```bash
-# Clone the repository
-git clone <repository-url>
+git clone https://github.com/lipperr/score_based_change_point_detection.git
 cd score_based_change_point_detection
-
-# Install dependencies (create a virtual environment recommended)
-pip install hydra-core omegaconf numpy pandas matplotlib scipy
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+python -m unittest discover -s tests   # optional check, a few seconds
 ```
 
-## Project Structure
+Run all commands from the repository root.
+
+## Repository structure
 
 ```
-score_based_change_point_detection/
-├── algorithms/          # Algorithm implementations
-│   ├── fs.py           # Score-based (FS)
-│   ├── flh.py          # FLH
-│   ├── fast_contrastive_change_point.py  # FALCON
-│   ├── kliep.py        # KLIEP
-│   ├── m_statistic.py  # M-statistic
-│   └── ew.py           # Exponential weighting (shared by FS/FLH)
-├── datasets/            # Dataset loaders
-│   ├── gaussian.py     # Synthetic Gaussian data
-│   ├── wisdm.py        # WISDM activity recognition
-│   ├── censrec.py      # CENSREC audio
-│   └── occupancy.py    # Room occupancy detection
-├── configs/             # Configuration files
-│   ├── algorithm/      # Algorithm configurations
-│   ├── data/           # Dataset configurations
-│   ├── kwargs/         # Parameter grids for experiments
-│   ├── run.yaml        # Main config
-│   └── threshold_scaling.yaml  # Threshold scaling rules
-├── data/                # Raw data files
-├── results/             # Output CSV and plots
-├── runner.py           # Main runner (single algorithm)
-├── performance_runner.py  # Runner for multiple algorithms
-├── display_data.py     # Data visualization tool
-├── test_functions.py   # Test/evaluation functions
-├── run_procedure.py    # Core procedures (tuning, running)
-└── utils.py            # Utility functions
+algorithms/             SET, its EW forecaster and polynomial basis (ew.py), and the four competitors
+datasets/               data generation, loading and preprocessing
+data/                   raw real-world data
+configs/
+  run.yaml              main config (runner.py, display_data.py)
+  run_for_plot.yaml     config of performance_runner.py
+  algorithm/            default settings of each method
+  data/                 data set settings
+  kwargs/               hyperparameters: selected values per experiment, initial grids (table8)
+runner.py               calibration and evaluation of one method on one data set
+performance_runner.py   all methods on one sequence (Fig. 1)
+plot_mixture.py         mixture densities (Fig. 2)
+display_data.py         preprocessed data sets (Figs. 3-5)
+run_procedure.py        calibration and detection, including restarts
+metrics.py              false alarms, missed changes, detection delays
+utils.py                hyperparameter grids, threshold files, file names
+tests/                  unit tests
+results/                saved results (see the status note above)
 ```
 
-## Algorithms
+## Workflow
 
-### FS (Score-based)
-- **Class**: `algorithms.fs.FS`
-- **Parameters**:
-  - `alpha`: Regularization parameter
-  - `ew_params`: Exponential weighting parameters
-    - `lambda_`: Regularization
-    - `eta`: Learning rate (constant or function)
-    - `gamma`: Additional regularization
-    - `basis`: Basis function (e.g., `PolyBasis` with `degree`)
-    - `xdim`: Input dimension
+1. **Calibrate.** `stationary` mode runs the detector on data without changes and stores the maximum statistic as the threshold of each configuration:
 
-### FLH (Follow the Leader with History)
-- **Class**: `algorithms.flh.FLH`
-- **Parameters**: Same as FS
+   ```bash
+   python runner.py data=gaussian_1dmean kwargs=exp1 algorithm=set
+   # -> results/reproduced/stationary_set_gaussian_1dmean_ths.csv
+   ```
 
-### FALCON
-- **Class**: `algorithms.fast_contrastive_change_point.FALCON`
-- **Parameters**:
-  - `p`: Order parameter
-  - `beta`: Regularization parameter
-  - `design`: Design type ("multivariate" or "hermite")
+2. **Validate.** `changepoint` mode with `data.part=val` evaluates the configurations with these thresholds:
 
-### KLIEP
-- **Class**: `algorithms.kliep.KLIEP`
-- **Parameters**:
-  - `window_size`: Window size
-  - `sigma`: Kernel bandwidth
+   ```bash
+   python runner.py data=gaussian_1dmean kwargs=exp1 algorithm=set \
+     runner.mode=changepoint data.part=val \
+     runner.thresholds_csv_path=results/reproduced/stationary_set_gaussian_1dmean_ths.csv
+   ```
 
-### M-statistic
-- **Class**: `algorithms.m_statistic.Mstatistic`
-- **Parameters**:
-  - `window_size`: Window size
-  - `sigma`: Kernel bandwidth
+3. **Test.** The same command with `data.part=test`, for the selected configuration only.
 
-## Datasets
+If `runner.thresholds_csv_path` is given, it must contain exactly one row with the same parameters for every evaluated configuration; otherwise the run stops with an error. If it is omitted, thresholds are calibrated on the fly, with the same result.
 
-### Gaussian (Synthetic)
-- **Config**: `configs/data/gaussian_*.yaml`
-- **Parameters**:
-  - `mu`: Mean
-  - `sigma`: Standard deviation
-  - `shift`: Change magnitude
-  - `shift_type`: "mean" or "std"
-  - `dim`: Dimension
-  - `size`: Sequence length
-  - `cps`: Change point location
-  - `runs`: Number of runs
-  - `seed`: Random seed
+`algorithm` is one of `set`, `flh`, `falcon`, `kliep`, `mstat`.
 
-### WISDM
-- **Config**: `configs/data/wisdm.yaml`
-- **Parameters**:
-  - `dim`: Dimension of the data (3)
-  - `part`: "val" or "test"
-  - `path`: Path to CSV file
+## Reproducing the experiments
 
-### CENSREC
-- **Config**: `configs/data/censrec.yaml`
-- **Parameters**:
-  - `part`: "val" or "test"
-  - `data_part`: clean recording, SNR15, SNR20
-  - `path`: Path to audio files
-
-### Occupancy
-- **Config**: `configs/data/occupancy.yaml`
-- **Parameters**:
-  - `dim`: Dimension
-  - `part`: "val" or "test"
-  - `path`: Path to JSON file
-
-## Configuration System
-
-The project uses Hydra for configuration management. Configurations are organized hierarchically:
-
-### Main Config (`configs/run.yaml`)
-
-```yaml
-defaults:
-  - data: "wisdm"           # Dataset config
-  - algorithm: fs            # Algorithm config
-  - kwargs: wisdm             # Parameter grid config
-  - _self_
-
-runner:
-  mode: "stationary"         # or "changepoint"
-  seed: 1
-  save_path: "results/"
-  dataset_name: "wisdm"      # Used for filenames
-  threshold_scaling_path: "configs/threshold_scaling.yaml"
-  # thresholds_csv_path: "results/stationary_fs_wisdm_ths.csv"  # Optional: precomputed thresholds
-```
-
-### Algorithm Configs (`configs/algorithm/`)
-
-Example: `configs/algorithm/fs.yaml`
-```yaml
-_target_: algorithms.fs.FS
-alpha: 1e-6
-ew_params:
-  xdim: ${data.dim}
-  lambda_: 1.5
-  eta: 0.2
-  gamma: 1e-6
-  basis:
-    _target_: algorithms.ew.PolyBasis
-    degree: 2
-    xdim: ${data.dim}
-```
-
-### Dataset Configs (`configs/data/`)
-
-Example: `configs/data/wisdm.yaml`
-```yaml
-_target_: datasets.WISDM
-dim: 3
-part: "val"
-path: "data/WISDM/sample_0.csv"
-save_path: ${runner.save_path}
-```
-
-### Parameter Grid Configs (`configs/kwargs/`)
-
-Define parameter lists to test. Example: `configs/kwargs/exp1.yaml`
-```yaml
-fs:
-  alpha_list: [1e-3]
-  eta_list: [0.1]
-  lambda_list: [0.05]
-
-flh:
-  alpha_list: [0.05]
-  eta_list: [0.2]
-  lambda_list: [0.5]
-
-falcon:
-  p_list: [2]
-  beta_list: [0.3, 0.5, 0.7, 0.9, 1.1, 1.5]
-
-kliep:
-  sigma_list: [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.5, 2]
-
-mstat:
-  sigma_list: [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.5, 2, 2.5, 3]
-```
-
-## Usage
-
-### Basic Usage
-
-Run a single algorithm on a dataset:
+This loop calibrates and tests all five methods, using the configurations selected in the paper:
 
 ```bash
-python runner.py
+DATA="data=gaussian_1dmean kwargs=exp1"   # choose a row of the table below
+LABEL=gaussian_1dmean
+for m in set flh falcon kliep mstat; do
+  python runner.py $(echo $DATA) algorithm=$m
+  python runner.py $(echo $DATA) algorithm=$m runner.mode=changepoint data.part=test \
+    runner.thresholds_csv_path=results/reproduced/stationary_${m}_${LABEL}_ths.csv
+done
 ```
 
-This uses defaults from `configs/run.yaml`.
+| Paper | `DATA` | `LABEL` |
+|---|---|---|
+| Tables 1-2, Example 1 | `data=gaussian_1dmean kwargs=exp1` | `gaussian_1dmean` |
+| Tables 1-2, Example 2 | `data=gaussian_1dstd kwargs=exp2` | `gaussian_1dstd` |
+| Tables 1-2, Example 3 | `data=gaussian_3dmean kwargs=exp3` | `gaussian_3dmean` |
+| Tables 1-2, Example 4 | `data=gaussian_3dstd kwargs=exp4` | `gaussian_3dstd` |
+| Table 3, Gaussian mixture | `data=mixture_shape kwargs=mixture_shape` | `mixture_shape` |
+| Table 4, WISDM | `data=wisdm kwargs=wisdm` | `wisdm` |
+| Tables 5-6, clean | `data=censrec data.data_part=clean kwargs=censrec_clean` | `censrec_clean` |
+| Tables 5-6, SNR 20 | `data=censrec data.data_part=snr20 kwargs=censrec_snr20` | `censrec_snr20` |
+| Tables 5-6, SNR 15 | `data=censrec data.data_part=snr15 kwargs=censrec_snr15` | `censrec_snr15` |
+| Table 7, Occupancy | `data=occupancy kwargs=occupancy` | `occupancy` |
 
-### Override Configuration
+Other items:
 
-Override any config parameter via command line:
+| Paper | Command |
+|---|---|
+| Fig. 1 | `python performance_runner.py` |
+| Fig. 2 | `python plot_mixture.py --no-components --output results/reproduced/mixture_density.png` |
+| Fig. 3 | `python display_data.py data=wisdm` |
+| Fig. 4 | `python display_data.py data=censrec data.data_part=snr20` |
+| Fig. 5 | `python display_data.py data=occupancy` |
+| Section IV-C, degree-2 basis (16 SET configurations) | `python runner.py data=mixture_shape kwargs=mixture_degree2 runner.mode=changepoint data.part=val` |
+| Table 8, initial grids | `kwargs=table8`, narrowed as below |
+
+The full Table 8 grids are large. Narrow them on the command line, quoting the lists:
 
 ```bash
-# Change dataset
-python runner.py data=wisdm
-
-# Change algorithm
-python runner.py algorithm=flh
-
-# Change parameter grid
-python runner.py kwargs=exp2
-
-# Change mode
-python runner.py runner.mode=changepoint
-
-# Change dataset name (for filenames)
-python runner.py runner.dataset_name=wisdm_test
-
-# Change save path
-python runner.py runner.save_path="myfolder/"
-
-# Override dataset parameters
-python runner.py data=occupancy data.part=test
-
-# Override algorithm parameters
-python runner.py algorithm=fs algorithm.alpha=1e-4
+python runner.py data=wisdm algorithm=mstat kwargs=table8 \
+  'kwargs.mstat.window_size_list=[30,50]' 'kwargs.mstat.sigma_list=[1,2,2.5]'
 ```
 
-### Complete Example
+With `kwargs=table8`, add `algorithm.design=multivariate` for FALCON on multivariate data, and `algorithm.ew_params.basis.degree=4` for SET and FLH on mixtures.
 
-```bash
-python runner.py \
-  data=occupancy \
-  kwargs=occupancy \
-  runner.save_path="results/" \
-  runner.dataset_name="occupancy_test" \
-  data.part="test" \
-  runner.mode="changepoint" \
-  algorithm=mstat
+## Output
+
+Files are written to `runner.save_path` (default `results/reproduced/`).
+
+| File | Content |
+|---|---|
+| `stationary_<method>_<label>_ths.csv` | parameters, `threshold` |
+| `changepoint_<method>_<label>_<part>_ths.csv` | parameters, `threshold`, `detected`, `FA`, `ND`, `DD_mean`, `DD_std` |
+| `changepoint_<method>_<label>_<part>.png` | test statistics; dotted lines mark the true changes |
+
+`FA`: false alarms; `ND`: missed changes; `DD_mean`, `DD_std`: mean and population standard deviation of the delays of detected changes. An alarm time is the number of observations consumed, so an alarm at the first post-change observation has delay 1.
+
+- **Independent sequences** (Gaussian, mixture, CENSREC-1-C): the first threshold crossing of each sequence counts.
+- **WISDM**: after an alarm the detector restarts on the observations that follow it. A change is matched to the first alarm after it and not after the next change; other alarms are false.
+- **Occupancy**: same restarts; alarms are matched sequentially with tolerance `min_diff=10` (zero delay within the tolerance).
+
+## Methods and parameters
+
+| Method | Class | Grid parameters (`<name>_list`) |
+|---|---|---|
+| SET | `algorithms.set.SET` | `alpha`: share parameter; `lambda`: prior precision; `eta`: learning rate; `gamma`: loss regularization; `degree`: polynomial degree of the basis |
+| FLH | `algorithms.flh.FLH` | as SET, but `alpha` is the learning rate of the expert weights |
+| FALCON | `algorithms.fast_contrastive_change_point.FALCON` | `p`: number of Hermite functions (with the constant); `beta`: online optimization parameter; `design`: `hermite` (univariate) or `multivariate` (linear, ignores `p`); `R`: parameter radius; `t_min`: warm-up; `n_out_min`: excluded boundary length; `delta_max`: range of candidate change points |
+| KLIEP | `algorithms.kliep.KLIEP` | `window_size`: ws; `sigma`: kernel bandwidth b; `n_centers`: K (`null`: all window points); `center_seed` |
+| M-statistic | `algorithms.m_statistic.Mstatistic` | `window_size`: ws; `sigma`: kernel bandwidth b |
+
+Parameters without a list keep the value from `configs/algorithm/`. All combinations of the lists are run. SET and FLH cost O(d^3 T^2) time for an uninterrupted run of length T.
+
+KLIEP uses the SCS solver with tolerance 1e-2, and some alarms are sensitive to solver accuracy and version. Occasionally its optimization fails on post-change windows; such undefined values count as no crossing, and a warning is printed. An undefined calibration value rejects the configuration.
+
+## Data
+
+| Data set | Source | Preprocessing (in `datasets/`) |
+|---|---|---|
+| Gaussian, mixtures | generated; independent calibration, validation and test banks | none |
+| WISDM | [Smartphone and Smartwatch Activity and Biometrics Dataset](https://archive.ics.uci.edu/dataset/507/wisdm+smartphone+and+smartwatch+activity+and+biometrics+dataset) (Weiss et al., 2019) | averages over blocks of 20 observations; each axis is divided by its maximum over the four calibration segments |
+| CENSREC-1-C | [Speech Resources Consortium, NII](http://research.nii.ac.jp/src/en/CENSREC-1-C.html) | standardization; averages over blocks of 10; ten segments with one change each (4 validation, 6 test) |
+| Occupancy | [UCI Occupancy Detection](https://archive.ics.uci.edu/dataset/357/occupancy+detection), annotations from [TCPD](https://github.com/alan-turing-institute/TCPD) (van den Burg and Williams) | every 16th observation; log(1 + abs(x[t+1] - x[t]) / abs(x[t+1] + 1)); first 10 rows set to zero; division by the calibration maxima (constant 10 for the third coordinate) |
+
+Occupancy change points are annotations supported by at least two annotators after merging locations up to 2 apart, plus a manually added change at 325. `data/occupancy/get_occupancy.py` comes from TCPD (copyright The Alan Turing Institute) and regenerates `occupancy.json`; it additionally needs `pip install clevercsv`.
+
+The CENSREC-1-C recordings are **not included** in this repository. They come from the Speech Resources Consortium (SRC) of the National Institute of Informatics (NII): <http://research.nii.ac.jp/src/en/CENSREC-1-C.html>. According to the provider, the corpus is licensed **for research and development purposes only**. Download the data from NII-SRC and place the recordings in `data/CENSREC/` under these names:
+
+```
+data/CENSREC/MAH_clean.wav
+data/CENSREC/MAH_snr20.wav
+data/CENSREC/MAH_snr15.wav
 ```
 
-### Run Multiple Algorithms
-
-Use `performance_runner.py` to compare multiple algorithms on a single change point time series:
-
-```bash
-python performance_runner.py
-```
-
-This uses `configs/run_for_plot.yaml` which defines multiple algorithm instances.
-
-### Display Dataset
-
-Visualize a dataset:
-
-```bash
-python display_data.py data=wisdm runner.dataset_name=wisdm
-```
-
-## Output Formats
-
-### Stationary Mode
-
-Output CSV: `{mode}_{algorithm}_{dataset_name}_ths.csv`
-
-Columns:
-- Algorithm-specific parameters (e.g., `alpha`, `lambda`, `eta`, `gamma` for FS/FLH)
-- `threshold`: Tuned threshold value
-
-### Changepoint Mode
-
-Output CSV: `{mode}_{algorithm}_{dataset_name}_ths.csv`
-
-Columns:
-- Algorithm-specific parameters
-- `threshold`: Threshold used
-- `FA`: False alarms count
-- `DD`: Detection delay (format: `mean±std`)
-- `ND`: Non-detections count
-
-Output Plot: `{mode}_{algorithm}_{dataset_name}.png`
-- Shows test statistic over time with detected change points
-- Vertical lines indicate true change points
-
-##  Features
-
-### Threshold Scaling
-
-The framework supports dataset/algorithm-specific threshold scaling via `configs/threshold_scaling.yaml`. Example:
-
-```yaml
-wisdm:
-  fs:   { add: 0.1 } 
-occupancy:
-  kliep: { factor: 2}
-```
-
-**Scaling rules**:
-- `factor`: Multiply threshold by this value
-- `add`: Add this value to threshold
-
-Scaling is applied automatically based on `dataset.name`, it works regardless of the filename you choose.
-
-### Precomputed Thresholds
-
-To reuse thresholds from a previous stationary run:
-
-```yaml
-runner:
-  thresholds_csv_path: "results/stationary_fs_wisdm_ths.csv"
-```
-
-The system will:
-1. Load thresholds from CSV matching parameter combinations
-2. Use precomputed thresholds when available
-3. Compute new thresholds only for missing parameter combinations
-
-### Custom Output Names
-
-Override default filenames:
-
-```yaml
-runner:
-  output_names:
-    csv: "custom_results.csv"
-    plot: "custom_plot.png"
-```
-
-## Examples
-
-### Example 1: Tune Thresholds (Stationary Mode)
-
-```bash
-python runner.py \
-  data=wisdm \
-  algorithm=fs \
-  kwargs=wisdm \
-  runner.mode=stationary \
-  runner.save_path=results/
-```
-
-### Example 2: Evaluate on Change Points
-
-```bash
-python runner.py \
-  data=wisdm \
-  algorithm=fs \
-  kwargs=wisdm \
-  runner.mode=changepoint \
-  runner.save_path=results/ \
-  +runner.thresholds_csv_path=results/stationary_fs_wisdm_ths.csv
-```
-
-### Example 3: Test Multiple Parameter Combinations
-
-```bash
-python runner.py \
-  data=gaussian_1dmean \
-  algorithm=fs \
-  kwargs=exp1 \
-  runner.mode=changepoint \
-  runner.dataset_name=gaussian_1dmean
-```
-
-### Example 4: Compare a set of algorithms on a time series with a single change point and plot the results
-
-```bash
-python performance_runner.py \
-  data=gaussian_3dmean \
-  data.runs=1 \
-  runner.mode=changepoint
-```
-
-## Notes
-
-- **Hydra outputs**: Hydra creates an `outputs/` directory with timestamped runs. To disable this, set `HYDRA_FULL_ERROR=1` or configure Hydra output behavior.
-- **Dataset names**: `runner.dataset_name` is used for filenames only. Threshold scaling uses `dataset.name` (the dataset class attribute).
-- **Parameter grids**: The kwargs configs define parameter lists. All combinations are tested in a grid search.
-- **Sequential vs Independent**: Datasets can be `sequential` (single stream) or `independent` (multiple runs). The evaluation procedure adapts accordingly.
+The data are subject to the terms of their providers.
 
 ## Citation
 
-If you use this code, please cite:
 ```bibtex
-
-```
-
-
-## References (algorithm papers)
-
-**Score-based (FS)** — this repository’s paper (see Citation above).
-
-- **FLH**: Follow-the-Leading-History
-```bibtex
-@article{hazan07b,
-    title = {Adaptive Algorithms for Online Decision Problems},
-    author = {Elad Hazan and C. Seshadhri},
-    journal = {Electronic Colloquium on Computational Complexity, Technical Report},
-    year = {2007},
-    volume = {07-088}
+@misc{markovich2024score,
+  title         = {Score-based Change Point Detection via Tracking the Best of Infinitely Many Experts},
+  author        = {Markovich, Anna and Puchkin, Nikita},
+  year          = {2024},
+  eprint        = {2408.14073},
+  archivePrefix = {arXiv}
 }
 ```
-- **FALCON**: Fast online contrastive change point detection
-```bibtex
-@misc{goldman23,
-      title = {A Contrastive Approach to Online Change Point Detection}, 
-      author = {Artur Goldman and Nikita Puchkin and Valeriia Shcherbakova and Uliana Vinogradova},
-      year = {2023},
-      howpublished = {Preprint. ArXiv:2206.10143} 
-}
-```
-- **KLIEP**: Kullback–Leibler importance estimation procedure
-```bibtex
-@article{sugiyama08,
-  author  = {Sugiyama, Masashi and Suzuki, Taiji and Nakajima, Shinichi and Kashima, Hisashi and von B\"{u}nau, Paul and Kawanabe, Motoaki},
-  title   = {Direct importance estimation for covariate shift adaptation},
-  journal = {Annals of the Institute of Statistical Mathematics},
-  volume  = {60},
-  year    = {2008},
-  number  = {4},
-  pages   = {699--746}
-}
-```
-- **M-statistic**: Kernel change point detector with M-statistic
-```bibtex
-@inproceedings{li15,
-    author = {Li, Shuang and Xie, Yao and Dai, Hanjun and Song, Le},
-    booktitle = {Advances in Neural Information Processing Systems},
-    pages = {},
-    title = {M-{S}tatistic for {K}ernel {C}hange-{P}oint {D}etection},
-    volume = {28},
-    year = {2015}
-}
-```
+
+## References
+
+- **FLH**: E. Hazan and C. Seshadhri, "Adaptive algorithms for online decision problems", ECCC Technical Report 07-088, 2007.
+- **FALCON**: N. Puchkin, A. Goldman, K. Yakovlev, V. Dzis, U. Vinogradova, "Noise-contrastive online change point detection", 2026. Earlier version: [arXiv:2206.10143](https://arxiv.org/abs/2206.10143).
+- **KLIEP**: M. Sugiyama, T. Suzuki, S. Nakajima, H. Kashima, P. von Bünau, M. Kawanabe, "Direct importance estimation for covariate shift adaptation", Annals of the Institute of Statistical Mathematics 60(4), 2008.
+- **M-statistic**: S. Li, Y. Xie, H. Dai, L. Song, "M-statistic for kernel change-point detection", NeurIPS 28, 2015.

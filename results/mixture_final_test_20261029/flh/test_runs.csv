@@ -1,0 +1,11 @@
+run,alarm_time,outcome,delay
+0,160,detected,10
+1,,no_alarm,
+2,202,detected,52
+3,,no_alarm,
+4,276,detected,126
+5,,no_alarm,
+6,178,detected,28
+7,296,detected,146
+8,224,detected,74
+9,207,detected,57

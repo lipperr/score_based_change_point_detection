@@ -9,6 +9,7 @@ class Occupancy:
     def __init__(self, part="val", dim=4, path="data/occupancy/occupancy.json", annotations_path='data/occupancy/annotations.json', save_path = "results/"):
         self.type = "sequential"
         self.name="occupancy"
+        self.min_diff = 10  # matching tolerance for the manual annotations
         self.part = part
         self.dim=dim
         self.path = path
@@ -38,6 +39,8 @@ class Occupancy:
         scale = np.max([np.max(self.data_stationary[i], axis=0) for i in range(len(self.data_stationary))], axis=0)
         scale[2] = 10
         self.data = self.data / scale
+        # Calibration uses the same normalization as validation and test data
+        self.data_stationary = [segment / scale for segment in self.data_stationary]
 
         # Validation part: a part with several change points to tune the hyperparameters
         val_start = 0
@@ -84,23 +87,6 @@ class Occupancy:
         return self.get_cps()
 
 
-    def change_series(self, df, type_change=None):
-        if type_change is None:
-            return df
-        
-        cols = df.columns[1:]
-        new_df = pd.DataFrame(columns=['x'].extend(cols))
-        new_df['x'] = df['x'][:-1]
-        for c in cols:
-            if type_change == 'log_simple':
-                new_df[c] = (np.log1p(np.roll(df[c], -1)) - np.log1p(df[c]))[:-1]
-            elif type_change == 'lin':
-                new_df[c] = (np.roll(df[c], -1) - df[c])[:-1]
-            else:
-                new_df[c] = np.log1p(abs(np.roll(df[c], -1) -df[c]) / abs(df[c] + 1))[:-1]
-
-        return new_df
-    
     def load_data(self, filename, annotations_filename, cp=False):
         with open(filename, "rb") as fid:
             data = json.load(fid)

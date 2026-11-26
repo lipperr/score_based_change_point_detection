@@ -1,0 +1,196 @@
+{
+  "name": "KLIEP",
+  "validation_file": "results/mixture_kliep_centers_3/kliep_degree0_seed20261016/validation.json",
+  "candidate": {
+    "candidate_id": 2,
+    "parameters": {
+      "window_size": 64,
+      "sigma": 4.5,
+      "n_centers": 48
+    },
+    "algorithm": {
+      "_target_": "algorithms.kliep.KLIEP",
+      "window_size": 64,
+      "sigma": 4.5,
+      "n_centers": 48,
+      "center_seed": 0
+    },
+    "eligible": false,
+    "FA": 0,
+    "ND": 2,
+    "detections": 8,
+    "DD_mean": 65.25,
+    "DD_std": 48.7487179318595,
+    "threshold": 1.7560875597007597,
+    "calibration_maxima": [
+      0.8097519902807271,
+      0.7715799717591646,
+      0.6498389123919865,
+      1.5132826814118854,
+      1.7560875597007597,
+      0.13014219851401845,
+      0.9539978551788026,
+      0.5530134030755889,
+      1.2113241227039582,
+      1.3555412972285596
+    ],
+    "validation_runs": [
+      {
+        "run": 0,
+        "alarm_time": null,
+        "outcome": "no_alarm",
+        "delay": null
+      },
+      {
+        "run": 1,
+        "alarm_time": null,
+        "outcome": "no_alarm",
+        "delay": null
+      },
+      {
+        "run": 2,
+        "alarm_time": 285,
+        "outcome": "detected",
+        "delay": 135
+      },
+      {
+        "run": 3,
+        "alarm_time": 174,
+        "outcome": "detected",
+        "delay": 24
+      },
+      {
+        "run": 4,
+        "alarm_time": 183,
+        "outcome": "detected",
+        "delay": 33
+      },
+      {
+        "run": 5,
+        "alarm_time": 216,
+        "outcome": "detected",
+        "delay": 66
+      },
+      {
+        "run": 6,
+        "alarm_time": 152,
+        "outcome": "detected",
+        "delay": 2
+      },
+      {
+        "run": 7,
+        "alarm_time": 237,
+        "outcome": "detected",
+        "delay": 87
+      },
+      {
+        "run": 8,
+        "alarm_time": 183,
+        "outcome": "detected",
+        "delay": 33
+      },
+      {
+        "run": 9,
+        "alarm_time": 292,
+        "outcome": "detected",
+        "delay": 142
+      }
+    ],
+    "status": "ok",
+    "statistic_paths": [
+      {
+        "run": 0,
+        "before_change": 0.19820632147743256,
+        "prechange_min": -0.16152800795855315,
+        "prechange_max": 1.223002812626012,
+        "postchange_max": 1.7222108219448449
+      },
+      {
+        "run": 1,
+        "before_change": 0.6502083860712016,
+        "prechange_min": 0.0,
+        "prechange_max": 1.4210007863857386,
+        "postchange_max": 1.6062844174374133
+      },
+      {
+        "run": 2,
+        "before_change": 0.8744295106944517,
+        "prechange_min": 0.0,
+        "prechange_max": 1.7250430177914213,
+        "postchange_max": 2.658877543052113
+      },
+      {
+        "run": 3,
+        "before_change": -0.42018689225969386,
+        "prechange_min": -0.5377096537630051,
+        "prechange_max": 0.030022127807691257,
+        "postchange_max": 1.9279454908090883
+      },
+      {
+        "run": 4,
+        "before_change": -0.4515559661869504,
+        "prechange_min": -0.4927246956542328,
+        "prechange_max": 1.069648074608875,
+        "postchange_max": 2.8111655619746627
+      },
+      {
+        "run": 5,
+        "before_change": -0.020441003063252288,
+        "prechange_min": -0.1899715652107154,
+        "prechange_max": 0.3193594575784534,
+        "postchange_max": 2.3014002278168304
+      },
+      {
+        "run": 6,
+        "before_change": 1.4562535711519262,
+        "prechange_min": -0.19163457195873948,
+        "prechange_max": 1.6758432576574045,
+        "postchange_max": 2.218204455642881
+      },
+      {
+        "run": 7,
+        "before_change": 0.15704331591362997,
+        "prechange_min": -0.30208263783502265,
+        "prechange_max": 0.6528784808165848,
+        "postchange_max": 4.162294412395476
+      },
+      {
+        "run": 8,
+        "before_change": 0.5815058659335118,
+        "prechange_min": -0.038792218763357644,
+        "prechange_max": 1.2160299591969383,
+        "postchange_max": 1.7583062293613305
+      },
+      {
+        "run": 9,
+        "before_change": 0.20459255653835184,
+        "prechange_min": 0.0,
+        "prechange_max": 1.4118401993203913,
+        "postchange_max": 2.0675532691250673
+      }
+    ]
+  },
+  "source_fingerprints": {
+    "algorithms/kliep.py": "88d05f87a7c9bf91370b0170bbfe0f2e2e125d112b21130dba9830cc03728870",
+    "datasets/mixture.py": "a808fea700437f871f8cd51874a086d00b4b43ea410d2afd3cad37f450f6bb81",
+    "mixture_runner.py": "4b2ca302365586916af8cb13b6547084b71dc433500ba7f09765f82146acd9d1"
+  },
+  "validation_sha256": "4ee49b00b70c7f0e5fff6a6943b068c8cec2db66003c477bb56e026bfdfd131d",
+  "test_data": {
+    "_target_": "datasets.mixture.SymmetricGaussianMixture",
+    "a_pre": 0.5,
+    "a_post": 0.9,
+    "seed": 20261016,
+    "runs": 10,
+    "calibration_runs": 10,
+    "calibration_size": 150,
+    "size": 300,
+    "cps": 150,
+    "dim": 1,
+    "part": "test"
+  },
+  "test_bank_sha256": "ac5cf4c299f8c2b578e9d5657934314b6dc90a20507708b869ca8877c1e87760",
+  "allow_ineligible": true,
+  "evaluation_source_sha256": "f88093db89b1bec5e5b4eb6cc94b1a757f524a950cd5a5446fbe4d379b8691fd",
+  "original_name": "KLIEP64b48"
+}

@@ -1,0 +1,6540 @@
+{
+  "data": {
+    "_target_": "datasets.mixture.SymmetricGaussianMixture",
+    "a_pre": 0.5,
+    "a_post": 0.9,
+    "seed": 20261016,
+    "runs": 10,
+    "calibration_runs": 10,
+    "calibration_size": 150,
+    "size": 300,
+    "cps": 150,
+    "dim": 1,
+    "part": "val"
+  },
+  "numpy_version": "2.4.4",
+  "source_fingerprints": {
+    "algorithms/ew.py": "938011112b7c23981fe0e7ce1836ad1fab2915ba924ac36a46b0c8744657a9f0",
+    "algorithms/flh.py": "347ddb48f0d34ddab0e94ed3b1e1d3a6a674c5a292a078f3f9de6b94d59a68ef",
+    "datasets/mixture.py": "a808fea700437f871f8cd51874a086d00b4b43ea410d2afd3cad37f450f6bb81",
+    "mixture_runner.py": "d5f0efc9792eab45ad86ef621dc8a9275ebb54114ed1536187c35aaacc36df3f"
+  },
+  "candidates": [
+    {
+      "candidate_id": 0,
+      "parameters": {
+        "alpha": 0.2,
+        "lambda": 10,
+        "eta": 0.02,
+        "gamma": 0.1
+      },
+      "algorithm": {
+        "_target_": "algorithms.flh.FLH",
+        "alpha": 0.2,
+        "ew_params": {
+          "xdim": 1,
+          "lambda_": 10,
+          "eta": 0.02,
+          "gamma": 0.1,
+          "basis": {
+            "_target_": "algorithms.ew.PolyBasis",
+            "degree": 4,
+            "xdim": 1,
+            "include_cross": false
+          },
+          "reference_score": false,
+          "eta_type": "const"
+        }
+      },
+      "eligible": false,
+      "FA": 1,
+      "ND": 3,
+      "detections": 6,
+      "DD_mean": 83.83333333333333,
+      "DD_std": 44.27722012753536,
+      "threshold": 28.60743169195365,
+      "calibration_maxima": [
+        0.1669436215486626,
+        15.445163211456768,
+        28.60743169195365,
+        25.039198948065437,
+        6.838915078380602,
+        0.07666081221929733,
+        4.097711540240596,
+        4.270527624546801,
+        11.774998777117151,
+        1.0016846439018732
+      ],
+      "validation_runs": [
+        {
+          "run": 0,
+          "alarm_time": 300,
+          "outcome": "detected",
+          "delay": 150
+        },
+        {
+          "run": 1,
+          "alarm_time": 169,
+          "outcome": "detected",
+          "delay": 19
+        },
+        {
+          "run": 2,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 3,
+          "alarm_time": 251,
+          "outcome": "detected",
+          "delay": 101
+        },
+        {
+          "run": 4,
+          "alarm_time": 200,
+          "outcome": "detected",
+          "delay": 50
+        },
+        {
+          "run": 5,
+          "alarm_time": 213,
+          "outcome": "detected",
+          "delay": 63
+        },
+        {
+          "run": 6,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 7,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 8,
+          "alarm_time": 270,
+          "outcome": "detected",
+          "delay": 120
+        },
+        {
+          "run": 9,
+          "alarm_time": 19,
+          "outcome": "false_alarm",
+          "delay": null
+        }
+      ],
+      "status": "ok",
+      "statistic_paths": [
+        {
+          "run": 0,
+          "before_change": 4.242995251811173,
+          "prechange_min": -1.4315493547094942,
+          "prechange_max": 12.407606100400201,
+          "postchange_max": 28.780446241923755
+        },
+        {
+          "run": 1,
+          "before_change": 15.35963313998424,
+          "prechange_min": -4.918724294361734,
+          "prechange_max": 15.35963313998424,
+          "postchange_max": 90.93237069300511
+        },
+        {
+          "run": 2,
+          "before_change": 7.10473952441869,
+          "prechange_min": -5.124827243256583,
+          "prechange_max": 7.392602422499344,
+          "postchange_max": 24.925920227069454
+        },
+        {
+          "run": 3,
+          "before_change": -1.6760292557537753,
+          "prechange_min": -6.878084617791117,
+          "prechange_max": 5.542767857674434,
+          "postchange_max": 34.450514322603155
+        },
+        {
+          "run": 4,
+          "before_change": 7.128057528058767,
+          "prechange_min": -5.431535106054305,
+          "prechange_max": 11.826269118173258,
+          "postchange_max": 87.4965351568147
+        },
+        {
+          "run": 5,
+          "before_change": 7.851596112032254,
+          "prechange_min": -5.270995890219826,
+          "prechange_max": 9.803128748534554,
+          "postchange_max": 79.83469918500421
+        },
+        {
+          "run": 6,
+          "before_change": -2.4706073938673825,
+          "prechange_min": -3.3156321534869857,
+          "prechange_max": 2.0031969026182352,
+          "postchange_max": 16.173063356839776
+        },
+        {
+          "run": 7,
+          "before_change": -5.14273844528217,
+          "prechange_min": -18.993049149266188,
+          "prechange_max": 0.0,
+          "postchange_max": 27.86866366651725
+        },
+        {
+          "run": 8,
+          "before_change": 1.1283916312678954,
+          "prechange_min": -2.327496484237325,
+          "prechange_max": 5.241971915047769,
+          "postchange_max": 46.039052797026585
+        },
+        {
+          "run": 9,
+          "before_change": 22.319324164190462,
+          "prechange_min": -3.674740148922254,
+          "prechange_max": 40.843256794122446,
+          "postchange_max": 103.38171904888034
+        }
+      ]
+    },
+    {
+      "candidate_id": 1,
+      "parameters": {
+        "alpha": 0.2,
+        "lambda": 10,
+        "eta": 0.02,
+        "gamma": 1
+      },
+      "algorithm": {
+        "_target_": "algorithms.flh.FLH",
+        "alpha": 0.2,
+        "ew_params": {
+          "xdim": 1,
+          "lambda_": 10,
+          "eta": 0.02,
+          "gamma": 1,
+          "basis": {
+            "_target_": "algorithms.ew.PolyBasis",
+            "degree": 4,
+            "xdim": 1,
+            "include_cross": false
+          },
+          "reference_score": false,
+          "eta_type": "const"
+        }
+      },
+      "eligible": false,
+      "FA": 1,
+      "ND": 3,
+      "detections": 6,
+      "DD_mean": 81.0,
+      "DD_std": 43.37049688440288,
+      "threshold": 26.8786282979976,
+      "calibration_maxima": [
+        0.15559647108516272,
+        15.102179794909897,
+        26.8786282979976,
+        24.350453500148536,
+        6.521575244632154,
+        0.07192941105110862,
+        3.878356297282208,
+        5.090148588514971,
+        11.391110393293314,
+        1.028582126553852
+      ],
+      "validation_runs": [
+        {
+          "run": 0,
+          "alarm_time": 299,
+          "outcome": "detected",
+          "delay": 149
+        },
+        {
+          "run": 1,
+          "alarm_time": 169,
+          "outcome": "detected",
+          "delay": 19
+        },
+        {
+          "run": 2,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 3,
+          "alarm_time": 239,
+          "outcome": "detected",
+          "delay": 89
+        },
+        {
+          "run": 4,
+          "alarm_time": 199,
+          "outcome": "detected",
+          "delay": 49
+        },
+        {
+          "run": 5,
+          "alarm_time": 212,
+          "outcome": "detected",
+          "delay": 62
+        },
+        {
+          "run": 6,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 7,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 8,
+          "alarm_time": 268,
+          "outcome": "detected",
+          "delay": 118
+        },
+        {
+          "run": 9,
+          "alarm_time": 19,
+          "outcome": "false_alarm",
+          "delay": null
+        }
+      ],
+      "status": "ok",
+      "statistic_paths": [
+        {
+          "run": 0,
+          "before_change": 4.619195295461807,
+          "prechange_min": -1.4208430680083968,
+          "prechange_max": 12.188240292529908,
+          "postchange_max": 27.74394217834464
+        },
+        {
+          "run": 1,
+          "before_change": 15.232834483408745,
+          "prechange_min": -4.8434859923023375,
+          "prechange_max": 15.232834483408745,
+          "postchange_max": 87.9668714404308
+        },
+        {
+          "run": 2,
+          "before_change": 6.8216855398417735,
+          "prechange_min": -4.793914626976537,
+          "prechange_max": 7.039353042770308,
+          "postchange_max": 23.867607303739618
+        },
+        {
+          "run": 3,
+          "before_change": -0.3659182067349036,
+          "prechange_min": -6.149011001578479,
+          "prechange_max": 5.572518346381393,
+          "postchange_max": 34.57129170357365
+        },
+        {
+          "run": 4,
+          "before_change": 7.904006926189631,
+          "prechange_min": -5.331618415570979,
+          "prechange_max": 12.149646560648925,
+          "postchange_max": 85.38958519064663
+        },
+        {
+          "run": 5,
+          "before_change": 7.956558657481004,
+          "prechange_min": -5.177065603109689,
+          "prechange_max": 9.847013623847069,
+          "postchange_max": 76.65307883050221
+        },
+        {
+          "run": 6,
+          "before_change": -2.3383471906988262,
+          "prechange_min": -3.183595792930486,
+          "prechange_max": 1.9259016402460745,
+          "postchange_max": 15.347812082417363
+        },
+        {
+          "run": 7,
+          "before_change": -4.530608364789892,
+          "prechange_min": -17.442390682484135,
+          "prechange_max": 0.0,
+          "postchange_max": 25.654649180931358
+        },
+        {
+          "run": 8,
+          "before_change": 1.240099916239359,
+          "prechange_min": -2.291959159864316,
+          "prechange_max": 5.091348784953681,
+          "postchange_max": 43.99050059575728
+        },
+        {
+          "run": 9,
+          "before_change": 21.607336206662175,
+          "prechange_min": -3.6127937538670043,
+          "prechange_max": 39.26783935645881,
+          "postchange_max": 98.98430490404526
+        }
+      ]
+    },
+    {
+      "candidate_id": 2,
+      "parameters": {
+        "alpha": 0.2,
+        "lambda": 10,
+        "eta": 0.02,
+        "gamma": 2
+      },
+      "algorithm": {
+        "_target_": "algorithms.flh.FLH",
+        "alpha": 0.2,
+        "ew_params": {
+          "xdim": 1,
+          "lambda_": 10,
+          "eta": 0.02,
+          "gamma": 2,
+          "basis": {
+            "_target_": "algorithms.ew.PolyBasis",
+            "degree": 4,
+            "xdim": 1,
+            "include_cross": false
+          },
+          "reference_score": false,
+          "eta_type": "const"
+        }
+      },
+      "eligible": false,
+      "FA": 1,
+      "ND": 3,
+      "detections": 6,
+      "DD_mean": 75.33333333333333,
+      "DD_std": 38.016078469803034,
+      "threshold": 25.116421909978392,
+      "calibration_maxima": [
+        0.1432324792437787,
+        14.56975398371602,
+        25.116421909978392,
+        23.585085385847616,
+        6.189393204725763,
+        0.06676536251151188,
+        3.6522718561432015,
+        5.8026499354873735,
+        10.977085793536073,
+        1.0303149485219372
+      ],
+      "validation_runs": [
+        {
+          "run": 0,
+          "alarm_time": 275,
+          "outcome": "detected",
+          "delay": 125
+        },
+        {
+          "run": 1,
+          "alarm_time": 168,
+          "outcome": "detected",
+          "delay": 18
+        },
+        {
+          "run": 2,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 3,
+          "alarm_time": 238,
+          "outcome": "detected",
+          "delay": 88
+        },
+        {
+          "run": 4,
+          "alarm_time": 197,
+          "outcome": "detected",
+          "delay": 47
+        },
+        {
+          "run": 5,
+          "alarm_time": 208,
+          "outcome": "detected",
+          "delay": 58
+        },
+        {
+          "run": 6,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 7,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 8,
+          "alarm_time": 266,
+          "outcome": "detected",
+          "delay": 116
+        },
+        {
+          "run": 9,
+          "alarm_time": 19,
+          "outcome": "false_alarm",
+          "delay": null
+        }
+      ],
+      "status": "ok",
+      "statistic_paths": [
+        {
+          "run": 0,
+          "before_change": 4.937881787189021,
+          "prechange_min": -1.4090964226951561,
+          "prechange_max": 11.950259516298228,
+          "postchange_max": 26.88065563992373
+        },
+        {
+          "run": 1,
+          "before_change": 14.89558816197271,
+          "prechange_min": -4.761380676047224,
+          "prechange_max": 14.89558816197271,
+          "postchange_max": 84.70160883934594
+        },
+        {
+          "run": 2,
+          "before_change": 6.403302162452263,
+          "prechange_min": -4.466621177867864,
+          "prechange_max": 6.579704580302142,
+          "postchange_max": 22.588053267855614
+        },
+        {
+          "run": 3,
+          "before_change": 0.5421876539761854,
+          "prechange_min": -5.48767917469862,
+          "prechange_max": 5.557258633864734,
+          "postchange_max": 34.007543681695836
+        },
+        {
+          "run": 4,
+          "before_change": 8.376888925068345,
+          "prechange_min": -5.224657492376323,
+          "prechange_max": 12.286421918070836,
+          "postchange_max": 82.86046457755342
+        },
+        {
+          "run": 5,
+          "before_change": 7.9531298157114705,
+          "prechange_min": -5.077408959351207,
+          "prechange_max": 9.807373784476809,
+          "postchange_max": 73.4952747104384
+        },
+        {
+          "run": 6,
+          "before_change": -2.2138788299090493,
+          "prechange_min": -3.049765249563018,
+          "prechange_max": 1.8444308051610037,
+          "postchange_max": 14.638484073478025
+        },
+        {
+          "run": 7,
+          "before_change": -3.97177619851076,
+          "prechange_min": -15.9301190710693,
+          "prechange_max": 0.0,
+          "postchange_max": 23.606614977685894
+        },
+        {
+          "run": 8,
+          "before_change": 1.3019397082381303,
+          "prechange_min": -2.253905920765675,
+          "prechange_max": 4.930586329310632,
+          "postchange_max": 42.05696529577699
+        },
+        {
+          "run": 9,
+          "before_change": 20.861962708789747,
+          "prechange_min": -3.5470270245163142,
+          "prechange_max": 37.630421562191245,
+          "postchange_max": 94.79138602940063
+        }
+      ]
+    },
+    {
+      "candidate_id": 3,
+      "parameters": {
+        "alpha": 0.2,
+        "lambda": 15,
+        "eta": 0.02,
+        "gamma": 0.1
+      },
+      "algorithm": {
+        "_target_": "algorithms.flh.FLH",
+        "alpha": 0.2,
+        "ew_params": {
+          "xdim": 1,
+          "lambda_": 15,
+          "eta": 0.02,
+          "gamma": 0.1,
+          "basis": {
+            "_target_": "algorithms.ew.PolyBasis",
+            "degree": 4,
+            "xdim": 1,
+            "include_cross": false
+          },
+          "reference_score": false,
+          "eta_type": "const"
+        }
+      },
+      "eligible": false,
+      "FA": 0,
+      "ND": 4,
+      "detections": 6,
+      "DD_mean": 65.83333333333333,
+      "DD_std": 34.00204242231471,
+      "threshold": 25.657983002101346,
+      "calibration_maxima": [
+        0.0,
+        12.745122603466084,
+        25.657983002101346,
+        19.319541098332408,
+        3.278920682186295,
+        0.0,
+        2.2655585028408574,
+        6.809742730407535,
+        5.168663396546798,
+        1.9921621872019557
+      ],
+      "validation_runs": [
+        {
+          "run": 0,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 1,
+          "alarm_time": 172,
+          "outcome": "detected",
+          "delay": 22
+        },
+        {
+          "run": 2,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 3,
+          "alarm_time": 252,
+          "outcome": "detected",
+          "delay": 102
+        },
+        {
+          "run": 4,
+          "alarm_time": 199,
+          "outcome": "detected",
+          "delay": 49
+        },
+        {
+          "run": 5,
+          "alarm_time": 220,
+          "outcome": "detected",
+          "delay": 70
+        },
+        {
+          "run": 6,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 7,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 8,
+          "alarm_time": 266,
+          "outcome": "detected",
+          "delay": 116
+        },
+        {
+          "run": 9,
+          "alarm_time": 186,
+          "outcome": "detected",
+          "delay": 36
+        }
+      ],
+      "status": "ok",
+      "statistic_paths": [
+        {
+          "run": 0,
+          "before_change": 1.690678392083825,
+          "prechange_min": -1.1742504186599452,
+          "prechange_max": 7.535241368059452,
+          "postchange_max": 24.15707767777343
+        },
+        {
+          "run": 1,
+          "before_change": 11.202259098952204,
+          "prechange_min": -5.916713590818691,
+          "prechange_max": 11.202259098952204,
+          "postchange_max": 84.71329792808785
+        },
+        {
+          "run": 2,
+          "before_change": 2.706560954323308,
+          "prechange_min": -5.515385213778263,
+          "prechange_max": 2.9249043580974075,
+          "postchange_max": 17.534389739133843
+        },
+        {
+          "run": 3,
+          "before_change": -0.8013497582480937,
+          "prechange_min": -6.592031730262832,
+          "prechange_max": 3.930898616559194,
+          "postchange_max": 29.06851541724849
+        },
+        {
+          "run": 4,
+          "before_change": 10.62137910198134,
+          "prechange_min": -5.753490761051111,
+          "prechange_max": 15.758335937495808,
+          "postchange_max": 85.51414250418168
+        },
+        {
+          "run": 5,
+          "before_change": 5.787765622881757,
+          "prechange_min": -5.468418267681962,
+          "prechange_max": 7.833988821767136,
+          "postchange_max": 70.43242853559832
+        },
+        {
+          "run": 6,
+          "before_change": -1.694735056423184,
+          "prechange_min": -2.5575158293399696,
+          "prechange_max": 1.9222890643269608,
+          "postchange_max": 16.60626355075192
+        },
+        {
+          "run": 7,
+          "before_change": -4.500764752005779,
+          "prechange_min": -14.674513624650416,
+          "prechange_max": 0.0,
+          "postchange_max": 21.927305602154007
+        },
+        {
+          "run": 8,
+          "before_change": 0.6595171465526946,
+          "prechange_min": -2.746025352550145,
+          "prechange_max": 4.34227570462831,
+          "postchange_max": 42.684629925796685
+        },
+        {
+          "run": 9,
+          "before_change": 14.418282825515343,
+          "prechange_min": -3.547899416512746,
+          "prechange_max": 25.636462636356512,
+          "postchange_max": 88.64903777460677
+        }
+      ]
+    },
+    {
+      "candidate_id": 4,
+      "parameters": {
+        "alpha": 0.2,
+        "lambda": 15,
+        "eta": 0.02,
+        "gamma": 1
+      },
+      "algorithm": {
+        "_target_": "algorithms.flh.FLH",
+        "alpha": 0.2,
+        "ew_params": {
+          "xdim": 1,
+          "lambda_": 15,
+          "eta": 0.02,
+          "gamma": 1,
+          "basis": {
+            "_target_": "algorithms.ew.PolyBasis",
+            "degree": 4,
+            "xdim": 1,
+            "include_cross": false
+          },
+          "reference_score": false,
+          "eta_type": "const"
+        }
+      },
+      "eligible": false,
+      "FA": 1,
+      "ND": 4,
+      "detections": 5,
+      "DD_mean": 70.6,
+      "DD_std": 33.85025849236605,
+      "threshold": 24.186799551700837,
+      "calibration_maxima": [
+        0.0,
+        12.36827259029402,
+        24.186799551700837,
+        18.88204281872345,
+        3.147225166648555,
+        0.0,
+        2.1380761612889323,
+        7.223144210093032,
+        4.97412362366072,
+        1.8601274516028816
+      ],
+      "validation_runs": [
+        {
+          "run": 0,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 1,
+          "alarm_time": 172,
+          "outcome": "detected",
+          "delay": 22
+        },
+        {
+          "run": 2,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 3,
+          "alarm_time": 251,
+          "outcome": "detected",
+          "delay": 101
+        },
+        {
+          "run": 4,
+          "alarm_time": 197,
+          "outcome": "detected",
+          "delay": 47
+        },
+        {
+          "run": 5,
+          "alarm_time": 219,
+          "outcome": "detected",
+          "delay": 69
+        },
+        {
+          "run": 6,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 7,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 8,
+          "alarm_time": 264,
+          "outcome": "detected",
+          "delay": 114
+        },
+        {
+          "run": 9,
+          "alarm_time": 19,
+          "outcome": "false_alarm",
+          "delay": null
+        }
+      ],
+      "status": "ok",
+      "statistic_paths": [
+        {
+          "run": 0,
+          "before_change": 1.9263019869871911,
+          "prechange_min": -1.1672778557765757,
+          "prechange_max": 7.425308748203485,
+          "postchange_max": 23.29500796401055
+        },
+        {
+          "run": 1,
+          "before_change": 10.970266963903718,
+          "prechange_min": -5.816718663472006,
+          "prechange_max": 10.970266963903718,
+          "postchange_max": 81.74135402487522
+        },
+        {
+          "run": 2,
+          "before_change": 2.5548368653413718,
+          "prechange_min": -5.281456506072232,
+          "prechange_max": 2.743338937842381,
+          "postchange_max": 16.630674429290664
+        },
+        {
+          "run": 3,
+          "before_change": -0.1851649074181907,
+          "prechange_min": -6.114621379653784,
+          "prechange_max": 4.105663982868226,
+          "postchange_max": 28.793381752523942
+        },
+        {
+          "run": 4,
+          "before_change": 10.648944772765752,
+          "prechange_min": -5.676668872756448,
+          "prechange_max": 15.454451676720456,
+          "postchange_max": 83.05502220391043
+        },
+        {
+          "run": 5,
+          "before_change": 5.826966425924759,
+          "prechange_min": -5.3904943061991055,
+          "prechange_max": 7.847009695427545,
+          "postchange_max": 67.88103775087097
+        },
+        {
+          "run": 6,
+          "before_change": -1.6747565551886652,
+          "prechange_min": -2.5003344572811734,
+          "prechange_max": 1.81238016495643,
+          "postchange_max": 15.765650873799387
+        },
+        {
+          "run": 7,
+          "before_change": -4.181088659064834,
+          "prechange_min": -13.754288099083212,
+          "prechange_max": 0.0,
+          "postchange_max": 20.51657669393532
+        },
+        {
+          "run": 8,
+          "before_change": 0.6774399694313828,
+          "prechange_min": -2.7377615296684468,
+          "prechange_max": 4.209348855111907,
+          "postchange_max": 40.9228574237774
+        },
+        {
+          "run": 9,
+          "before_change": 14.176277844002552,
+          "prechange_min": -3.5056097960139585,
+          "prechange_max": 24.9119315717203,
+          "postchange_max": 85.74060176793276
+        }
+      ]
+    },
+    {
+      "candidate_id": 5,
+      "parameters": {
+        "alpha": 0.2,
+        "lambda": 15,
+        "eta": 0.02,
+        "gamma": 2
+      },
+      "algorithm": {
+        "_target_": "algorithms.flh.FLH",
+        "alpha": 0.2,
+        "ew_params": {
+          "xdim": 1,
+          "lambda_": 15,
+          "eta": 0.02,
+          "gamma": 2,
+          "basis": {
+            "_target_": "algorithms.ew.PolyBasis",
+            "degree": 4,
+            "xdim": 1,
+            "include_cross": false
+          },
+          "reference_score": false,
+          "eta_type": "const"
+        }
+      },
+      "eligible": false,
+      "FA": 1,
+      "ND": 4,
+      "detections": 5,
+      "DD_mean": 68.6,
+      "DD_std": 33.230106831004925,
+      "threshold": 22.67499287223071,
+      "calibration_maxima": [
+        0.0,
+        11.90841248160233,
+        22.67499287223071,
+        18.410030028665965,
+        3.0075879185210903,
+        0.0,
+        2.1154102735949394,
+        7.585959280054944,
+        4.7657170305575285,
+        1.7227379598687484
+      ],
+      "validation_runs": [
+        {
+          "run": 0,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 1,
+          "alarm_time": 170,
+          "outcome": "detected",
+          "delay": 20
+        },
+        {
+          "run": 2,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 3,
+          "alarm_time": 247,
+          "outcome": "detected",
+          "delay": 97
+        },
+        {
+          "run": 4,
+          "alarm_time": 197,
+          "outcome": "detected",
+          "delay": 47
+        },
+        {
+          "run": 5,
+          "alarm_time": 217,
+          "outcome": "detected",
+          "delay": 67
+        },
+        {
+          "run": 6,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 7,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 8,
+          "alarm_time": 262,
+          "outcome": "detected",
+          "delay": 112
+        },
+        {
+          "run": 9,
+          "alarm_time": 19,
+          "outcome": "false_alarm",
+          "delay": null
+        }
+      ],
+      "status": "ok",
+      "statistic_paths": [
+        {
+          "run": 0,
+          "before_change": 2.1376092821781825,
+          "prechange_min": -1.1596087345909782,
+          "prechange_max": 7.3046025246192725,
+          "postchange_max": 22.488079010736868
+        },
+        {
+          "run": 1,
+          "before_change": 10.644706553591774,
+          "prechange_min": -5.708336016899356,
+          "prechange_max": 10.644706553591774,
+          "postchange_max": 78.52046854892649
+        },
+        {
+          "run": 2,
+          "before_change": 2.3519425442711253,
+          "prechange_min": -5.044226520607765,
+          "prechange_max": 2.516950731329757,
+          "postchange_max": 15.614199650501575
+        },
+        {
+          "run": 3,
+          "before_change": 0.26447837114487527,
+          "prechange_min": -5.651302571321374,
+          "prechange_max": 4.1916021167866475,
+          "postchange_max": 28.13558170114331
+        },
+        {
+          "run": 4,
+          "before_change": 10.542624803937422,
+          "prechange_min": -5.59238905866248,
+          "prechange_max": 15.066476026715069,
+          "postchange_max": 80.2888041878757
+        },
+        {
+          "run": 5,
+          "before_change": 5.8152630811523025,
+          "prechange_min": -5.306497620938606,
+          "prechange_max": 7.819007894494021,
+          "postchange_max": 65.2244937779063
+        },
+        {
+          "run": 6,
+          "before_change": -1.6589597919035555,
+          "prechange_min": -2.4428020236512715,
+          "prechange_max": 1.6967782011573078,
+          "postchange_max": 14.959231225889255
+        },
+        {
+          "run": 7,
+          "before_change": -3.87450462852906,
+          "prechange_min": -12.83810668002171,
+          "prechange_max": 0.0,
+          "postchange_max": 19.174126748749273
+        },
+        {
+          "run": 8,
+          "before_change": 0.6732042878272608,
+          "prechange_min": -2.7278028389010878,
+          "prechange_max": 4.068142611866671,
+          "postchange_max": 39.16256671410102
+        },
+        {
+          "run": 9,
+          "before_change": 13.883641669989895,
+          "prechange_min": -3.4598748106499615,
+          "prechange_max": 24.142885444486122,
+          "postchange_max": 82.75494782292795
+        }
+      ]
+    },
+    {
+      "candidate_id": 6,
+      "parameters": {
+        "alpha": 0.2,
+        "lambda": 20,
+        "eta": 0.02,
+        "gamma": 0.1
+      },
+      "algorithm": {
+        "_target_": "algorithms.flh.FLH",
+        "alpha": 0.2,
+        "ew_params": {
+          "xdim": 1,
+          "lambda_": 20,
+          "eta": 0.02,
+          "gamma": 0.1,
+          "basis": {
+            "_target_": "algorithms.ew.PolyBasis",
+            "degree": 4,
+            "xdim": 1,
+            "include_cross": false
+          },
+          "reference_score": false,
+          "eta_type": "const"
+        }
+      },
+      "eligible": false,
+      "FA": 0,
+      "ND": 4,
+      "detections": 6,
+      "DD_mean": 69.5,
+      "DD_std": 31.041638702448253,
+      "threshold": 21.411150725124003,
+      "calibration_maxima": [
+        0.0,
+        10.677991393112993,
+        21.411150725124003,
+        15.001614360011772,
+        1.6353532440164007,
+        0.0,
+        1.3145754163926,
+        6.763837906251723,
+        1.9426618679296084,
+        1.4739243187910684
+      ],
+      "validation_runs": [
+        {
+          "run": 0,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 1,
+          "alarm_time": 178,
+          "outcome": "detected",
+          "delay": 28
+        },
+        {
+          "run": 2,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 3,
+          "alarm_time": 253,
+          "outcome": "detected",
+          "delay": 103
+        },
+        {
+          "run": 4,
+          "alarm_time": 197,
+          "outcome": "detected",
+          "delay": 47
+        },
+        {
+          "run": 5,
+          "alarm_time": 232,
+          "outcome": "detected",
+          "delay": 82
+        },
+        {
+          "run": 6,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 7,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 8,
+          "alarm_time": 261,
+          "outcome": "detected",
+          "delay": 111
+        },
+        {
+          "run": 9,
+          "alarm_time": 196,
+          "outcome": "detected",
+          "delay": 46
+        }
+      ],
+      "status": "ok",
+      "statistic_paths": [
+        {
+          "run": 0,
+          "before_change": -0.03323377170357844,
+          "prechange_min": -0.9867895290233708,
+          "prechange_max": 4.6377974171900025,
+          "postchange_max": 19.95146344843951
+        },
+        {
+          "run": 1,
+          "before_change": 7.576129701167048,
+          "prechange_min": -6.333575434705406,
+          "prechange_max": 8.121847060040576,
+          "postchange_max": 78.00455817858403
+        },
+        {
+          "run": 2,
+          "before_change": -0.022311799935010868,
+          "prechange_min": -5.666586206690379,
+          "prechange_max": 0.20859096629163787,
+          "postchange_max": 11.52966315400964
+        },
+        {
+          "run": 3,
+          "before_change": -1.0709131566726455,
+          "prechange_min": -6.5575504424299496,
+          "prechange_max": 3.292233838286439,
+          "postchange_max": 23.70751597440885
+        },
+        {
+          "run": 4,
+          "before_change": 10.765890228621988,
+          "prechange_min": -6.720357399681561,
+          "prechange_max": 16.118595761045356,
+          "postchange_max": 80.46739750468355
+        },
+        {
+          "run": 5,
+          "before_change": 4.009905125915623,
+          "prechange_min": -5.463595810976027,
+          "prechange_max": 6.234973776887706,
+          "postchange_max": 62.10802672420806
+        },
+        {
+          "run": 6,
+          "before_change": -2.24622592168717,
+          "prechange_min": -2.9244261987902433,
+          "prechange_max": 0.9198872192519545,
+          "postchange_max": 14.74368596657257
+        },
+        {
+          "run": 7,
+          "before_change": -4.807975228603844,
+          "prechange_min": -12.284557321128396,
+          "prechange_max": 0.0,
+          "postchange_max": 16.382866419981212
+        },
+        {
+          "run": 8,
+          "before_change": -0.21885957908852305,
+          "prechange_min": -3.5119931979776915,
+          "prechange_max": 3.337449272127399,
+          "postchange_max": 38.84105630981733
+        },
+        {
+          "run": 9,
+          "before_change": 9.67190315497129,
+          "prechange_min": -3.4096559474685826,
+          "prechange_max": 17.746505545940543,
+          "postchange_max": 78.52705280327481
+        }
+      ]
+    },
+    {
+      "candidate_id": 7,
+      "parameters": {
+        "alpha": 0.2,
+        "lambda": 20,
+        "eta": 0.02,
+        "gamma": 1
+      },
+      "algorithm": {
+        "_target_": "algorithms.flh.FLH",
+        "alpha": 0.2,
+        "ew_params": {
+          "xdim": 1,
+          "lambda_": 20,
+          "eta": 0.02,
+          "gamma": 1,
+          "basis": {
+            "_target_": "algorithms.ew.PolyBasis",
+            "degree": 4,
+            "xdim": 1,
+            "include_cross": false
+          },
+          "reference_score": false,
+          "eta_type": "const"
+        }
+      },
+      "eligible": false,
+      "FA": 0,
+      "ND": 4,
+      "detections": 6,
+      "DD_mean": 67.66666666666667,
+      "DD_std": 30.771559740918054,
+      "threshold": 20.22931276399539,
+      "calibration_maxima": [
+        0.0,
+        10.326952646415641,
+        20.22931276399539,
+        14.707000255136704,
+        1.579881002586355,
+        0.0,
+        1.308847428480071,
+        7.022244852366924,
+        1.832337130780953,
+        1.3628863129083886
+      ],
+      "validation_runs": [
+        {
+          "run": 0,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 1,
+          "alarm_time": 177,
+          "outcome": "detected",
+          "delay": 27
+        },
+        {
+          "run": 2,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 3,
+          "alarm_time": 252,
+          "outcome": "detected",
+          "delay": 102
+        },
+        {
+          "run": 4,
+          "alarm_time": 197,
+          "outcome": "detected",
+          "delay": 47
+        },
+        {
+          "run": 5,
+          "alarm_time": 226,
+          "outcome": "detected",
+          "delay": 76
+        },
+        {
+          "run": 6,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 7,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 8,
+          "alarm_time": 260,
+          "outcome": "detected",
+          "delay": 110
+        },
+        {
+          "run": 9,
+          "alarm_time": 194,
+          "outcome": "detected",
+          "delay": 44
+        }
+      ],
+      "status": "ok",
+      "statistic_paths": [
+        {
+          "run": 0,
+          "before_change": 0.13738705105725302,
+          "prechange_min": -0.9819573637118113,
+          "prechange_max": 4.5661949139126,
+          "postchange_max": 19.269029240254326
+        },
+        {
+          "run": 1,
+          "before_change": 7.38791097931707,
+          "prechange_min": -6.2309492584354835,
+          "prechange_max": 7.896313148989609,
+          "postchange_max": 75.18335015866379
+        },
+        {
+          "run": 2,
+          "before_change": -0.08777233021024244,
+          "prechange_min": -5.489799871970273,
+          "prechange_max": 0.11782262103771757,
+          "postchange_max": 10.83165323752418
+        },
+        {
+          "run": 3,
+          "before_change": -0.7377591440076614,
+          "prechange_min": -6.191479496535649,
+          "prechange_max": 3.3164056758298806,
+          "postchange_max": 23.308059913639624
+        },
+        {
+          "run": 4,
+          "before_change": 10.55938786068316,
+          "prechange_min": -6.65465135214626,
+          "prechange_max": 15.648280622539065,
+          "postchange_max": 78.04093688658932
+        },
+        {
+          "run": 5,
+          "before_change": 4.042866940074859,
+          "prechange_min": -5.401494154113756,
+          "prechange_max": 6.248318485732888,
+          "postchange_max": 59.98632096829701
+        },
+        {
+          "run": 6,
+          "before_change": -2.2466431626756673,
+          "prechange_min": -2.89310954667652,
+          "prechange_max": 0.826130683212952,
+          "postchange_max": 13.980873339872687
+        },
+        {
+          "run": 7,
+          "before_change": -4.589690043803749,
+          "prechange_min": -11.693505640234168,
+          "prechange_max": 0.0,
+          "postchange_max": 15.264317827808753
+        },
+        {
+          "run": 8,
+          "before_change": -0.21860488803378075,
+          "prechange_min": -3.486361455516249,
+          "prechange_max": 3.2311484177218457,
+          "postchange_max": 37.303706590255786
+        },
+        {
+          "run": 9,
+          "before_change": 9.569596893116849,
+          "prechange_min": -3.376151244695931,
+          "prechange_max": 17.334130915611773,
+          "postchange_max": 76.2266780240812
+        }
+      ]
+    },
+    {
+      "candidate_id": 8,
+      "parameters": {
+        "alpha": 0.2,
+        "lambda": 20,
+        "eta": 0.02,
+        "gamma": 2
+      },
+      "algorithm": {
+        "_target_": "algorithms.flh.FLH",
+        "alpha": 0.2,
+        "ew_params": {
+          "xdim": 1,
+          "lambda_": 20,
+          "eta": 0.02,
+          "gamma": 2,
+          "basis": {
+            "_target_": "algorithms.ew.PolyBasis",
+            "degree": 4,
+            "xdim": 1,
+            "include_cross": false
+          },
+          "reference_score": false,
+          "eta_type": "const"
+        }
+      },
+      "eligible": false,
+      "FA": 0,
+      "ND": 4,
+      "detections": 6,
+      "DD_mean": 66.16666666666667,
+      "DD_std": 30.20715514943806,
+      "threshold": 19.009278200068042,
+      "calibration_maxima": [
+        0.0,
+        9.929025321182728,
+        19.009278200068042,
+        14.400187596456343,
+        1.5204652355607624,
+        0.0,
+        1.2850216324880606,
+        7.251011197458169,
+        1.714336738469303,
+        1.2498519645622874
+      ],
+      "validation_runs": [
+        {
+          "run": 0,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 1,
+          "alarm_time": 177,
+          "outcome": "detected",
+          "delay": 27
+        },
+        {
+          "run": 2,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 3,
+          "alarm_time": 251,
+          "outcome": "detected",
+          "delay": 101
+        },
+        {
+          "run": 4,
+          "alarm_time": 196,
+          "outcome": "detected",
+          "delay": 46
+        },
+        {
+          "run": 5,
+          "alarm_time": 222,
+          "outcome": "detected",
+          "delay": 72
+        },
+        {
+          "run": 6,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 7,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 8,
+          "alarm_time": 258,
+          "outcome": "detected",
+          "delay": 108
+        },
+        {
+          "run": 9,
+          "alarm_time": 193,
+          "outcome": "detected",
+          "delay": 43
+        }
+      ],
+      "status": "ok",
+      "statistic_paths": [
+        {
+          "run": 0,
+          "before_change": 0.2974886954220537,
+          "prechange_min": -0.9766331941698589,
+          "prechange_max": 4.487926476529916,
+          "postchange_max": 18.599850332823138
+        },
+        {
+          "run": 1,
+          "before_change": 7.149974858120395,
+          "prechange_min": -6.119600470027983,
+          "prechange_max": 7.65447134709332,
+          "postchange_max": 72.14681155436944
+        },
+        {
+          "run": 2,
+          "before_change": -0.17751909146450373,
+          "prechange_min": -5.3078653742407305,
+          "prechange_max": 0.00721832501147901,
+          "postchange_max": 10.072690629205894
+        },
+        {
+          "run": 3,
+          "before_change": -0.48436064503826515,
+          "prechange_min": -5.827651985477914,
+          "prechange_max": 3.2964634473274685,
+          "postchange_max": 22.672658628589545
+        },
+        {
+          "run": 4,
+          "before_change": 10.27837871611128,
+          "prechange_min": -6.5825814245212015,
+          "prechange_max": 15.125773465399778,
+          "postchange_max": 75.3651478177838
+        },
+        {
+          "run": 5,
+          "before_change": 4.047476951718686,
+          "prechange_min": -5.336444185279149,
+          "prechange_max": 6.236816218811278,
+          "postchange_max": 57.733359081664105
+        },
+        {
+          "run": 6,
+          "before_change": -2.2495200742268793,
+          "prechange_min": -2.8611018101838432,
+          "prechange_max": 0.72723029243177,
+          "postchange_max": 13.2190518160738
+        },
+        {
+          "run": 7,
+          "before_change": -4.374332112318257,
+          "prechange_min": -11.095697723893512,
+          "prechange_max": 0.0,
+          "postchange_max": 14.167316557772523
+        },
+        {
+          "run": 8,
+          "before_change": -0.2297691505160273,
+          "prechange_min": -3.4584896884834784,
+          "prechange_max": 3.1179424696963984,
+          "postchange_max": 35.729323304647124
+        },
+        {
+          "run": 9,
+          "before_change": 9.431763155361576,
+          "prechange_min": -3.3396522867501783,
+          "prechange_max": 16.891873408757267,
+          "postchange_max": 73.79279124840166
+        }
+      ]
+    },
+    {
+      "candidate_id": 9,
+      "parameters": {
+        "alpha": 0.2,
+        "lambda": 25,
+        "eta": 0.02,
+        "gamma": 0.1
+      },
+      "algorithm": {
+        "_target_": "algorithms.flh.FLH",
+        "alpha": 0.2,
+        "ew_params": {
+          "xdim": 1,
+          "lambda_": 25,
+          "eta": 0.02,
+          "gamma": 0.1,
+          "basis": {
+            "_target_": "algorithms.ew.PolyBasis",
+            "degree": 4,
+            "xdim": 1,
+            "include_cross": false
+          },
+          "reference_score": false,
+          "eta_type": "const"
+        }
+      },
+      "eligible": false,
+      "FA": 0,
+      "ND": 4,
+      "detections": 6,
+      "DD_mean": 70.0,
+      "DD_std": 29.314387821227538,
+      "threshold": 17.318299027323036,
+      "calibration_maxima": [
+        0.0,
+        8.982768517136048,
+        17.318299027323036,
+        12.322404409154526,
+        0.8103150027143575,
+        0.0,
+        0.48255438723479216,
+        6.268882220442549,
+        0.3325960776074499,
+        0.7927275144060104
+      ],
+      "validation_runs": [
+        {
+          "run": 0,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 1,
+          "alarm_time": 182,
+          "outcome": "detected",
+          "delay": 32
+        },
+        {
+          "run": 2,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 3,
+          "alarm_time": 253,
+          "outcome": "detected",
+          "delay": 103
+        },
+        {
+          "run": 4,
+          "alarm_time": 197,
+          "outcome": "detected",
+          "delay": 47
+        },
+        {
+          "run": 5,
+          "alarm_time": 234,
+          "outcome": "detected",
+          "delay": 84
+        },
+        {
+          "run": 6,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 7,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 8,
+          "alarm_time": 257,
+          "outcome": "detected",
+          "delay": 107
+        },
+        {
+          "run": 9,
+          "alarm_time": 197,
+          "outcome": "detected",
+          "delay": 47
+        }
+      ],
+      "status": "ok",
+      "statistic_paths": [
+        {
+          "run": 0,
+          "before_change": -1.2359237223840225,
+          "prechange_min": -1.514218701326918,
+          "prechange_max": 2.726310142465959,
+          "postchange_max": 16.50809502544871
+        },
+        {
+          "run": 1,
+          "before_change": 4.74763131219872,
+          "prechange_min": -6.500710929567468,
+          "prechange_max": 6.52084886171135,
+          "postchange_max": 71.59553268420771
+        },
+        {
+          "run": 2,
+          "before_change": -1.8334524929437421,
+          "prechange_min": -5.75690352809622,
+          "prechange_max": 0.0,
+          "postchange_max": 6.814571549132083
+        },
+        {
+          "run": 3,
+          "before_change": -1.6203963986546484,
+          "prechange_min": -6.520743028808596,
+          "prechange_max": 2.479844098876409,
+          "postchange_max": 18.849460503187842
+        },
+        {
+          "run": 4,
+          "before_change": 9.765636000954196,
+          "prechange_min": -7.443310508445208,
+          "prechange_max": 15.220653296026114,
+          "postchange_max": 74.59866184744901
+        },
+        {
+          "run": 5,
+          "before_change": 2.5830140132674018,
+          "prechange_min": -5.654569299010504,
+          "prechange_max": 4.978222673784984,
+          "postchange_max": 54.89202371558824
+        },
+        {
+          "run": 6,
+          "before_change": -3.0265192933666754,
+          "prechange_min": -3.4713461878215135,
+          "prechange_max": 0.0,
+          "postchange_max": 12.378029381416951
+        },
+        {
+          "run": 7,
+          "before_change": -5.36401530035441,
+          "prechange_min": -10.909544404248962,
+          "prechange_max": 0.0,
+          "postchange_max": 11.055244136352172
+        },
+        {
+          "run": 8,
+          "before_change": -1.0717576005177918,
+          "prechange_min": -3.9760894009560452,
+          "prechange_max": 2.44234739793991,
+          "postchange_max": 35.12751863680788
+        },
+        {
+          "run": 9,
+          "before_change": 6.507945187753361,
+          "prechange_min": -3.2538804052670036,
+          "prechange_max": 12.930980644739837,
+          "postchange_max": 70.65051719299822
+        }
+      ]
+    },
+    {
+      "candidate_id": 10,
+      "parameters": {
+        "alpha": 0.2,
+        "lambda": 25,
+        "eta": 0.02,
+        "gamma": 1
+      },
+      "algorithm": {
+        "_target_": "algorithms.flh.FLH",
+        "alpha": 0.2,
+        "ew_params": {
+          "xdim": 1,
+          "lambda_": 25,
+          "eta": 0.02,
+          "gamma": 1,
+          "basis": {
+            "_target_": "algorithms.ew.PolyBasis",
+            "degree": 4,
+            "xdim": 1,
+            "include_cross": false
+          },
+          "reference_score": false,
+          "eta_type": "const"
+        }
+      },
+      "eligible": false,
+      "FA": 0,
+      "ND": 4,
+      "detections": 6,
+      "DD_mean": 69.16666666666667,
+      "DD_std": 29.168571366379183,
+      "threshold": 16.396597936801022,
+      "calibration_maxima": [
+        0.0,
+        8.673944272297737,
+        16.396597936801022,
+        12.052119042122325,
+        0.7814451842070929,
+        0.0,
+        0.46961012856424134,
+        6.218736495849825,
+        0.32361737325879214,
+        0.7188628022696566
+      ],
+      "validation_runs": [
+        {
+          "run": 0,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 1,
+          "alarm_time": 181,
+          "outcome": "detected",
+          "delay": 31
+        },
+        {
+          "run": 2,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 3,
+          "alarm_time": 253,
+          "outcome": "detected",
+          "delay": 103
+        },
+        {
+          "run": 4,
+          "alarm_time": 197,
+          "outcome": "detected",
+          "delay": 47
+        },
+        {
+          "run": 5,
+          "alarm_time": 233,
+          "outcome": "detected",
+          "delay": 83
+        },
+        {
+          "run": 6,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 7,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 8,
+          "alarm_time": 255,
+          "outcome": "detected",
+          "delay": 105
+        },
+        {
+          "run": 9,
+          "alarm_time": 196,
+          "outcome": "detected",
+          "delay": 46
+        }
+      ],
+      "status": "ok",
+      "statistic_paths": [
+        {
+          "run": 0,
+          "before_change": -1.1021350358197637,
+          "prechange_min": -1.3757791907314356,
+          "prechange_max": 2.6786074344069384,
+          "postchange_max": 15.955999631540578
+        },
+        {
+          "run": 1,
+          "before_change": 4.615888964807432,
+          "prechange_min": -6.401373346033385,
+          "prechange_max": 6.341768535253983,
+          "postchange_max": 68.95716305751023
+        },
+        {
+          "run": 2,
+          "before_change": -1.852349033504943,
+          "prechange_min": -5.616767631178355,
+          "prechange_max": 0.0,
+          "postchange_max": 6.31496212992775
+        },
+        {
+          "run": 3,
+          "before_change": -1.4164072902694187,
+          "prechange_min": -6.230154152960644,
+          "prechange_max": 2.4488301610915038,
+          "postchange_max": 18.43672691745259
+        },
+        {
+          "run": 4,
+          "before_change": 9.496003689964812,
+          "prechange_min": -7.3671173573959905,
+          "prechange_max": 14.730548346146776,
+          "postchange_max": 72.3120493455363
+        },
+        {
+          "run": 5,
+          "before_change": 2.6175153313606287,
+          "prechange_min": -5.594054088289916,
+          "prechange_max": 4.991118137414425,
+          "postchange_max": 53.077269456481076
+        },
+        {
+          "run": 6,
+          "before_change": -3.027946709112342,
+          "prechange_min": -3.4473211555759704,
+          "prechange_max": 0.0,
+          "postchange_max": 11.69453774478876
+        },
+        {
+          "run": 7,
+          "before_change": -5.184767967917956,
+          "prechange_min": -10.5017085415958,
+          "prechange_max": 0.0,
+          "postchange_max": 10.208667925835755
+        },
+        {
+          "run": 8,
+          "before_change": -1.0722822393750349,
+          "prechange_min": -3.942589001284226,
+          "prechange_max": 2.358266335244066,
+          "postchange_max": 33.76272627226027
+        },
+        {
+          "run": 9,
+          "before_change": 6.46043200808619,
+          "prechange_min": -3.225931436800324,
+          "prechange_max": 12.668382767497341,
+          "postchange_max": 68.68575742976653
+        }
+      ]
+    },
+    {
+      "candidate_id": 11,
+      "parameters": {
+        "alpha": 0.2,
+        "lambda": 25,
+        "eta": 0.02,
+        "gamma": 2
+      },
+      "algorithm": {
+        "_target_": "algorithms.flh.FLH",
+        "alpha": 0.2,
+        "ew_params": {
+          "xdim": 1,
+          "lambda_": 25,
+          "eta": 0.02,
+          "gamma": 2,
+          "basis": {
+            "_target_": "algorithms.ew.PolyBasis",
+            "degree": 4,
+            "xdim": 1,
+            "include_cross": false
+          },
+          "reference_score": false,
+          "eta_type": "const"
+        }
+      },
+      "eligible": false,
+      "FA": 0,
+      "ND": 4,
+      "detections": 6,
+      "DD_mean": 68.5,
+      "DD_std": 29.244657631779518,
+      "threshold": 15.443981710823927,
+      "calibration_maxima": [
+        0.0,
+        8.333817211377637,
+        15.443981710823927,
+        11.76314839012068,
+        0.7503912340640211,
+        0.0,
+        0.4458799319910085,
+        6.377902245720136,
+        0.3137989827514611,
+        0.6426271390010481
+      ],
+      "validation_runs": [
+        {
+          "run": 0,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 1,
+          "alarm_time": 180,
+          "outcome": "detected",
+          "delay": 30
+        },
+        {
+          "run": 2,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 3,
+          "alarm_time": 252,
+          "outcome": "detected",
+          "delay": 102
+        },
+        {
+          "run": 4,
+          "alarm_time": 196,
+          "outcome": "detected",
+          "delay": 46
+        },
+        {
+          "run": 5,
+          "alarm_time": 232,
+          "outcome": "detected",
+          "delay": 82
+        },
+        {
+          "run": 6,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 7,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 8,
+          "alarm_time": 255,
+          "outcome": "detected",
+          "delay": 105
+        },
+        {
+          "run": 9,
+          "alarm_time": 196,
+          "outcome": "detected",
+          "delay": 46
+        }
+      ],
+      "status": "ok",
+      "statistic_paths": [
+        {
+          "run": 0,
+          "before_change": -0.9724952631863388,
+          "prechange_min": -1.2395637321942203,
+          "prechange_max": 2.6265468387785926,
+          "postchange_max": 15.400178197850295
+        },
+        {
+          "run": 1,
+          "before_change": 4.454701075384257,
+          "prechange_min": -6.293442944343784,
+          "prechange_max": 6.149502976098493,
+          "postchange_max": 66.12868953786364
+        },
+        {
+          "run": 2,
+          "before_change": -1.883894143108371,
+          "prechange_min": -5.470790963947859,
+          "prechange_max": 0.0,
+          "postchange_max": 5.78041347023661
+        },
+        {
+          "run": 3,
+          "before_change": -1.2533874934862297,
+          "prechange_min": -5.937424639593836,
+          "prechange_max": 2.3932294283947115,
+          "postchange_max": 17.867672107854716
+        },
+        {
+          "run": 4,
+          "before_change": 9.178273960226484,
+          "prechange_min": -7.283944467285501,
+          "prechange_max": 14.201653526388874,
+          "postchange_max": 69.81431776689014
+        },
+        {
+          "run": 5,
+          "before_change": 2.634672859482592,
+          "prechange_min": -5.528695412877141,
+          "prechange_max": 4.987263244231961,
+          "postchange_max": 51.13161315739214
+        },
+        {
+          "run": 6,
+          "before_change": -3.0306126790127905,
+          "prechange_min": -3.4221892521543467,
+          "prechange_max": 0.0,
+          "postchange_max": 10.998275840029407
+        },
+        {
+          "run": 7,
+          "before_change": -5.005004549995228,
+          "prechange_min": -10.083733477148833,
+          "prechange_max": 0.0,
+          "postchange_max": 9.362013462626493
+        },
+        {
+          "run": 8,
+          "before_change": -1.0791619273919864,
+          "prechange_min": -3.9059144474350873,
+          "prechange_max": 2.268458599690206,
+          "postchange_max": 32.34660941850649
+        },
+        {
+          "run": 9,
+          "before_change": 6.389657663812628,
+          "prechange_min": -3.195376507752389,
+          "prechange_max": 12.385059870107224,
+          "postchange_max": 66.58151667685158
+        }
+      ]
+    },
+    {
+      "candidate_id": 12,
+      "parameters": {
+        "alpha": 0.5,
+        "lambda": 10,
+        "eta": 0.02,
+        "gamma": 0.1
+      },
+      "algorithm": {
+        "_target_": "algorithms.flh.FLH",
+        "alpha": 0.5,
+        "ew_params": {
+          "xdim": 1,
+          "lambda_": 10,
+          "eta": 0.02,
+          "gamma": 0.1,
+          "basis": {
+            "_target_": "algorithms.ew.PolyBasis",
+            "degree": 4,
+            "xdim": 1,
+            "include_cross": false
+          },
+          "reference_score": false,
+          "eta_type": "const"
+        }
+      },
+      "eligible": false,
+      "FA": 0,
+      "ND": 4,
+      "detections": 6,
+      "DD_mean": 79.5,
+      "DD_std": 39.02456491322699,
+      "threshold": 35.95927984224028,
+      "calibration_maxima": [
+        0.18675084370734485,
+        11.202688671572957,
+        35.95927984224028,
+        19.903573890844637,
+        5.740483234101142,
+        0.1932616316328435,
+        2.9380261839355732,
+        5.32840465135361,
+        13.14721552246866,
+        2.0664949608692496
+      ],
+      "validation_runs": [
+        {
+          "run": 0,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 1,
+          "alarm_time": 172,
+          "outcome": "detected",
+          "delay": 22
+        },
+        {
+          "run": 2,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 3,
+          "alarm_time": 252,
+          "outcome": "detected",
+          "delay": 102
+        },
+        {
+          "run": 4,
+          "alarm_time": 201,
+          "outcome": "detected",
+          "delay": 51
+        },
+        {
+          "run": 5,
+          "alarm_time": 218,
+          "outcome": "detected",
+          "delay": 68
+        },
+        {
+          "run": 6,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 7,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 8,
+          "alarm_time": 295,
+          "outcome": "detected",
+          "delay": 145
+        },
+        {
+          "run": 9,
+          "alarm_time": 239,
+          "outcome": "detected",
+          "delay": 89
+        }
+      ],
+      "status": "ok",
+      "statistic_paths": [
+        {
+          "run": 0,
+          "before_change": -0.24029517326781757,
+          "prechange_min": -1.372686614248515,
+          "prechange_max": 12.47746360647428,
+          "postchange_max": 19.896841630152466
+        },
+        {
+          "run": 1,
+          "before_change": 18.2228738169456,
+          "prechange_min": -3.6557154943233954,
+          "prechange_max": 18.2228738169456,
+          "postchange_max": 86.76622461788952
+        },
+        {
+          "run": 2,
+          "before_change": 7.741238653308869,
+          "prechange_min": -3.687706803642328,
+          "prechange_max": 7.942497039448888,
+          "postchange_max": 28.64110789093131
+        },
+        {
+          "run": 3,
+          "before_change": -0.98962130272362,
+          "prechange_min": -11.932942511953392,
+          "prechange_max": 5.006635446067673,
+          "postchange_max": 40.574283173843966
+        },
+        {
+          "run": 4,
+          "before_change": 6.110801132170524,
+          "prechange_min": -4.967433995594476,
+          "prechange_max": 10.887211965320141,
+          "postchange_max": 88.4087204137702
+        },
+        {
+          "run": 5,
+          "before_change": 3.5409013335299946,
+          "prechange_min": -4.149427881169391,
+          "prechange_max": 6.523922684805264,
+          "postchange_max": 75.8914278409056
+        },
+        {
+          "run": 6,
+          "before_change": -5.489123600188023,
+          "prechange_min": -5.629410313843138,
+          "prechange_max": 0.0,
+          "postchange_max": 8.873771977026507
+        },
+        {
+          "run": 7,
+          "before_change": -11.017731477083636,
+          "prechange_min": -25.69308412228087,
+          "prechange_max": 0.0,
+          "postchange_max": 30.3374709998277
+        },
+        {
+          "run": 8,
+          "before_change": -2.70727573234948,
+          "prechange_min": -2.70727573234948,
+          "prechange_max": 6.161633079554214,
+          "postchange_max": 36.374549434447374
+        },
+        {
+          "run": 9,
+          "before_change": -13.712923299800156,
+          "prechange_min": -13.712923299800156,
+          "prechange_max": 29.652214374544556,
+          "postchange_max": 73.63563629577402
+        }
+      ]
+    },
+    {
+      "candidate_id": 13,
+      "parameters": {
+        "alpha": 0.5,
+        "lambda": 10,
+        "eta": 0.02,
+        "gamma": 1
+      },
+      "algorithm": {
+        "_target_": "algorithms.flh.FLH",
+        "alpha": 0.5,
+        "ew_params": {
+          "xdim": 1,
+          "lambda_": 10,
+          "eta": 0.02,
+          "gamma": 1,
+          "basis": {
+            "_target_": "algorithms.ew.PolyBasis",
+            "degree": 4,
+            "xdim": 1,
+            "include_cross": false
+          },
+          "reference_score": false,
+          "eta_type": "const"
+        }
+      },
+      "eligible": false,
+      "FA": 0,
+      "ND": 4,
+      "detections": 6,
+      "DD_mean": 74.33333333333333,
+      "DD_std": 37.41508905360094,
+      "threshold": 33.05229580291067,
+      "calibration_maxima": [
+        0.1753270274330745,
+        11.118708789604032,
+        33.05229580291067,
+        19.539145012519032,
+        5.506241572406687,
+        0.08351922462676242,
+        2.819688274377066,
+        6.0261661624616,
+        12.659948126045482,
+        1.7921383099236081
+      ],
+      "validation_runs": [
+        {
+          "run": 0,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 1,
+          "alarm_time": 170,
+          "outcome": "detected",
+          "delay": 20
+        },
+        {
+          "run": 2,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 3,
+          "alarm_time": 239,
+          "outcome": "detected",
+          "delay": 89
+        },
+        {
+          "run": 4,
+          "alarm_time": 199,
+          "outcome": "detected",
+          "delay": 49
+        },
+        {
+          "run": 5,
+          "alarm_time": 215,
+          "outcome": "detected",
+          "delay": 65
+        },
+        {
+          "run": 6,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 7,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 8,
+          "alarm_time": 291,
+          "outcome": "detected",
+          "delay": 141
+        },
+        {
+          "run": 9,
+          "alarm_time": 232,
+          "outcome": "detected",
+          "delay": 82
+        }
+      ],
+      "status": "ok",
+      "statistic_paths": [
+        {
+          "run": 0,
+          "before_change": 0.3929550623496709,
+          "prechange_min": -1.3630139683110776,
+          "prechange_max": 12.226676338393201,
+          "postchange_max": 19.783497372522532
+        },
+        {
+          "run": 1,
+          "before_change": 18.158982929803905,
+          "prechange_min": -3.6164962337082827,
+          "prechange_max": 18.158982929803905,
+          "postchange_max": 85.59430932341897
+        },
+        {
+          "run": 2,
+          "before_change": 7.508618289781332,
+          "prechange_min": -3.4873782220269973,
+          "prechange_max": 7.660415256490204,
+          "postchange_max": 27.572645073215114
+        },
+        {
+          "run": 3,
+          "before_change": 0.19412969007403547,
+          "prechange_min": -11.028572484336685,
+          "prechange_max": 5.2132485833989755,
+          "postchange_max": 40.430762803947715
+        },
+        {
+          "run": 4,
+          "before_change": 7.093029536859095,
+          "prechange_min": -4.847261500070893,
+          "prechange_max": 11.425714628348658,
+          "postchange_max": 87.57403092213728
+        },
+        {
+          "run": 5,
+          "before_change": 3.940424065702352,
+          "prechange_min": -4.097955734911686,
+          "prechange_max": 6.783224679422517,
+          "postchange_max": 73.64727840260645
+        },
+        {
+          "run": 6,
+          "before_change": -5.159507467535107,
+          "prechange_min": -5.289020357287825,
+          "prechange_max": 0.0,
+          "postchange_max": 8.502699896265511
+        },
+        {
+          "run": 7,
+          "before_change": -9.670529489467285,
+          "prechange_min": -23.55168845645926,
+          "prechange_max": 0.0,
+          "postchange_max": 28.565882519569726
+        },
+        {
+          "run": 8,
+          "before_change": -2.439889615850433,
+          "prechange_min": -2.439889615850433,
+          "prechange_max": 5.8797373516260265,
+          "postchange_max": 35.257966339507135
+        },
+        {
+          "run": 9,
+          "before_change": -12.796998200319695,
+          "prechange_min": -12.796998200319695,
+          "prechange_max": 28.729310947082702,
+          "postchange_max": 70.75084773970657
+        }
+      ]
+    },
+    {
+      "candidate_id": 14,
+      "parameters": {
+        "alpha": 0.5,
+        "lambda": 10,
+        "eta": 0.02,
+        "gamma": 2
+      },
+      "algorithm": {
+        "_target_": "algorithms.flh.FLH",
+        "alpha": 0.5,
+        "ew_params": {
+          "xdim": 1,
+          "lambda_": 10,
+          "eta": 0.02,
+          "gamma": 2,
+          "basis": {
+            "_target_": "algorithms.ew.PolyBasis",
+            "degree": 4,
+            "xdim": 1,
+            "include_cross": false
+          },
+          "reference_score": false,
+          "eta_type": "const"
+        }
+      },
+      "eligible": false,
+      "FA": 0,
+      "ND": 4,
+      "detections": 6,
+      "DD_mean": 72.33333333333333,
+      "DD_std": 36.54069268941439,
+      "threshold": 30.185810968728216,
+      "calibration_maxima": [
+        0.16287069622814454,
+        10.8591620758407,
+        30.185810968728216,
+        19.104668675713082,
+        5.258819318287769,
+        0.07120070344676876,
+        2.6917531961226047,
+        6.647898541881622,
+        12.138556164848865,
+        1.5119211855257717
+      ],
+      "validation_runs": [
+        {
+          "run": 0,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 1,
+          "alarm_time": 169,
+          "outcome": "detected",
+          "delay": 19
+        },
+        {
+          "run": 2,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 3,
+          "alarm_time": 237,
+          "outcome": "detected",
+          "delay": 87
+        },
+        {
+          "run": 4,
+          "alarm_time": 197,
+          "outcome": "detected",
+          "delay": 47
+        },
+        {
+          "run": 5,
+          "alarm_time": 214,
+          "outcome": "detected",
+          "delay": 64
+        },
+        {
+          "run": 6,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 7,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 8,
+          "alarm_time": 287,
+          "outcome": "detected",
+          "delay": 137
+        },
+        {
+          "run": 9,
+          "alarm_time": 230,
+          "outcome": "detected",
+          "delay": 80
+        }
+      ],
+      "status": "ok",
+      "statistic_paths": [
+        {
+          "run": 0,
+          "before_change": 0.9955439930076508,
+          "prechange_min": -1.352390834373197,
+          "prechange_max": 11.956592316766155,
+          "postchange_max": 19.626135544009713
+        },
+        {
+          "run": 1,
+          "before_change": 17.865661576342347,
+          "prechange_min": -3.573373817345278,
+          "prechange_max": 17.865661576342347,
+          "postchange_max": 84.00855777717314
+        },
+        {
+          "run": 2,
+          "before_change": 7.111267847356487,
+          "prechange_min": -3.28307660161326,
+          "prechange_max": 7.238401493092397,
+          "postchange_max": 26.254877158199577
+        },
+        {
+          "run": 3,
+          "before_change": 0.8981345146895308,
+          "prechange_min": -10.238106761262394,
+          "prechange_max": 5.388666827486766,
+          "postchange_max": 39.54504236105936
+        },
+        {
+          "run": 4,
+          "before_change": 7.750478975481821,
+          "prechange_min": -4.718955515297388,
+          "prechange_max": 11.759760639145107,
+          "postchange_max": 86.16907909499471
+        },
+        {
+          "run": 5,
+          "before_change": 4.2313970868928195,
+          "prechange_min": -4.042894712365168,
+          "prechange_max": 6.97193159910416,
+          "postchange_max": 71.3869330970007
+        },
+        {
+          "run": 6,
+          "before_change": -4.832879548692119,
+          "prechange_min": -4.952837021872959,
+          "prechange_max": 0.0,
+          "postchange_max": 8.116401782528712
+        },
+        {
+          "run": 7,
+          "before_change": -8.41965420750767,
+          "prechange_min": -21.47445292042227,
+          "prechange_max": 0.0,
+          "postchange_max": 26.90890808784272
+        },
+        {
+          "run": 8,
+          "before_change": -2.2236221319389102,
+          "prechange_min": -2.2236221319389102,
+          "prechange_max": 5.5726255815534955,
+          "postchange_max": 34.270067194774555
+        },
+        {
+          "run": 9,
+          "before_change": -11.467171706084514,
+          "prechange_min": -11.467171706084514,
+          "prechange_max": 27.756643643017348,
+          "postchange_max": 68.50787031832317
+        }
+      ]
+    },
+    {
+      "candidate_id": 15,
+      "parameters": {
+        "alpha": 0.5,
+        "lambda": 15,
+        "eta": 0.02,
+        "gamma": 0.1
+      },
+      "algorithm": {
+        "_target_": "algorithms.flh.FLH",
+        "alpha": 0.5,
+        "ew_params": {
+          "xdim": 1,
+          "lambda_": 15,
+          "eta": 0.02,
+          "gamma": 0.1,
+          "basis": {
+            "_target_": "algorithms.ew.PolyBasis",
+            "degree": 4,
+            "xdim": 1,
+            "include_cross": false
+          },
+          "reference_score": false,
+          "eta_type": "const"
+        }
+      },
+      "eligible": false,
+      "FA": 0,
+      "ND": 4,
+      "detections": 6,
+      "DD_mean": 70.33333333333333,
+      "DD_std": 36.48591813593598,
+      "threshold": 29.597334200539258,
+      "calibration_maxima": [
+        0.0,
+        8.95670128106852,
+        29.597334200539258,
+        14.561866262285376,
+        2.8706504697450654,
+        0.0,
+        1.5120033403054371,
+        6.078501890986534,
+        6.22818580777351,
+        2.5266595561750407
+      ],
+      "validation_runs": [
+        {
+          "run": 0,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 1,
+          "alarm_time": 170,
+          "outcome": "detected",
+          "delay": 20
+        },
+        {
+          "run": 2,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 3,
+          "alarm_time": 253,
+          "outcome": "detected",
+          "delay": 103
+        },
+        {
+          "run": 4,
+          "alarm_time": 195,
+          "outcome": "detected",
+          "delay": 45
+        },
+        {
+          "run": 5,
+          "alarm_time": 222,
+          "outcome": "detected",
+          "delay": 72
+        },
+        {
+          "run": 6,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 7,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 8,
+          "alarm_time": 279,
+          "outcome": "detected",
+          "delay": 129
+        },
+        {
+          "run": 9,
+          "alarm_time": 203,
+          "outcome": "detected",
+          "delay": 53
+        }
+      ],
+      "status": "ok",
+      "statistic_paths": [
+        {
+          "run": 0,
+          "before_change": -0.635416169526394,
+          "prechange_min": -1.136853112135715,
+          "prechange_max": 7.0393549176096855,
+          "postchange_max": 22.417505562837192
+        },
+        {
+          "run": 1,
+          "before_change": 15.174046418701522,
+          "prechange_min": -4.2221008031517115,
+          "prechange_max": 15.174046418701522,
+          "postchange_max": 86.61468035711229
+        },
+        {
+          "run": 2,
+          "before_change": 3.0773942779956798,
+          "prechange_min": -3.7802308819798327,
+          "prechange_max": 3.372368972369138,
+          "postchange_max": 21.724347322102545
+        },
+        {
+          "run": 3,
+          "before_change": -2.8846031846497766,
+          "prechange_min": -11.569453639325708,
+          "prechange_max": 2.3647901905614503,
+          "postchange_max": 32.671005217872775
+        },
+        {
+          "run": 4,
+          "before_change": 12.589110379314032,
+          "prechange_min": -5.475991015138675,
+          "prechange_max": 17.973242734608817,
+          "postchange_max": 92.64918721475479
+        },
+        {
+          "run": 5,
+          "before_change": 1.9301110583698815,
+          "prechange_min": -4.859254347960018,
+          "prechange_max": 4.95647698023059,
+          "postchange_max": 69.54668291349822
+        },
+        {
+          "run": 6,
+          "before_change": -3.5966698176554956,
+          "prechange_min": -3.6734223386261817,
+          "prechange_max": 0.4399888170125621,
+          "postchange_max": 14.039681983904188
+        },
+        {
+          "run": 7,
+          "before_change": -7.133854940550954,
+          "prechange_min": -18.023537240616257,
+          "prechange_max": 0.0,
+          "postchange_max": 22.839976665098305
+        },
+        {
+          "run": 8,
+          "before_change": -2.193213343660169,
+          "prechange_min": -2.3428782129106693,
+          "prechange_max": 4.1871875091279485,
+          "postchange_max": 39.263002732598295
+        },
+        {
+          "run": 9,
+          "before_change": -0.15047821731784694,
+          "prechange_min": -3.1029953609876593,
+          "prechange_max": 19.155568931711507,
+          "postchange_max": 80.78365481681318
+        }
+      ]
+    },
+    {
+      "candidate_id": 16,
+      "parameters": {
+        "alpha": 0.5,
+        "lambda": 15,
+        "eta": 0.02,
+        "gamma": 1
+      },
+      "algorithm": {
+        "_target_": "algorithms.flh.FLH",
+        "alpha": 0.5,
+        "ew_params": {
+          "xdim": 1,
+          "lambda_": 15,
+          "eta": 0.02,
+          "gamma": 1,
+          "basis": {
+            "_target_": "algorithms.ew.PolyBasis",
+            "degree": 4,
+            "xdim": 1,
+            "include_cross": false
+          },
+          "reference_score": false,
+          "eta_type": "const"
+        }
+      },
+      "eligible": false,
+      "FA": 0,
+      "ND": 4,
+      "detections": 6,
+      "DD_mean": 69.33333333333333,
+      "DD_std": 35.84999612583274,
+      "threshold": 27.635455958391084,
+      "calibration_maxima": [
+        0.0,
+        8.787688993942844,
+        27.635455958391084,
+        14.356544005355676,
+        2.7693730787638438,
+        0.0,
+        1.440117205058863,
+        6.074451518833456,
+        5.962190984148851,
+        2.403479179249439
+      ],
+      "validation_runs": [
+        {
+          "run": 0,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 1,
+          "alarm_time": 170,
+          "outcome": "detected",
+          "delay": 20
+        },
+        {
+          "run": 2,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 3,
+          "alarm_time": 251,
+          "outcome": "detected",
+          "delay": 101
+        },
+        {
+          "run": 4,
+          "alarm_time": 194,
+          "outcome": "detected",
+          "delay": 44
+        },
+        {
+          "run": 5,
+          "alarm_time": 222,
+          "outcome": "detected",
+          "delay": 72
+        },
+        {
+          "run": 6,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 7,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 8,
+          "alarm_time": 277,
+          "outcome": "detected",
+          "delay": 127
+        },
+        {
+          "run": 9,
+          "alarm_time": 202,
+          "outcome": "detected",
+          "delay": 52
+        }
+      ],
+      "status": "ok",
+      "statistic_paths": [
+        {
+          "run": 0,
+          "before_change": -0.277260372002047,
+          "prechange_min": -1.1303719097976825,
+          "prechange_max": 6.957313257350141,
+          "postchange_max": 21.770754251352145
+        },
+        {
+          "run": 1,
+          "before_change": 14.840698902469619,
+          "prechange_min": -4.173500550635698,
+          "prechange_max": 14.840698902469619,
+          "postchange_max": 84.68965240162808
+        },
+        {
+          "run": 2,
+          "before_change": 2.8948349038844725,
+          "prechange_min": -3.6528515555887715,
+          "prechange_max": 3.1555361994630573,
+          "postchange_max": 20.65048514809
+        },
+        {
+          "run": 3,
+          "before_change": -1.9744964272686403,
+          "prechange_min": -10.882687575459428,
+          "prechange_max": 2.824068026928881,
+          "postchange_max": 32.583987078484625
+        },
+        {
+          "run": 4,
+          "before_change": 12.56130777964852,
+          "prechange_min": -5.356318435226051,
+          "prechange_max": 17.62694700452712,
+          "postchange_max": 90.63087704348843
+        },
+        {
+          "run": 5,
+          "before_change": 2.137862969025491,
+          "prechange_min": -4.770995889607391,
+          "prechange_max": 5.088924186545469,
+          "postchange_max": 67.4864533298813
+        },
+        {
+          "run": 6,
+          "before_change": -3.4656027967318295,
+          "prechange_min": -3.5366702206810885,
+          "prechange_max": 0.4144958392148368,
+          "postchange_max": 13.37598309255415
+        },
+        {
+          "run": 7,
+          "before_change": -6.638942434451316,
+          "prechange_min": -16.8623798853345,
+          "prechange_max": 0.0,
+          "postchange_max": 21.40228942057354
+        },
+        {
+          "run": 8,
+          "before_change": -2.0582668690022103,
+          "prechange_min": -2.334475141101617,
+          "prechange_max": 4.062170442010322,
+          "postchange_max": 37.74441711266172
+        },
+        {
+          "run": 9,
+          "before_change": 0.1912013785673441,
+          "prechange_min": -3.0704714658014414,
+          "prechange_max": 18.717601339055946,
+          "postchange_max": 78.2547547468134
+        }
+      ]
+    },
+    {
+      "candidate_id": 17,
+      "parameters": {
+        "alpha": 0.5,
+        "lambda": 15,
+        "eta": 0.02,
+        "gamma": 2
+      },
+      "algorithm": {
+        "_target_": "algorithms.flh.FLH",
+        "alpha": 0.5,
+        "ew_params": {
+          "xdim": 1,
+          "lambda_": 15,
+          "eta": 0.02,
+          "gamma": 2,
+          "basis": {
+            "_target_": "algorithms.ew.PolyBasis",
+            "degree": 4,
+            "xdim": 1,
+            "include_cross": false
+          },
+          "reference_score": false,
+          "eta_type": "const"
+        }
+      },
+      "eligible": false,
+      "FA": 0,
+      "ND": 4,
+      "detections": 6,
+      "DD_mean": 66.83333333333333,
+      "DD_std": 34.963870240896135,
+      "threshold": 25.706755716278003,
+      "calibration_maxima": [
+        0.0,
+        8.535485817873251,
+        25.706755716278003,
+        14.118504334339976,
+        2.6613967586315397,
+        0.0,
+        1.3630168675511918,
+        6.261831143694421,
+        5.680564547462687,
+        2.2507592795450755
+      ],
+      "validation_runs": [
+        {
+          "run": 0,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 1,
+          "alarm_time": 169,
+          "outcome": "detected",
+          "delay": 19
+        },
+        {
+          "run": 2,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 3,
+          "alarm_time": 246,
+          "outcome": "detected",
+          "delay": 96
+        },
+        {
+          "run": 4,
+          "alarm_time": 191,
+          "outcome": "detected",
+          "delay": 41
+        },
+        {
+          "run": 5,
+          "alarm_time": 220,
+          "outcome": "detected",
+          "delay": 70
+        },
+        {
+          "run": 6,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 7,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 8,
+          "alarm_time": 274,
+          "outcome": "detected",
+          "delay": 124
+        },
+        {
+          "run": 9,
+          "alarm_time": 201,
+          "outcome": "detected",
+          "delay": 51
+        }
+      ],
+      "status": "ok",
+      "statistic_paths": [
+        {
+          "run": 0,
+          "before_change": 0.07025553511653726,
+          "prechange_min": -1.123239682356429,
+          "prechange_max": 6.865443736266033,
+          "postchange_max": 21.1950092575984
+        },
+        {
+          "run": 1,
+          "before_change": 14.393198816410546,
+          "prechange_min": -4.120126439584844,
+          "prechange_max": 14.393198816410546,
+          "postchange_max": 82.3668686506299
+        },
+        {
+          "run": 2,
+          "before_change": 2.6508191404523274,
+          "prechange_min": -3.5210942941755334,
+          "prechange_max": 2.8862044396148576,
+          "postchange_max": 19.458141023189782
+        },
+        {
+          "run": 3,
+          "before_change": -1.2257335740963313,
+          "prechange_min": -10.169395973682377,
+          "prechange_max": 3.207014480314953,
+          "postchange_max": 32.11600549326394
+        },
+        {
+          "run": 4,
+          "before_change": 12.377131404385672,
+          "prechange_min": -5.231382736388795,
+          "prechange_max": 17.177182101980293,
+          "postchange_max": 88.12861916546628
+        },
+        {
+          "run": 5,
+          "before_change": 2.3048994581403193,
+          "prechange_min": -4.675103774396263,
+          "prechange_max": 5.195676828940222,
+          "postchange_max": 65.29170617537116
+        },
+        {
+          "run": 6,
+          "before_change": -3.3337102133461087,
+          "prechange_min": -3.3992482747896133,
+          "prechange_max": 0.3862825040683475,
+          "postchange_max": 12.754174660715648
+        },
+        {
+          "run": 7,
+          "before_change": -6.186653724231832,
+          "prechange_min": -15.709572245984223,
+          "prechange_max": 0.0,
+          "postchange_max": 19.949749419126135
+        },
+        {
+          "run": 8,
+          "before_change": -1.938122266920196,
+          "prechange_min": -2.3248583083046093,
+          "prechange_max": 3.9292943312380206,
+          "postchange_max": 36.256025632819586
+        },
+        {
+          "run": 9,
+          "before_change": 0.5981052483283609,
+          "prechange_min": -3.0352262862080757,
+          "prechange_max": 18.24810446196735,
+          "postchange_max": 75.77233121032596
+        }
+      ]
+    },
+    {
+      "candidate_id": 18,
+      "parameters": {
+        "alpha": 0.5,
+        "lambda": 20,
+        "eta": 0.02,
+        "gamma": 0.1
+      },
+      "algorithm": {
+        "_target_": "algorithms.flh.FLH",
+        "alpha": 0.5,
+        "ew_params": {
+          "xdim": 1,
+          "lambda_": 20,
+          "eta": 0.02,
+          "gamma": 0.1,
+          "basis": {
+            "_target_": "algorithms.ew.PolyBasis",
+            "degree": 4,
+            "xdim": 1,
+            "include_cross": false
+          },
+          "reference_score": false,
+          "eta_type": "const"
+        }
+      },
+      "eligible": false,
+      "FA": 0,
+      "ND": 4,
+      "detections": 6,
+      "DD_mean": 69.66666666666667,
+      "DD_std": 35.8406969178273,
+      "threshold": 24.482332382844483,
+      "calibration_maxima": [
+        0.0,
+        7.113567793372461,
+        24.482332382844483,
+        11.026995836661674,
+        1.4893497400438487,
+        0.0,
+        0.5547811094690935,
+        5.717171191556746,
+        2.791980432243509,
+        1.7078087427379671
+      ],
+      "validation_runs": [
+        {
+          "run": 0,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 1,
+          "alarm_time": 170,
+          "outcome": "detected",
+          "delay": 20
+        },
+        {
+          "run": 2,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 3,
+          "alarm_time": 253,
+          "outcome": "detected",
+          "delay": 103
+        },
+        {
+          "run": 4,
+          "alarm_time": 189,
+          "outcome": "detected",
+          "delay": 39
+        },
+        {
+          "run": 5,
+          "alarm_time": 234,
+          "outcome": "detected",
+          "delay": 84
+        },
+        {
+          "run": 6,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 7,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 8,
+          "alarm_time": 271,
+          "outcome": "detected",
+          "delay": 121
+        },
+        {
+          "run": 9,
+          "alarm_time": 201,
+          "outcome": "detected",
+          "delay": 51
+        }
+      ],
+      "status": "ok",
+      "statistic_paths": [
+        {
+          "run": 0,
+          "before_change": -1.258523783311034,
+          "prechange_min": -1.3868647867639794,
+          "prechange_max": 4.665213210166577,
+          "postchange_max": 21.528666249151684
+        },
+        {
+          "run": 1,
+          "before_change": 11.19613643833172,
+          "prechange_min": -4.464871801604559,
+          "prechange_max": 11.19613643833172,
+          "postchange_max": 83.15393371862856
+        },
+        {
+          "run": 2,
+          "before_change": 0.1283589722967946,
+          "prechange_min": -3.864065989679677,
+          "prechange_max": 0.5009011122144216,
+          "postchange_max": 15.220430020132738
+        },
+        {
+          "run": 3,
+          "before_change": -3.3435152371494965,
+          "prechange_min": -10.570692971256967,
+          "prechange_max": 1.602023779018431,
+          "postchange_max": 27.204764610941837
+        },
+        {
+          "run": 4,
+          "before_change": 14.084243069863522,
+          "prechange_min": -5.635965910195807,
+          "prechange_max": 19.81862092366564,
+          "postchange_max": 90.54083149668067
+        },
+        {
+          "run": 5,
+          "before_change": 0.20983564615335126,
+          "prechange_min": -5.36326800370324,
+          "prechange_max": 3.4173361128370914,
+          "postchange_max": 62.77375154440287
+        },
+        {
+          "run": 6,
+          "before_change": -3.5310669149834553,
+          "prechange_min": -3.576324459307898,
+          "prechange_max": 0.0,
+          "postchange_max": 14.446784991954218
+        },
+        {
+          "run": 7,
+          "before_change": -6.908555690901849,
+          "prechange_min": -13.747395896771035,
+          "prechange_max": 0.0,
+          "postchange_max": 14.443231614966805
+        },
+        {
+          "run": 8,
+          "before_change": -2.2317236941542546,
+          "prechange_min": -2.8421000987196017,
+          "prechange_max": 3.1727691652252457,
+          "postchange_max": 37.97347454171074
+        },
+        {
+          "run": 9,
+          "before_change": 2.431672991893148,
+          "prechange_min": -2.993034325416134,
+          "prechange_max": 13.683649526920636,
+          "postchange_max": 77.87285152429294
+        }
+      ]
+    },
+    {
+      "candidate_id": 19,
+      "parameters": {
+        "alpha": 0.5,
+        "lambda": 20,
+        "eta": 0.02,
+        "gamma": 1
+      },
+      "algorithm": {
+        "_target_": "algorithms.flh.FLH",
+        "alpha": 0.5,
+        "ew_params": {
+          "xdim": 1,
+          "lambda_": 20,
+          "eta": 0.02,
+          "gamma": 1,
+          "basis": {
+            "_target_": "algorithms.ew.PolyBasis",
+            "degree": 4,
+            "xdim": 1,
+            "include_cross": false
+          },
+          "reference_score": false,
+          "eta_type": "const"
+        }
+      },
+      "eligible": false,
+      "FA": 0,
+      "ND": 4,
+      "detections": 6,
+      "DD_mean": 67.5,
+      "DD_std": 37.27711541057507,
+      "threshold": 23.161118918280266,
+      "calibration_maxima": [
+        0.0,
+        6.897906276624571,
+        23.161118918280266,
+        10.967141021408018,
+        1.4394652437525624,
+        0.0,
+        0.51054143395646,
+        5.674518543888929,
+        2.6363392124651526,
+        1.45103442176379
+      ],
+      "validation_runs": [
+        {
+          "run": 0,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 1,
+          "alarm_time": 170,
+          "outcome": "detected",
+          "delay": 20
+        },
+        {
+          "run": 2,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 3,
+          "alarm_time": 252,
+          "outcome": "detected",
+          "delay": 102
+        },
+        {
+          "run": 4,
+          "alarm_time": 179,
+          "outcome": "detected",
+          "delay": 29
+        },
+        {
+          "run": 5,
+          "alarm_time": 233,
+          "outcome": "detected",
+          "delay": 83
+        },
+        {
+          "run": 6,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 7,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 8,
+          "alarm_time": 271,
+          "outcome": "detected",
+          "delay": 121
+        },
+        {
+          "run": 9,
+          "alarm_time": 200,
+          "outcome": "detected",
+          "delay": 50
+        }
+      ],
+      "status": "ok",
+      "statistic_paths": [
+        {
+          "run": 0,
+          "before_change": -1.0184623710323706,
+          "prechange_min": -1.14993816982129,
+          "prechange_max": 4.599834360689451,
+          "postchange_max": 20.776009914044465
+        },
+        {
+          "run": 1,
+          "before_change": 10.850892841621842,
+          "prechange_min": -4.415178826544491,
+          "prechange_max": 10.850892841621842,
+          "postchange_max": 80.80836119614605
+        },
+        {
+          "run": 2,
+          "before_change": 0.03282011929812256,
+          "prechange_min": -3.7704143338352054,
+          "prechange_max": 0.3673067605652065,
+          "postchange_max": 14.395904461516736
+        },
+        {
+          "run": 3,
+          "before_change": -2.6836616666297957,
+          "prechange_min": -9.968553314148245,
+          "prechange_max": 1.9541943809564906,
+          "postchange_max": 27.021914480196443
+        },
+        {
+          "run": 4,
+          "before_change": 13.65328682602545,
+          "prechange_min": -5.538029776808607,
+          "prechange_max": 19.138681018645002,
+          "postchange_max": 88.0136614635403
+        },
+        {
+          "run": 5,
+          "before_change": 0.4086244496624971,
+          "prechange_min": -5.255838712544644,
+          "prechange_max": 3.5626085427040763,
+          "postchange_max": 60.929567759860845
+        },
+        {
+          "run": 6,
+          "before_change": -3.4478169173509627,
+          "prechange_min": -3.489832512222364,
+          "prechange_max": 0.0,
+          "postchange_max": 13.723130826535083
+        },
+        {
+          "run": 7,
+          "before_change": -6.692573199152328,
+          "prechange_min": -13.053961924198454,
+          "prechange_max": 0.0,
+          "postchange_max": 13.385896275179306
+        },
+        {
+          "run": 8,
+          "before_change": -2.1495528980740986,
+          "prechange_min": -2.824430833596992,
+          "prechange_max": 3.0740579531236083,
+          "postchange_max": 36.54464119392654
+        },
+        {
+          "run": 9,
+          "before_change": 2.563564990874319,
+          "prechange_min": -2.9677118046298645,
+          "prechange_max": 13.421779332885828,
+          "postchange_max": 75.65948390893388
+        }
+      ]
+    },
+    {
+      "candidate_id": 20,
+      "parameters": {
+        "alpha": 0.5,
+        "lambda": 20,
+        "eta": 0.02,
+        "gamma": 2
+      },
+      "algorithm": {
+        "_target_": "algorithms.flh.FLH",
+        "alpha": 0.5,
+        "ew_params": {
+          "xdim": 1,
+          "lambda_": 20,
+          "eta": 0.02,
+          "gamma": 2,
+          "basis": {
+            "_target_": "algorithms.ew.PolyBasis",
+            "degree": 4,
+            "xdim": 1,
+            "include_cross": false
+          },
+          "reference_score": false,
+          "eta_type": "const"
+        }
+      },
+      "eligible": false,
+      "FA": 0,
+      "ND": 4,
+      "detections": 6,
+      "DD_mean": 66.33333333333333,
+      "DD_std": 36.444783196257625,
+      "threshold": 21.820090379055117,
+      "calibration_maxima": [
+        0.0,
+        6.638805477805931,
+        21.820090379055117,
+        10.876179904339773,
+        1.385969623176004,
+        0.0,
+        0.46311295123346063,
+        5.623362010055063,
+        2.4717187486872945,
+        1.1855544493554877
+      ],
+      "validation_runs": [
+        {
+          "run": 0,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 1,
+          "alarm_time": 170,
+          "outcome": "detected",
+          "delay": 20
+        },
+        {
+          "run": 2,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 3,
+          "alarm_time": 248,
+          "outcome": "detected",
+          "delay": 98
+        },
+        {
+          "run": 4,
+          "alarm_time": 179,
+          "outcome": "detected",
+          "delay": 29
+        },
+        {
+          "run": 5,
+          "alarm_time": 232,
+          "outcome": "detected",
+          "delay": 82
+        },
+        {
+          "run": 6,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 7,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 8,
+          "alarm_time": 270,
+          "outcome": "detected",
+          "delay": 120
+        },
+        {
+          "run": 9,
+          "alarm_time": 199,
+          "outcome": "detected",
+          "delay": 49
+        }
+      ],
+      "status": "ok",
+      "statistic_paths": [
+        {
+          "run": 0,
+          "before_change": -0.7817367407708318,
+          "prechange_min": -0.9515659483947134,
+          "prechange_max": 4.527729777395233,
+          "postchange_max": 20.041413181292654
+        },
+        {
+          "run": 1,
+          "before_change": 10.436656662397588,
+          "prechange_min": -4.360630367406419,
+          "prechange_max": 10.436656662397588,
+          "postchange_max": 78.14772617181157
+        },
+        {
+          "run": 2,
+          "before_change": -0.08049245147594775,
+          "prechange_min": -3.673013240273143,
+          "prechange_max": 0.21891218175676386,
+          "postchange_max": 13.501998274601334
+        },
+        {
+          "run": 3,
+          "before_change": -2.1394503956087547,
+          "prechange_min": -9.355426143816715,
+          "prechange_max": 2.2311075170644337,
+          "postchange_max": 26.564030507465986
+        },
+        {
+          "run": 4,
+          "before_change": 13.12015474888608,
+          "prechange_min": -5.435541541383536,
+          "prechange_max": 18.381547753609805,
+          "postchange_max": 85.13481553421474
+        },
+        {
+          "run": 5,
+          "before_change": 0.5887091707813141,
+          "prechange_min": -5.141301519015222,
+          "prechange_max": 3.694531198726189,
+          "postchange_max": 58.94496256711068
+        },
+        {
+          "run": 6,
+          "before_change": -3.362842388137082,
+          "prechange_min": -3.4015418806366142,
+          "prechange_max": 0.0,
+          "postchange_max": 13.009377777677173
+        },
+        {
+          "run": 7,
+          "before_change": -6.484711798771841,
+          "prechange_min": -12.347503030019066,
+          "prechange_max": 0.0,
+          "postchange_max": 13.116140382660916
+        },
+        {
+          "run": 8,
+          "before_change": -2.0751879945370746,
+          "prechange_min": -2.805382159322356,
+          "prechange_max": 2.9689942120902195,
+          "postchange_max": 35.09415573161439
+        },
+        {
+          "run": 9,
+          "before_change": 2.696928678695919,
+          "prechange_min": -2.940052422425188,
+          "prechange_max": 13.138740883537167,
+          "postchange_max": 73.34441081226454
+        }
+      ]
+    },
+    {
+      "candidate_id": 21,
+      "parameters": {
+        "alpha": 0.5,
+        "lambda": 25,
+        "eta": 0.02,
+        "gamma": 0.1
+      },
+      "algorithm": {
+        "_target_": "algorithms.flh.FLH",
+        "alpha": 0.5,
+        "ew_params": {
+          "xdim": 1,
+          "lambda_": 25,
+          "eta": 0.02,
+          "gamma": 0.1,
+          "basis": {
+            "_target_": "algorithms.ew.PolyBasis",
+            "degree": 4,
+            "xdim": 1,
+            "include_cross": false
+          },
+          "reference_score": false,
+          "eta_type": "const"
+        }
+      },
+      "eligible": false,
+      "FA": 0,
+      "ND": 4,
+      "detections": 6,
+      "DD_mean": 68.16666666666667,
+      "DD_std": 35.65303477810674,
+      "threshold": 20.620063332782834,
+      "calibration_maxima": [
+        0.0,
+        5.369336887057198,
+        20.620063332782834,
+        8.484736639253054,
+        0.7468625541828373,
+        0.0,
+        0.0,
+        5.072097836798676,
+        0.7988471807987558,
+        0.0
+      ],
+      "validation_runs": [
+        {
+          "run": 0,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 1,
+          "alarm_time": 172,
+          "outcome": "detected",
+          "delay": 22
+        },
+        {
+          "run": 2,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 3,
+          "alarm_time": 253,
+          "outcome": "detected",
+          "delay": 103
+        },
+        {
+          "run": 4,
+          "alarm_time": 181,
+          "outcome": "detected",
+          "delay": 31
+        },
+        {
+          "run": 5,
+          "alarm_time": 236,
+          "outcome": "detected",
+          "delay": 86
+        },
+        {
+          "run": 6,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 7,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 8,
+          "alarm_time": 266,
+          "outcome": "detected",
+          "delay": 116
+        },
+        {
+          "run": 9,
+          "alarm_time": 201,
+          "outcome": "detected",
+          "delay": 51
+        }
+      ],
+      "status": "ok",
+      "statistic_paths": [
+        {
+          "run": 0,
+          "before_change": -1.8403895647505806,
+          "prechange_min": -2.015068082160525,
+          "prechange_max": 2.9948080543694093,
+          "postchange_max": 19.03675832779612
+        },
+        {
+          "run": 1,
+          "before_change": 7.47180189094928,
+          "prechange_min": -4.574217969006657,
+          "prechange_max": 7.689355073856603,
+          "postchange_max": 78.20061495104463
+        },
+        {
+          "run": 2,
+          "before_change": -1.682446181579607,
+          "prechange_min": -3.9245504382161975,
+          "prechange_max": 0.0,
+          "postchange_max": 10.15468973945174
+        },
+        {
+          "run": 3,
+          "before_change": -3.8703506029464805,
+          "prechange_min": -9.468054130003772,
+          "prechange_max": 0.9071388997769176,
+          "postchange_max": 22.354116419295977
+        },
+        {
+          "run": 4,
+          "before_change": 13.303902949799276,
+          "prechange_min": -5.687570365250544,
+          "prechange_max": 19.26303608531198,
+          "postchange_max": 85.63603749462779
+        },
+        {
+          "run": 5,
+          "before_change": -1.0467291834316939,
+          "prechange_min": -5.410265534725177,
+          "prechange_max": 2.364175091419156,
+          "postchange_max": 56.56542690958747
+        },
+        {
+          "run": 6,
+          "before_change": -3.789773634656143,
+          "prechange_min": -3.821606947097692,
+          "prechange_max": 0.0,
+          "postchange_max": 13.213270004822476
+        },
+        {
+          "run": 7,
+          "before_change": -7.902524688910809,
+          "prechange_min": -12.836750042057659,
+          "prechange_max": 0.0,
+          "postchange_max": 11.531687753629939
+        },
+        {
+          "run": 8,
+          "before_change": -2.583107510759824,
+          "prechange_min": -3.144131771555699,
+          "prechange_max": 2.2683871674911966,
+          "postchange_max": 35.80464624321189
+        },
+        {
+          "run": 9,
+          "before_change": 2.1059993996306936,
+          "prechange_min": -2.882584175544939,
+          "prechange_max": 10.256618457677504,
+          "postchange_max": 72.73447941265758
+        }
+      ]
+    },
+    {
+      "candidate_id": 22,
+      "parameters": {
+        "alpha": 0.5,
+        "lambda": 25,
+        "eta": 0.02,
+        "gamma": 1
+      },
+      "algorithm": {
+        "_target_": "algorithms.flh.FLH",
+        "alpha": 0.5,
+        "ew_params": {
+          "xdim": 1,
+          "lambda_": 25,
+          "eta": 0.02,
+          "gamma": 1,
+          "basis": {
+            "_target_": "algorithms.ew.PolyBasis",
+            "degree": 4,
+            "xdim": 1,
+            "include_cross": false
+          },
+          "reference_score": false,
+          "eta_type": "const"
+        }
+      },
+      "eligible": false,
+      "FA": 0,
+      "ND": 4,
+      "detections": 6,
+      "DD_mean": 67.16666666666667,
+      "DD_std": 35.456154457144514,
+      "threshold": 19.599016217477605,
+      "calibration_maxima": [
+        0.0,
+        5.170560976290195,
+        19.599016217477605,
+        8.438711816199909,
+        0.7202280729133184,
+        0.0,
+        0.0,
+        5.022233494458489,
+        0.703771482947591,
+        0.0
+      ],
+      "validation_runs": [
+        {
+          "run": 0,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 1,
+          "alarm_time": 172,
+          "outcome": "detected",
+          "delay": 22
+        },
+        {
+          "run": 2,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 3,
+          "alarm_time": 252,
+          "outcome": "detected",
+          "delay": 102
+        },
+        {
+          "run": 4,
+          "alarm_time": 179,
+          "outcome": "detected",
+          "delay": 29
+        },
+        {
+          "run": 5,
+          "alarm_time": 234,
+          "outcome": "detected",
+          "delay": 84
+        },
+        {
+          "run": 6,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 7,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 8,
+          "alarm_time": 265,
+          "outcome": "detected",
+          "delay": 115
+        },
+        {
+          "run": 9,
+          "alarm_time": 201,
+          "outcome": "detected",
+          "delay": 51
+        }
+      ],
+      "status": "ok",
+      "statistic_paths": [
+        {
+          "run": 0,
+          "before_change": -1.6612178191664881,
+          "prechange_min": -1.8353364838558974,
+          "prechange_max": 2.944437234435446,
+          "postchange_max": 18.3522511602078
+        },
+        {
+          "run": 1,
+          "before_change": 7.175991449043295,
+          "prechange_min": -4.525663466632601,
+          "prechange_max": 7.468666524097639,
+          "postchange_max": 75.73072143003671
+        },
+        {
+          "run": 2,
+          "before_change": -1.6759608267085113,
+          "prechange_min": -3.852145129978119,
+          "prechange_max": 0.0,
+          "postchange_max": 9.522970901842214
+        },
+        {
+          "run": 3,
+          "before_change": -3.4651765266952026,
+          "prechange_min": -8.992442065308111,
+          "prechange_max": 1.0858479292863734,
+          "postchange_max": 22.044763091166644
+        },
+        {
+          "run": 4,
+          "before_change": 12.693768166821041,
+          "prechange_min": -5.610811060575507,
+          "prechange_max": 18.44685658459225,
+          "postchange_max": 82.98025033811318
+        },
+        {
+          "run": 5,
+          "before_change": -0.850361375330813,
+          "prechange_min": -5.314095941954214,
+          "prechange_max": 2.5123263636814883,
+          "postchange_max": 54.90910408915573
+        },
+        {
+          "run": 6,
+          "before_change": -3.723412010920214,
+          "prechange_min": -3.7528259839324676,
+          "prechange_max": 0.0,
+          "postchange_max": 12.532919499041128
+        },
+        {
+          "run": 7,
+          "before_change": -7.663018655957956,
+          "prechange_min": -12.217884273246419,
+          "prechange_max": 0.0,
+          "postchange_max": 11.270435447567621
+        },
+        {
+          "run": 8,
+          "before_change": -2.533788627442398,
+          "prechange_min": -3.1231140042180208,
+          "prechange_max": 2.192778760537232,
+          "postchange_max": 34.47414580414559
+        },
+        {
+          "run": 9,
+          "before_change": 2.1771708532528535,
+          "prechange_min": -2.8612447460191914,
+          "prechange_max": 10.081126882940495,
+          "postchange_max": 70.75918279991394
+        }
+      ]
+    },
+    {
+      "candidate_id": 23,
+      "parameters": {
+        "alpha": 0.5,
+        "lambda": 25,
+        "eta": 0.02,
+        "gamma": 2
+      },
+      "algorithm": {
+        "_target_": "algorithms.flh.FLH",
+        "alpha": 0.5,
+        "ew_params": {
+          "xdim": 1,
+          "lambda_": 25,
+          "eta": 0.02,
+          "gamma": 2,
+          "basis": {
+            "_target_": "algorithms.ew.PolyBasis",
+            "degree": 4,
+            "xdim": 1,
+            "include_cross": false
+          },
+          "reference_score": false,
+          "eta_type": "const"
+        }
+      },
+      "eligible": false,
+      "FA": 0,
+      "ND": 4,
+      "detections": 6,
+      "DD_mean": 66.66666666666667,
+      "DD_std": 35.39146161937305,
+      "threshold": 18.530354189130165,
+      "calibration_maxima": [
+        0.0,
+        4.9474911091189515,
+        18.530354189130165,
+        8.372030656678106,
+        0.6915571887750056,
+        0.0,
+        0.0,
+        4.965029255952799,
+        0.6030770472434845,
+        0.0
+      ],
+      "validation_runs": [
+        {
+          "run": 0,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 1,
+          "alarm_time": 172,
+          "outcome": "detected",
+          "delay": 22
+        },
+        {
+          "run": 2,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 3,
+          "alarm_time": 252,
+          "outcome": "detected",
+          "delay": 102
+        },
+        {
+          "run": 4,
+          "alarm_time": 179,
+          "outcome": "detected",
+          "delay": 29
+        },
+        {
+          "run": 5,
+          "alarm_time": 234,
+          "outcome": "detected",
+          "delay": 84
+        },
+        {
+          "run": 6,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 7,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 8,
+          "alarm_time": 264,
+          "outcome": "detected",
+          "delay": 114
+        },
+        {
+          "run": 9,
+          "alarm_time": 199,
+          "outcome": "detected",
+          "delay": 49
+        }
+      ],
+      "status": "ok",
+      "statistic_paths": [
+        {
+          "run": 0,
+          "before_change": -1.48168971650734,
+          "prechange_min": -1.6537733369380234,
+          "prechange_max": 2.889262415052043,
+          "postchange_max": 17.666136766053256
+        },
+        {
+          "run": 1,
+          "before_change": 6.836442474256231,
+          "prechange_min": -4.472365032357185,
+          "prechange_max": 7.230198525868715,
+          "postchange_max": 73.01343164449295
+        },
+        {
+          "run": 2,
+          "before_change": -1.6761041703529997,
+          "prechange_min": -3.776335936475,
+          "prechange_max": 0.0,
+          "postchange_max": 8.832904776045936
+        },
+        {
+          "run": 3,
+          "before_change": -3.1241087619536074,
+          "prechange_min": -8.504889091230702,
+          "prechange_max": 1.2203837402781303,
+          "postchange_max": 21.551905004705006
+        },
+        {
+          "run": 4,
+          "before_change": 12.00767869603349,
+          "prechange_min": -5.5297406650539145,
+          "prechange_max": 17.56635404774562,
+          "postchange_max": 80.05214473410867
+        },
+        {
+          "run": 5,
+          "before_change": -0.6645097758408554,
+          "prechange_min": -5.212366003416939,
+          "prechange_max": 2.651230817570301,
+          "postchange_max": 53.12079658232463
+        },
+        {
+          "run": 6,
+          "before_change": -3.655139986675053,
+          "prechange_min": -3.681975131646084,
+          "prechange_max": 0.0,
+          "postchange_max": 11.844235419244228
+        },
+        {
+          "run": 7,
+          "before_change": -7.419413146098279,
+          "prechange_min": -11.59126832065705,
+          "prechange_max": 0.0,
+          "postchange_max": 10.954878785920215
+        },
+        {
+          "run": 8,
+          "before_change": -2.4875119494855795,
+          "prechange_min": -3.099947974339461,
+          "prechange_max": 2.1121556063533973,
+          "postchange_max": 33.09927223469299
+        },
+        {
+          "run": 9,
+          "before_change": 2.2415078968000834,
+          "prechange_min": -2.83785251720131,
+          "prechange_max": 9.890603272742375,
+          "postchange_max": 68.65529015587109
+        }
+      ]
+    },
+    {
+      "candidate_id": 24,
+      "parameters": {
+        "alpha": 1.0,
+        "lambda": 10,
+        "eta": 0.02,
+        "gamma": 0.1
+      },
+      "algorithm": {
+        "_target_": "algorithms.flh.FLH",
+        "alpha": 1.0,
+        "ew_params": {
+          "xdim": 1,
+          "lambda_": 10,
+          "eta": 0.02,
+          "gamma": 0.1,
+          "basis": {
+            "_target_": "algorithms.ew.PolyBasis",
+            "degree": 4,
+            "xdim": 1,
+            "include_cross": false
+          },
+          "reference_score": false,
+          "eta_type": "const"
+        }
+      },
+      "eligible": false,
+      "FA": 0,
+      "ND": 6,
+      "detections": 4,
+      "DD_mean": 73.5,
+      "DD_std": 26.36759374687042,
+      "threshold": 42.30344335429581,
+      "calibration_maxima": [
+        0.2006191561666224,
+        9.679678246489983,
+        42.30344335429581,
+        14.01744069818642,
+        4.187093656089354,
+        0.47113195454462087,
+        1.3473581363233444,
+        7.106510792422922,
+        14.484082445659514,
+        3.080464056696897
+      ],
+      "validation_runs": [
+        {
+          "run": 0,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 1,
+          "alarm_time": 188,
+          "outcome": "detected",
+          "delay": 38
+        },
+        {
+          "run": 2,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 3,
+          "alarm_time": 254,
+          "outcome": "detected",
+          "delay": 104
+        },
+        {
+          "run": 4,
+          "alarm_time": 209,
+          "outcome": "detected",
+          "delay": 59
+        },
+        {
+          "run": 5,
+          "alarm_time": 243,
+          "outcome": "detected",
+          "delay": 93
+        },
+        {
+          "run": 6,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 7,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 8,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 9,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        }
+      ],
+      "status": "ok",
+      "statistic_paths": [
+        {
+          "run": 0,
+          "before_change": -9.226257200201395,
+          "prechange_min": -9.226257200201395,
+          "prechange_max": 12.094892520382682,
+          "postchange_max": 11.202003357771844
+        },
+        {
+          "run": 1,
+          "before_change": 15.546441051068925,
+          "prechange_min": -4.070003893526813,
+          "prechange_max": 15.546441051068925,
+          "postchange_max": 76.94733739401315
+        },
+        {
+          "run": 2,
+          "before_change": 8.951683436828532,
+          "prechange_min": -2.8729230236487098,
+          "prechange_max": 9.122755797859888,
+          "postchange_max": 29.462163791784704
+        },
+        {
+          "run": 3,
+          "before_change": -0.4107340289007766,
+          "prechange_min": -13.238193654198945,
+          "prechange_max": 5.653169192863899,
+          "postchange_max": 43.91611760331766
+        },
+        {
+          "run": 4,
+          "before_change": 4.769746329394161,
+          "prechange_min": -7.525317035923123,
+          "prechange_max": 9.19668667749265,
+          "postchange_max": 84.47538647232315
+        },
+        {
+          "run": 5,
+          "before_change": -7.8185205667958115,
+          "prechange_min": -9.831825583935967,
+          "prechange_max": 1.5099327640480578,
+          "postchange_max": 64.17080667492849
+        },
+        {
+          "run": 6,
+          "before_change": -8.32624037128734,
+          "prechange_min": -8.817932607708762,
+          "prechange_max": 0.09435716854341081,
+          "postchange_max": 6.964349866790286
+        },
+        {
+          "run": 7,
+          "before_change": -16.851639199223364,
+          "prechange_min": -29.806923104330746,
+          "prechange_max": 0.0,
+          "postchange_max": 27.100096177129586
+        },
+        {
+          "run": 8,
+          "before_change": -2.803697191183609,
+          "prechange_min": -2.9804280086869994,
+          "prechange_max": 7.7576731567453265,
+          "postchange_max": 32.35929565126449
+        },
+        {
+          "run": 9,
+          "before_change": -75.27147560423023,
+          "prechange_min": -75.27147560423023,
+          "prechange_max": 15.375216812542078,
+          "postchange_max": 12.89961715825234
+        }
+      ]
+    },
+    {
+      "candidate_id": 25,
+      "parameters": {
+        "alpha": 1.0,
+        "lambda": 10,
+        "eta": 0.02,
+        "gamma": 1
+      },
+      "algorithm": {
+        "_target_": "algorithms.flh.FLH",
+        "alpha": 1.0,
+        "ew_params": {
+          "xdim": 1,
+          "lambda_": 10,
+          "eta": 0.02,
+          "gamma": 1,
+          "basis": {
+            "_target_": "algorithms.ew.PolyBasis",
+            "degree": 4,
+            "xdim": 1,
+            "include_cross": false
+          },
+          "reference_score": false,
+          "eta_type": "const"
+        }
+      },
+      "eligible": false,
+      "FA": 0,
+      "ND": 6,
+      "detections": 4,
+      "DD_mean": 70.75,
+      "DD_std": 26.47050245084139,
+      "threshold": 39.77864820109711,
+      "calibration_maxima": [
+        0.18972201225263108,
+        9.166584997744884,
+        39.77864820109711,
+        13.997654760579081,
+        4.03779726288164,
+        0.33752946584034405,
+        1.3401222367691181,
+        7.919344913763297,
+        13.936120281280278,
+        2.768441177132665
+      ],
+      "validation_runs": [
+        {
+          "run": 0,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 1,
+          "alarm_time": 186,
+          "outcome": "detected",
+          "delay": 36
+        },
+        {
+          "run": 2,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 3,
+          "alarm_time": 252,
+          "outcome": "detected",
+          "delay": 102
+        },
+        {
+          "run": 4,
+          "alarm_time": 205,
+          "outcome": "detected",
+          "delay": 55
+        },
+        {
+          "run": 5,
+          "alarm_time": 240,
+          "outcome": "detected",
+          "delay": 90
+        },
+        {
+          "run": 6,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 7,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 8,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 9,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        }
+      ],
+      "status": "ok",
+      "statistic_paths": [
+        {
+          "run": 0,
+          "before_change": -7.959860228404857,
+          "prechange_min": -7.959860228404857,
+          "prechange_max": 11.838662596935896,
+          "postchange_max": 11.781896300107206
+        },
+        {
+          "run": 1,
+          "before_change": 15.672714596556027,
+          "prechange_min": -3.975863524808851,
+          "prechange_max": 15.672714596556027,
+          "postchange_max": 76.01168236289615
+        },
+        {
+          "run": 2,
+          "before_change": 8.658280828444212,
+          "prechange_min": -2.716855978175225,
+          "prechange_max": 8.805946110118555,
+          "postchange_max": 28.827657087462057
+        },
+        {
+          "run": 3,
+          "before_change": 1.2503489779450874,
+          "prechange_min": -12.070344938438353,
+          "prechange_max": 6.406310809524911,
+          "postchange_max": 44.20855683999207
+        },
+        {
+          "run": 4,
+          "before_change": 6.285306716651554,
+          "prechange_min": -7.0898936650566,
+          "prechange_max": 10.27271908903483,
+          "postchange_max": 84.60577013950756
+        },
+        {
+          "run": 5,
+          "before_change": -6.133450143250904,
+          "prechange_min": -8.654424653677822,
+          "prechange_max": 1.3868542824707646,
+          "postchange_max": 63.36979846218517
+        },
+        {
+          "run": 6,
+          "before_change": -7.991890906618487,
+          "prechange_min": -8.429008012900866,
+          "prechange_max": 0.031586034187109036,
+          "postchange_max": 6.628267538364426
+        },
+        {
+          "run": 7,
+          "before_change": -15.049142856178193,
+          "prechange_min": -27.417506013352092,
+          "prechange_max": 0.0,
+          "postchange_max": 25.7706804362532
+        },
+        {
+          "run": 8,
+          "before_change": -2.356681151071001,
+          "prechange_min": -2.5958271473005965,
+          "prechange_max": 7.500825271634781,
+          "postchange_max": 32.090475639899324
+        },
+        {
+          "run": 9,
+          "before_change": -70.49921685564748,
+          "prechange_min": -70.49921685564748,
+          "prechange_max": 15.093778553190873,
+          "postchange_max": 14.259100120190837
+        }
+      ]
+    },
+    {
+      "candidate_id": 26,
+      "parameters": {
+        "alpha": 1.0,
+        "lambda": 10,
+        "eta": 0.02,
+        "gamma": 2
+      },
+      "algorithm": {
+        "_target_": "algorithms.flh.FLH",
+        "alpha": 1.0,
+        "ew_params": {
+          "xdim": 1,
+          "lambda_": 10,
+          "eta": 0.02,
+          "gamma": 2,
+          "basis": {
+            "_target_": "algorithms.ew.PolyBasis",
+            "degree": 4,
+            "xdim": 1,
+            "include_cross": false
+          },
+          "reference_score": false,
+          "eta_type": "const"
+        }
+      },
+      "eligible": false,
+      "FA": 0,
+      "ND": 6,
+      "detections": 4,
+      "DD_mean": 65.75,
+      "DD_std": 23.44541533008106,
+      "threshold": 36.80230263785933,
+      "calibration_maxima": [
+        0.1778095307860701,
+        8.592589658574408,
+        36.80230263785933,
+        13.915411142936165,
+        3.878480410125752,
+        0.20209494450698884,
+        1.3240404924070113,
+        8.651664935887174,
+        13.346977091469128,
+        2.4465824716640583
+      ],
+      "validation_runs": [
+        {
+          "run": 0,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 1,
+          "alarm_time": 185,
+          "outcome": "detected",
+          "delay": 35
+        },
+        {
+          "run": 2,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 3,
+          "alarm_time": 239,
+          "outcome": "detected",
+          "delay": 89
+        },
+        {
+          "run": 4,
+          "alarm_time": 201,
+          "outcome": "detected",
+          "delay": 51
+        },
+        {
+          "run": 5,
+          "alarm_time": 238,
+          "outcome": "detected",
+          "delay": 88
+        },
+        {
+          "run": 6,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 7,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 8,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 9,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        }
+      ],
+      "status": "ok",
+      "statistic_paths": [
+        {
+          "run": 0,
+          "before_change": -6.725548544371357,
+          "prechange_min": -6.725548544371357,
+          "prechange_max": 11.563504217349108,
+          "postchange_max": 12.294466076032478
+        },
+        {
+          "run": 1,
+          "before_change": 15.581980703799218,
+          "prechange_min": -3.8705513208418374,
+          "prechange_max": 15.581980703799218,
+          "postchange_max": 74.77630462633047
+        },
+        {
+          "run": 2,
+          "before_change": 8.182691431341198,
+          "prechange_min": -2.557910816797879,
+          "prechange_max": 8.316490232410942,
+          "postchange_max": 27.79231808820046
+        },
+        {
+          "run": 3,
+          "before_change": 2.2752155665646328,
+          "prechange_min": -11.18665121175772,
+          "prechange_max": 6.890908111723107,
+          "postchange_max": 43.522135247361064
+        },
+        {
+          "run": 4,
+          "before_change": 7.442563724666039,
+          "prechange_min": -6.660316528300228,
+          "prechange_max": 11.113083568024464,
+          "postchange_max": 83.98322389534442
+        },
+        {
+          "run": 5,
+          "before_change": -4.510941504364737,
+          "prechange_min": -7.44511245142089,
+          "prechange_max": 1.2648898118644762,
+          "postchange_max": 62.496562646466344
+        },
+        {
+          "run": 6,
+          "before_change": -7.637322054899059,
+          "prechange_min": -8.022478498760506,
+          "prechange_max": 0.0,
+          "postchange_max": 6.299190990820421
+        },
+        {
+          "run": 7,
+          "before_change": -13.251692619361002,
+          "prechange_min": -25.037530412988485,
+          "prechange_max": 0.0,
+          "postchange_max": 24.692766265767517
+        },
+        {
+          "run": 8,
+          "before_change": -1.9813492044716625,
+          "prechange_min": -2.2580897446725885,
+          "prechange_max": 7.215901640424065,
+          "postchange_max": 31.709840527020816
+        },
+        {
+          "run": 9,
+          "before_change": -65.64870934335359,
+          "prechange_min": -65.64870934335359,
+          "prechange_max": 14.791153594036821,
+          "postchange_max": 15.91956440277552
+        }
+      ]
+    },
+    {
+      "candidate_id": 27,
+      "parameters": {
+        "alpha": 1.0,
+        "lambda": 15,
+        "eta": 0.02,
+        "gamma": 0.1
+      },
+      "algorithm": {
+        "_target_": "algorithms.flh.FLH",
+        "alpha": 1.0,
+        "ew_params": {
+          "xdim": 1,
+          "lambda_": 15,
+          "eta": 0.02,
+          "gamma": 0.1,
+          "basis": {
+            "_target_": "algorithms.ew.PolyBasis",
+            "degree": 4,
+            "xdim": 1,
+            "include_cross": false
+          },
+          "reference_score": false,
+          "eta_type": "const"
+        }
+      },
+      "eligible": false,
+      "FA": 0,
+      "ND": 6,
+      "detections": 4,
+      "DD_mean": 76.25,
+      "DD_std": 38.349543673947416,
+      "threshold": 37.412757958533795,
+      "calibration_maxima": [
+        0.0,
+        5.701948377040125,
+        37.412757958533795,
+        10.495861907021336,
+        2.248227063007138,
+        0.0,
+        0.3131390716233593,
+        7.952260851979643,
+        7.397044772656145,
+        2.6846903783522684
+      ],
+      "validation_runs": [
+        {
+          "run": 0,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 1,
+          "alarm_time": 185,
+          "outcome": "detected",
+          "delay": 35
+        },
+        {
+          "run": 2,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 3,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 4,
+          "alarm_time": 197,
+          "outcome": "detected",
+          "delay": 47
+        },
+        {
+          "run": 5,
+          "alarm_time": 241,
+          "outcome": "detected",
+          "delay": 91
+        },
+        {
+          "run": 6,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 7,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 8,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 9,
+          "alarm_time": 282,
+          "outcome": "detected",
+          "delay": 132
+        }
+      ],
+      "status": "ok",
+      "statistic_paths": [
+        {
+          "run": 0,
+          "before_change": -7.0608032725157415,
+          "prechange_min": -7.0608032725157415,
+          "prechange_max": 6.950940596821957,
+          "postchange_max": 13.612661856324394
+        },
+        {
+          "run": 1,
+          "before_change": 16.277669972518467,
+          "prechange_min": -4.266684057906694,
+          "prechange_max": 16.277669972518467,
+          "postchange_max": 80.48839978332992
+        },
+        {
+          "run": 2,
+          "before_change": 3.9199299503558223,
+          "prechange_min": -3.5441545028444423,
+          "prechange_max": 4.069632715308231,
+          "postchange_max": 24.65000025788524
+        },
+        {
+          "run": 3,
+          "before_change": -1.903888067496787,
+          "prechange_min": -15.351782734244665,
+          "prechange_max": 3.4385391421284695,
+          "postchange_max": 35.96652331219768
+        },
+        {
+          "run": 4,
+          "before_change": 15.115716673580167,
+          "prechange_min": -6.1031395891275295,
+          "prechange_max": 20.419938153358686,
+          "postchange_max": 94.17888427579285
+        },
+        {
+          "run": 5,
+          "before_change": -1.8445143147793317,
+          "prechange_min": -6.946841884788803,
+          "prechange_max": 2.0680353310702486,
+          "postchange_max": 64.93084508660559
+        },
+        {
+          "run": 6,
+          "before_change": -6.2672394299810605,
+          "prechange_min": -6.485858003587239,
+          "prechange_max": 0.0,
+          "postchange_max": 9.423498831651841
+        },
+        {
+          "run": 7,
+          "before_change": -8.68474918929902,
+          "prechange_min": -19.58742524060039,
+          "prechange_max": 0.0,
+          "postchange_max": 24.793763461709062
+        },
+        {
+          "run": 8,
+          "before_change": -1.8583003455586322,
+          "prechange_min": -2.1098801067746393,
+          "prechange_max": 4.645016749239645,
+          "postchange_max": 37.27513953184129
+        },
+        {
+          "run": 9,
+          "before_change": -35.33059726027202,
+          "prechange_min": -35.33059726027202,
+          "prechange_max": 10.436516171191101,
+          "postchange_max": 48.01807638488184
+        }
+      ]
+    },
+    {
+      "candidate_id": 28,
+      "parameters": {
+        "alpha": 1.0,
+        "lambda": 15,
+        "eta": 0.02,
+        "gamma": 1
+      },
+      "algorithm": {
+        "_target_": "algorithms.flh.FLH",
+        "alpha": 1.0,
+        "ew_params": {
+          "xdim": 1,
+          "lambda_": 15,
+          "eta": 0.02,
+          "gamma": 1,
+          "basis": {
+            "_target_": "algorithms.ew.PolyBasis",
+            "degree": 4,
+            "xdim": 1,
+            "include_cross": false
+          },
+          "reference_score": false,
+          "eta_type": "const"
+        }
+      },
+      "eligible": false,
+      "FA": 0,
+      "ND": 4,
+      "detections": 6,
+      "DD_mean": 89.83333333333333,
+      "DD_std": 40.97729723748125,
+      "threshold": 34.103360376283774,
+      "calibration_maxima": [
+        0.0,
+        5.520095890986305,
+        34.103360376283774,
+        10.472728575346196,
+        2.1748752800517566,
+        0.0,
+        0.31414978290360196,
+        8.208934624955486,
+        7.067929866027711,
+        2.680506252052348
+      ],
+      "validation_runs": [
+        {
+          "run": 0,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 1,
+          "alarm_time": 180,
+          "outcome": "detected",
+          "delay": 30
+        },
+        {
+          "run": 2,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 3,
+          "alarm_time": 254,
+          "outcome": "detected",
+          "delay": 104
+        },
+        {
+          "run": 4,
+          "alarm_time": 195,
+          "outcome": "detected",
+          "delay": 45
+        },
+        {
+          "run": 5,
+          "alarm_time": 239,
+          "outcome": "detected",
+          "delay": 89
+        },
+        {
+          "run": 6,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 7,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 8,
+          "alarm_time": 293,
+          "outcome": "detected",
+          "delay": 143
+        },
+        {
+          "run": 9,
+          "alarm_time": 278,
+          "outcome": "detected",
+          "delay": 128
+        }
+      ],
+      "status": "ok",
+      "statistic_paths": [
+        {
+          "run": 0,
+          "before_change": -6.2783382814909885,
+          "prechange_min": -6.2783382814909885,
+          "prechange_max": 6.816136254059268,
+          "postchange_max": 13.485552013098896
+        },
+        {
+          "run": 1,
+          "before_change": 15.961817155677522,
+          "prechange_min": -4.140921997931091,
+          "prechange_max": 15.961817155677522,
+          "postchange_max": 78.93597132267988
+        },
+        {
+          "run": 2,
+          "before_change": 3.6553816713763894,
+          "prechange_min": -3.538210762337158,
+          "prechange_max": 3.794315604794349,
+          "postchange_max": 23.52854716476503
+        },
+        {
+          "run": 3,
+          "before_change": -1.6514336495346953,
+          "prechange_min": -15.088966022717791,
+          "prechange_max": 3.2407458517037213,
+          "postchange_max": 35.204685933475616
+        },
+        {
+          "run": 4,
+          "before_change": 15.285747866840982,
+          "prechange_min": -5.874224058612384,
+          "prechange_max": 20.269522516270555,
+          "postchange_max": 92.60958008736344
+        },
+        {
+          "run": 5,
+          "before_change": -1.5045232447350116,
+          "prechange_min": -6.7963940802608676,
+          "prechange_max": 2.2684079102540693,
+          "postchange_max": 63.124832320408956
+        },
+        {
+          "run": 6,
+          "before_change": -6.057292594262705,
+          "prechange_min": -6.252221655471146,
+          "prechange_max": 0.0,
+          "postchange_max": 9.270889039221828
+        },
+        {
+          "run": 7,
+          "before_change": -7.713846362274651,
+          "prechange_min": -18.148215051094624,
+          "prechange_max": 0.0,
+          "postchange_max": 23.810382381429918
+        },
+        {
+          "run": 8,
+          "before_change": -1.823524076717291,
+          "prechange_min": -2.0703750710353894,
+          "prechange_max": 4.420558553361317,
+          "postchange_max": 36.16199780647253
+        },
+        {
+          "run": 9,
+          "before_change": -33.506259425417085,
+          "prechange_min": -33.506259425417085,
+          "prechange_max": 10.295393748559608,
+          "postchange_max": 47.12540222747319
+        }
+      ]
+    },
+    {
+      "candidate_id": 29,
+      "parameters": {
+        "alpha": 1.0,
+        "lambda": 15,
+        "eta": 0.02,
+        "gamma": 2
+      },
+      "algorithm": {
+        "_target_": "algorithms.flh.FLH",
+        "alpha": 1.0,
+        "ew_params": {
+          "xdim": 1,
+          "lambda_": 15,
+          "eta": 0.02,
+          "gamma": 2,
+          "basis": {
+            "_target_": "algorithms.ew.PolyBasis",
+            "degree": 4,
+            "xdim": 1,
+            "include_cross": false
+          },
+          "reference_score": false,
+          "eta_type": "const"
+        }
+      },
+      "eligible": false,
+      "FA": 0,
+      "ND": 4,
+      "detections": 6,
+      "DD_mean": 83.66666666666667,
+      "DD_std": 44.19150245113747,
+      "threshold": 30.791014143837653,
+      "calibration_maxima": [
+        0.0,
+        5.2844195080994005,
+        30.791014143837653,
+        10.41881523795974,
+        2.096217561266097,
+        0.0,
+        0.3117890555722447,
+        8.425675796100963,
+        6.719130749631127,
+        2.660970114489764
+      ],
+      "validation_runs": [
+        {
+          "run": 0,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 1,
+          "alarm_time": 172,
+          "outcome": "detected",
+          "delay": 22
+        },
+        {
+          "run": 2,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 3,
+          "alarm_time": 252,
+          "outcome": "detected",
+          "delay": 102
+        },
+        {
+          "run": 4,
+          "alarm_time": 179,
+          "outcome": "detected",
+          "delay": 29
+        },
+        {
+          "run": 5,
+          "alarm_time": 237,
+          "outcome": "detected",
+          "delay": 87
+        },
+        {
+          "run": 6,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 7,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 8,
+          "alarm_time": 288,
+          "outcome": "detected",
+          "delay": 138
+        },
+        {
+          "run": 9,
+          "alarm_time": 274,
+          "outcome": "detected",
+          "delay": 124
+        }
+      ],
+      "status": "ok",
+      "statistic_paths": [
+        {
+          "run": 0,
+          "before_change": -5.477143475362453,
+          "prechange_min": -5.477143475362453,
+          "prechange_max": 6.670691440540436,
+          "postchange_max": 13.465004774059878
+        },
+        {
+          "run": 1,
+          "before_change": 15.54325184291514,
+          "prechange_min": -4.0053547096838145,
+          "prechange_max": 15.54325184291514,
+          "postchange_max": 77.14477210584661
+        },
+        {
+          "run": 2,
+          "before_change": 3.3260143960774826,
+          "prechange_min": -3.526025029403577,
+          "prechange_max": 3.46520585432188,
+          "postchange_max": 22.25981713237765
+        },
+        {
+          "run": 3,
+          "before_change": -1.2589529024179953,
+          "prechange_min": -14.547472154174503,
+          "prechange_max": 3.2672636231126724,
+          "postchange_max": 34.383579965399406
+        },
+        {
+          "run": 4,
+          "before_change": 15.282189110409085,
+          "prechange_min": -5.635137464378445,
+          "prechange_max": 19.99840085472098,
+          "postchange_max": 90.75137819505188
+        },
+        {
+          "run": 5,
+          "before_change": -1.1850223833872988,
+          "prechange_min": -6.637104866917888,
+          "prechange_max": 2.4631559650720902,
+          "postchange_max": 61.33368082514775
+        },
+        {
+          "run": 6,
+          "before_change": -5.83975680290213,
+          "prechange_min": -6.0100104120260625,
+          "prechange_max": 0.0,
+          "postchange_max": 9.186829020471151
+        },
+        {
+          "run": 7,
+          "before_change": -6.803107126316476,
+          "prechange_min": -16.74952494991363,
+          "prechange_max": 0.0,
+          "postchange_max": 22.781821387709584
+        },
+        {
+          "run": 8,
+          "before_change": -1.847932157111309,
+          "prechange_min": -2.032222226677092,
+          "prechange_max": 4.1784744559347295,
+          "postchange_max": 34.98596103300457
+        },
+        {
+          "run": 9,
+          "before_change": -31.374896720462075,
+          "prechange_min": -31.374896720462075,
+          "prechange_max": 10.14205926695887,
+          "postchange_max": 46.46769321173623
+        }
+      ]
+    },
+    {
+      "candidate_id": 30,
+      "parameters": {
+        "alpha": 1.0,
+        "lambda": 20,
+        "eta": 0.02,
+        "gamma": 0.1
+      },
+      "algorithm": {
+        "_target_": "algorithms.flh.FLH",
+        "alpha": 1.0,
+        "ew_params": {
+          "xdim": 1,
+          "lambda_": 20,
+          "eta": 0.02,
+          "gamma": 0.1,
+          "basis": {
+            "_target_": "algorithms.ew.PolyBasis",
+            "degree": 4,
+            "xdim": 1,
+            "include_cross": false
+          },
+          "reference_score": false,
+          "eta_type": "const"
+        }
+      },
+      "eligible": false,
+      "FA": 0,
+      "ND": 4,
+      "detections": 6,
+      "DD_mean": 75.16666666666667,
+      "DD_std": 39.50281283936908,
+      "threshold": 27.921643706054972,
+      "calibration_maxima": [
+        0.0,
+        3.343793969119954,
+        27.921643706054972,
+        8.160700879309216,
+        1.218279721883547,
+        0.0,
+        0.0,
+        5.4332916408964245,
+        3.74211898717623,
+        3.374569350614358
+      ],
+      "validation_runs": [
+        {
+          "run": 0,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 1,
+          "alarm_time": 172,
+          "outcome": "detected",
+          "delay": 22
+        },
+        {
+          "run": 2,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 3,
+          "alarm_time": 253,
+          "outcome": "detected",
+          "delay": 103
+        },
+        {
+          "run": 4,
+          "alarm_time": 175,
+          "outcome": "detected",
+          "delay": 25
+        },
+        {
+          "run": 5,
+          "alarm_time": 239,
+          "outcome": "detected",
+          "delay": 89
+        },
+        {
+          "run": 6,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 7,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 8,
+          "alarm_time": 280,
+          "outcome": "detected",
+          "delay": 130
+        },
+        {
+          "run": 9,
+          "alarm_time": 232,
+          "outcome": "detected",
+          "delay": 82
+        }
+      ],
+      "status": "ok",
+      "statistic_paths": [
+        {
+          "run": 0,
+          "before_change": -5.099563921199206,
+          "prechange_min": -5.099563921199206,
+          "prechange_max": 4.675361788686105,
+          "postchange_max": 17.746480102591846
+        },
+        {
+          "run": 1,
+          "before_change": 13.62663834614144,
+          "prechange_min": -3.9421930493058674,
+          "prechange_max": 13.62663834614144,
+          "postchange_max": 79.44416874013496
+        },
+        {
+          "run": 2,
+          "before_change": 0.7682685833975569,
+          "prechange_min": -4.718373302497923,
+          "prechange_max": 1.2205631428014243,
+          "postchange_max": 18.54464085982366
+        },
+        {
+          "run": 3,
+          "before_change": -2.733544811674548,
+          "prechange_min": -14.870141223577871,
+          "prechange_max": 2.2859719233108535,
+          "postchange_max": 30.528556053846856
+        },
+        {
+          "run": 4,
+          "before_change": 19.03163929595753,
+          "prechange_min": -5.35472078609866,
+          "prechange_max": 24.729556001338793,
+          "postchange_max": 95.74088131115231
+        },
+        {
+          "run": 5,
+          "before_change": -3.5535137117956452,
+          "prechange_min": -7.155561139619323,
+          "prechange_max": 0.48396731265949455,
+          "postchange_max": 59.13863463934928
+        },
+        {
+          "run": 6,
+          "before_change": -5.526366407612386,
+          "prechange_min": -5.62687610758821,
+          "prechange_max": 0.0,
+          "postchange_max": 13.723187581335452
+        },
+        {
+          "run": 7,
+          "before_change": -5.191345684003728,
+          "prechange_min": -13.736682637842076,
+          "prechange_max": 0.0,
+          "postchange_max": 19.803685169943805
+        },
+        {
+          "run": 8,
+          "before_change": -4.076294843229739,
+          "prechange_min": -4.076294843229739,
+          "prechange_max": 2.8494942293600243,
+          "postchange_max": 36.06194654050793
+        },
+        {
+          "run": 9,
+          "before_change": -13.329430167163855,
+          "prechange_min": -13.329430167163855,
+          "prechange_max": 7.805996035711857,
+          "postchange_max": 64.99683398400447
+        }
+      ]
+    },
+    {
+      "candidate_id": 31,
+      "parameters": {
+        "alpha": 1.0,
+        "lambda": 20,
+        "eta": 0.02,
+        "gamma": 1
+      },
+      "algorithm": {
+        "_target_": "algorithms.flh.FLH",
+        "alpha": 1.0,
+        "ew_params": {
+          "xdim": 1,
+          "lambda_": 20,
+          "eta": 0.02,
+          "gamma": 1,
+          "basis": {
+            "_target_": "algorithms.ew.PolyBasis",
+            "degree": 4,
+            "xdim": 1,
+            "include_cross": false
+          },
+          "reference_score": false,
+          "eta_type": "const"
+        }
+      },
+      "eligible": false,
+      "FA": 0,
+      "ND": 4,
+      "detections": 6,
+      "DD_mean": 73.5,
+      "DD_std": 39.764934301467164,
+      "threshold": 25.92627350893706,
+      "calibration_maxima": [
+        0.0,
+        3.245249522635909,
+        25.92627350893706,
+        8.206273217629576,
+        1.1789167776993215,
+        0.0,
+        0.0,
+        5.890900907131908,
+        3.541619709707323,
+        3.094234263154597
+      ],
+      "validation_runs": [
+        {
+          "run": 0,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 1,
+          "alarm_time": 170,
+          "outcome": "detected",
+          "delay": 20
+        },
+        {
+          "run": 2,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 3,
+          "alarm_time": 251,
+          "outcome": "detected",
+          "delay": 101
+        },
+        {
+          "run": 4,
+          "alarm_time": 173,
+          "outcome": "detected",
+          "delay": 23
+        },
+        {
+          "run": 5,
+          "alarm_time": 237,
+          "outcome": "detected",
+          "delay": 87
+        },
+        {
+          "run": 6,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 7,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 8,
+          "alarm_time": 279,
+          "outcome": "detected",
+          "delay": 129
+        },
+        {
+          "run": 9,
+          "alarm_time": 231,
+          "outcome": "detected",
+          "delay": 81
+        }
+      ],
+      "status": "ok",
+      "statistic_paths": [
+        {
+          "run": 0,
+          "before_change": -4.606619437723943,
+          "prechange_min": -4.613897233587224,
+          "prechange_max": 4.623540663944002,
+          "postchange_max": 17.49017861850197
+        },
+        {
+          "run": 1,
+          "before_change": 13.278927244066836,
+          "prechange_min": -3.8287262497174233,
+          "prechange_max": 13.278927244066836,
+          "postchange_max": 77.7099940315712
+        },
+        {
+          "run": 2,
+          "before_change": 0.5834877692287677,
+          "prechange_min": -4.6229066261707175,
+          "prechange_max": 1.007996428938121,
+          "postchange_max": 17.478247873254674
+        },
+        {
+          "run": 3,
+          "before_change": -1.8352854543469022,
+          "prechange_min": -13.938267813254203,
+          "prechange_max": 2.8760255155030237,
+          "postchange_max": 30.564266143358452
+        },
+        {
+          "run": 4,
+          "before_change": 18.704334391336488,
+          "prechange_min": -5.18339995533659,
+          "prechange_max": 24.150307421233055,
+          "postchange_max": 93.77685826511603
+        },
+        {
+          "run": 5,
+          "before_change": -3.2535278366426255,
+          "prechange_min": -6.983909995945581,
+          "prechange_max": 0.6533348781729842,
+          "postchange_max": 57.654117776967524
+        },
+        {
+          "run": 6,
+          "before_change": -5.39336800549485,
+          "prechange_min": -5.484170054795264,
+          "prechange_max": 0.0,
+          "postchange_max": 13.040514163943271
+        },
+        {
+          "run": 7,
+          "before_change": -4.967554032009637,
+          "prechange_min": -13.048256786531212,
+          "prechange_max": 0.0,
+          "postchange_max": 18.66583039389704
+        },
+        {
+          "run": 8,
+          "before_change": -4.115846378883866,
+          "prechange_min": -4.115846378883866,
+          "prechange_max": 2.7665074600600494,
+          "postchange_max": 34.550209203664565
+        },
+        {
+          "run": 9,
+          "before_change": -12.604697871335706,
+          "prechange_min": -12.604697871335706,
+          "prechange_max": 7.715871313548101,
+          "postchange_max": 63.38696952869154
+        }
+      ]
+    },
+    {
+      "candidate_id": 32,
+      "parameters": {
+        "alpha": 1.0,
+        "lambda": 20,
+        "eta": 0.02,
+        "gamma": 2
+      },
+      "algorithm": {
+        "_target_": "algorithms.flh.FLH",
+        "alpha": 1.0,
+        "ew_params": {
+          "xdim": 1,
+          "lambda_": 20,
+          "eta": 0.02,
+          "gamma": 2,
+          "basis": {
+            "_target_": "algorithms.ew.PolyBasis",
+            "degree": 4,
+            "xdim": 1,
+            "include_cross": false
+          },
+          "reference_score": false,
+          "eta_type": "const"
+        }
+      },
+      "eligible": false,
+      "FA": 0,
+      "ND": 4,
+      "detections": 6,
+      "DD_mean": 70.5,
+      "DD_std": 40.11130347753195,
+      "threshold": 24.008024036725118,
+      "calibration_maxima": [
+        0.0,
+        3.1124393218069457,
+        24.008024036725118,
+        8.22660034344152,
+        1.136563368314245,
+        0.0,
+        0.0,
+        6.311354814984437,
+        3.330004779126952,
+        2.758817127933458
+      ],
+      "validation_runs": [
+        {
+          "run": 0,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 1,
+          "alarm_time": 169,
+          "outcome": "detected",
+          "delay": 19
+        },
+        {
+          "run": 2,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 3,
+          "alarm_time": 246,
+          "outcome": "detected",
+          "delay": 96
+        },
+        {
+          "run": 4,
+          "alarm_time": 167,
+          "outcome": "detected",
+          "delay": 17
+        },
+        {
+          "run": 5,
+          "alarm_time": 236,
+          "outcome": "detected",
+          "delay": 86
+        },
+        {
+          "run": 6,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 7,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 8,
+          "alarm_time": 277,
+          "outcome": "detected",
+          "delay": 127
+        },
+        {
+          "run": 9,
+          "alarm_time": 228,
+          "outcome": "detected",
+          "delay": 78
+        }
+      ],
+      "status": "ok",
+      "statistic_paths": [
+        {
+          "run": 0,
+          "before_change": -4.110627867254003,
+          "prechange_min": -4.126943788657691,
+          "prechange_max": 4.56502681235477,
+          "postchange_max": 17.242131802282387
+        },
+        {
+          "run": 1,
+          "before_change": 12.860495029897017,
+          "prechange_min": -3.710619533827984,
+          "prechange_max": 12.860495029897017,
+          "postchange_max": 75.77626033657504
+        },
+        {
+          "run": 2,
+          "before_change": 0.3608622611840957,
+          "prechange_min": -4.496943350847509,
+          "prechange_max": 0.7612921299742652,
+          "postchange_max": 16.315752728736086
+        },
+        {
+          "run": 3,
+          "before_change": -1.087401089534012,
+          "prechange_min": -13.015838971431748,
+          "prechange_max": 3.3556576268520892,
+          "postchange_max": 30.288018404242763
+        },
+        {
+          "run": 4,
+          "before_change": 18.244695073966213,
+          "prechange_min": -5.005548320982108,
+          "prechange_max": 23.463641511578537,
+          "postchange_max": 91.46416555895584
+        },
+        {
+          "run": 5,
+          "before_change": -2.941290532910564,
+          "prechange_min": -6.796414311654523,
+          "prechange_max": 0.8406958314906561,
+          "postchange_max": 56.102921889343634
+        },
+        {
+          "run": 6,
+          "before_change": -5.250460508931127,
+          "prechange_min": -5.33199887601716,
+          "prechange_max": 0.0,
+          "postchange_max": 12.365728049651239
+        },
+        {
+          "run": 7,
+          "before_change": -4.791874436400299,
+          "prechange_min": -12.36128382081056,
+          "prechange_max": 0.0,
+          "postchange_max": 17.452747643866957
+        },
+        {
+          "run": 8,
+          "before_change": -4.156807251055163,
+          "prechange_min": -4.156807251055163,
+          "prechange_max": 2.678012934910509,
+          "postchange_max": 33.035623175165
+        },
+        {
+          "run": 9,
+          "before_change": -11.767702116814746,
+          "prechange_min": -11.767702116814746,
+          "prechange_max": 7.617219891959216,
+          "postchange_max": 61.77053012643508
+        }
+      ]
+    },
+    {
+      "candidate_id": 33,
+      "parameters": {
+        "alpha": 1.0,
+        "lambda": 25,
+        "eta": 0.02,
+        "gamma": 0.1
+      },
+      "algorithm": {
+        "_target_": "algorithms.flh.FLH",
+        "alpha": 1.0,
+        "ew_params": {
+          "xdim": 1,
+          "lambda_": 25,
+          "eta": 0.02,
+          "gamma": 0.1,
+          "basis": {
+            "_target_": "algorithms.ew.PolyBasis",
+            "degree": 4,
+            "xdim": 1,
+            "include_cross": false
+          },
+          "reference_score": false,
+          "eta_type": "const"
+        }
+      },
+      "eligible": false,
+      "FA": 1,
+      "ND": 4,
+      "detections": 5,
+      "DD_mean": 80.2,
+      "DD_std": 34.970844999799475,
+      "threshold": 22.49201334636045,
+      "calibration_maxima": [
+        0.0,
+        1.6982479111961268,
+        22.49201334636045,
+        6.5026720790902495,
+        0.6241187296327466,
+        0.6631009952915576,
+        0.0,
+        4.162425734431977,
+        1.6087285183620388,
+        0.08587531985061858
+      ],
+      "validation_runs": [
+        {
+          "run": 0,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 1,
+          "alarm_time": 170,
+          "outcome": "detected",
+          "delay": 20
+        },
+        {
+          "run": 2,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 3,
+          "alarm_time": 251,
+          "outcome": "detected",
+          "delay": 101
+        },
+        {
+          "run": 4,
+          "alarm_time": 109,
+          "outcome": "false_alarm",
+          "delay": null
+        },
+        {
+          "run": 5,
+          "alarm_time": 239,
+          "outcome": "detected",
+          "delay": 89
+        },
+        {
+          "run": 6,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 7,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 8,
+          "alarm_time": 273,
+          "outcome": "detected",
+          "delay": 123
+        },
+        {
+          "run": 9,
+          "alarm_time": 218,
+          "outcome": "detected",
+          "delay": 68
+        }
+      ],
+      "status": "ok",
+      "statistic_paths": [
+        {
+          "run": 0,
+          "before_change": -4.209393372597852,
+          "prechange_min": -4.267563348033946,
+          "prechange_max": 3.3237612272324277,
+          "postchange_max": 18.41562151763975
+        },
+        {
+          "run": 1,
+          "before_change": 10.388811814132083,
+          "prechange_min": -3.583584087001352,
+          "prechange_max": 10.388811814132083,
+          "postchange_max": 76.84400974095723
+        },
+        {
+          "run": 2,
+          "before_change": -1.710354134529858,
+          "prechange_min": -4.911902807192057,
+          "prechange_max": 0.0,
+          "postchange_max": 12.197111907780368
+        },
+        {
+          "run": 3,
+          "before_change": -2.4120034922264537,
+          "prechange_min": -12.555496426268768,
+          "prechange_max": 2.4226310575179397,
+          "postchange_max": 26.63471727786633
+        },
+        {
+          "run": 4,
+          "before_change": 20.166492790001872,
+          "prechange_min": -4.775754543745087,
+          "prechange_max": 26.103444718101375,
+          "postchange_max": 94.0458668258406
+        },
+        {
+          "run": 5,
+          "before_change": -4.527864809445944,
+          "prechange_min": -8.226477816849595,
+          "prechange_max": 0.0,
+          "postchange_max": 54.85954295580419
+        },
+        {
+          "run": 6,
+          "before_change": -5.323287412957697,
+          "prechange_min": -5.383333724122117,
+          "prechange_max": 0.0,
+          "postchange_max": 12.838183784567292
+        },
+        {
+          "run": 7,
+          "before_change": -6.153501460701712,
+          "prechange_min": -11.73914902706656,
+          "prechange_max": 0.0,
+          "postchange_max": 11.88757960629664
+        },
+        {
+          "run": 8,
+          "before_change": -5.1124331287951605,
+          "prechange_min": -5.1124331287951605,
+          "prechange_max": 2.053041233212282,
+          "postchange_max": 33.8449712585394
+        },
+        {
+          "run": 9,
+          "before_change": -6.1608854521869745,
+          "prechange_min": -6.1608854521869745,
+          "prechange_max": 6.0925498962928195,
+          "postchange_max": 67.45658199770168
+        }
+      ]
+    },
+    {
+      "candidate_id": 34,
+      "parameters": {
+        "alpha": 1.0,
+        "lambda": 25,
+        "eta": 0.02,
+        "gamma": 1
+      },
+      "algorithm": {
+        "_target_": "algorithms.flh.FLH",
+        "alpha": 1.0,
+        "ew_params": {
+          "xdim": 1,
+          "lambda_": 25,
+          "eta": 0.02,
+          "gamma": 1,
+          "basis": {
+            "_target_": "algorithms.ew.PolyBasis",
+            "degree": 4,
+            "xdim": 1,
+            "include_cross": false
+          },
+          "reference_score": false,
+          "eta_type": "const"
+        }
+      },
+      "eligible": false,
+      "FA": 1,
+      "ND": 4,
+      "detections": 5,
+      "DD_mean": 78.8,
+      "DD_std": 34.49289781969616,
+      "threshold": 21.30428384704127,
+      "calibration_maxima": [
+        0.0,
+        1.6170732415319566,
+        21.30428384704127,
+        6.519662574402233,
+        0.6018639852989842,
+        0.5859760961140381,
+        0.0,
+        4.500546846186666,
+        1.4828893147985838,
+        0.0
+      ],
+      "validation_runs": [
+        {
+          "run": 0,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 1,
+          "alarm_time": 170,
+          "outcome": "detected",
+          "delay": 20
+        },
+        {
+          "run": 2,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 3,
+          "alarm_time": 247,
+          "outcome": "detected",
+          "delay": 97
+        },
+        {
+          "run": 4,
+          "alarm_time": 109,
+          "outcome": "false_alarm",
+          "delay": null
+        },
+        {
+          "run": 5,
+          "alarm_time": 237,
+          "outcome": "detected",
+          "delay": 87
+        },
+        {
+          "run": 6,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 7,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 8,
+          "alarm_time": 273,
+          "outcome": "detected",
+          "delay": 123
+        },
+        {
+          "run": 9,
+          "alarm_time": 217,
+          "outcome": "detected",
+          "delay": 67
+        }
+      ],
+      "status": "ok",
+      "statistic_paths": [
+        {
+          "run": 0,
+          "before_change": -3.9035829912156075,
+          "prechange_min": -3.9671210547385627,
+          "prechange_max": 3.2797524722525573,
+          "postchange_max": 17.852306049867764
+        },
+        {
+          "run": 1,
+          "before_change": 10.051677380182461,
+          "prechange_min": -3.5023542661077904,
+          "prechange_max": 10.051677380182461,
+          "postchange_max": 75.01937179498188
+        },
+        {
+          "run": 2,
+          "before_change": -1.811120121147006,
+          "prechange_min": -4.670792426287569,
+          "prechange_max": 0.0,
+          "postchange_max": 11.379601251818897
+        },
+        {
+          "run": 3,
+          "before_change": -1.9595454971247008,
+          "prechange_min": -11.921512422558976,
+          "prechange_max": 2.6482280689721875,
+          "postchange_max": 26.352995552732395
+        },
+        {
+          "run": 4,
+          "before_change": 19.56608765726296,
+          "prechange_min": -4.653559138312609,
+          "prechange_max": 25.295826208314235,
+          "postchange_max": 91.75915086283926
+        },
+        {
+          "run": 5,
+          "before_change": -4.10369987328896,
+          "prechange_min": -8.09448224247025,
+          "prechange_max": 0.0,
+          "postchange_max": 53.619867890655314
+        },
+        {
+          "run": 6,
+          "before_change": -5.203668018892017,
+          "prechange_min": -5.260396735251867,
+          "prechange_max": 0.0,
+          "postchange_max": 12.193461515039019
+        },
+        {
+          "run": 7,
+          "before_change": -6.223458351074953,
+          "prechange_min": -11.34739803640906,
+          "prechange_max": 0.0,
+          "postchange_max": 10.864139416298201
+        },
+        {
+          "run": 8,
+          "before_change": -5.019690053513372,
+          "prechange_min": -5.019690053513372,
+          "prechange_max": 1.9872457776184103,
+          "postchange_max": 32.59734712320136
+        },
+        {
+          "run": 9,
+          "before_change": -5.836734387818421,
+          "prechange_min": -5.836734387818421,
+          "prechange_max": 6.027534948050338,
+          "postchange_max": 65.70314732855643
+        }
+      ]
+    },
+    {
+      "candidate_id": 35,
+      "parameters": {
+        "alpha": 1.0,
+        "lambda": 25,
+        "eta": 0.02,
+        "gamma": 2
+      },
+      "algorithm": {
+        "_target_": "algorithms.flh.FLH",
+        "alpha": 1.0,
+        "ew_params": {
+          "xdim": 1,
+          "lambda_": 25,
+          "eta": 0.02,
+          "gamma": 2,
+          "basis": {
+            "_target_": "algorithms.ew.PolyBasis",
+            "degree": 4,
+            "xdim": 1,
+            "include_cross": false
+          },
+          "reference_score": false,
+          "eta_type": "const"
+        }
+      },
+      "eligible": false,
+      "FA": 1,
+      "ND": 4,
+      "detections": 5,
+      "DD_mean": 77.6,
+      "DD_std": 34.56356463098099,
+      "threshold": 20.114893591500064,
+      "calibration_maxima": [
+        0.0,
+        1.5201631106014073,
+        20.114893591500064,
+        6.5201139434310065,
+        0.5778584149068167,
+        0.47907689409798593,
+        0.0,
+        4.817586396779557,
+        1.3498843640824418,
+        0.0
+      ],
+      "validation_runs": [
+        {
+          "run": 0,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 1,
+          "alarm_time": 169,
+          "outcome": "detected",
+          "delay": 19
+        },
+        {
+          "run": 2,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 3,
+          "alarm_time": 246,
+          "outcome": "detected",
+          "delay": 96
+        },
+        {
+          "run": 4,
+          "alarm_time": 109,
+          "outcome": "false_alarm",
+          "delay": null
+        },
+        {
+          "run": 5,
+          "alarm_time": 236,
+          "outcome": "detected",
+          "delay": 86
+        },
+        {
+          "run": 6,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 7,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 8,
+          "alarm_time": 272,
+          "outcome": "detected",
+          "delay": 122
+        },
+        {
+          "run": 9,
+          "alarm_time": 215,
+          "outcome": "detected",
+          "delay": 65
+        }
+      ],
+      "status": "ok",
+      "statistic_paths": [
+        {
+          "run": 0,
+          "before_change": -3.5888122922860504,
+          "prechange_min": -3.656778002892949,
+          "prechange_max": 3.2566696720348034,
+          "postchange_max": 17.288938786855795
+        },
+        {
+          "run": 1,
+          "before_change": 9.661352219950402,
+          "prechange_min": -3.4185640671498945,
+          "prechange_max": 9.661352219950402,
+          "postchange_max": 72.97561022683234
+        },
+        {
+          "run": 2,
+          "before_change": -1.8915041228962508,
+          "prechange_min": -4.402645099789481,
+          "prechange_max": 0.0,
+          "postchange_max": 10.547890009794287
+        },
+        {
+          "run": 3,
+          "before_change": -1.600297019633608,
+          "prechange_min": -11.27750698744228,
+          "prechange_max": 2.8005141764838086,
+          "postchange_max": 25.86128213908576
+        },
+        {
+          "run": 4,
+          "before_change": 18.85268453395395,
+          "prechange_min": -4.527550461087465,
+          "prechange_max": 24.38697845441841,
+          "postchange_max": 89.12951641960159
+        },
+        {
+          "run": 5,
+          "before_change": -3.6771785394597103,
+          "prechange_min": -7.93938148161071,
+          "prechange_max": 0.016510457291389002,
+          "postchange_max": 52.22169257578034
+        },
+        {
+          "run": 6,
+          "before_change": -5.075166542899453,
+          "prechange_min": -5.1287317515813555,
+          "prechange_max": 0.0,
+          "postchange_max": 11.547587121660769
+        },
+        {
+          "run": 7,
+          "before_change": -6.321071929515973,
+          "prechange_min": -10.988418427006593,
+          "prechange_max": 0.0,
+          "postchange_max": 9.788082699110532
+        },
+        {
+          "run": 8,
+          "before_change": -4.920352215590356,
+          "prechange_min": -4.920352215590356,
+          "prechange_max": 1.9169133222689787,
+          "postchange_max": 31.32556080708784
+        },
+        {
+          "run": 9,
+          "before_change": -5.487330745409473,
+          "prechange_min": -5.487330745409473,
+          "prechange_max": 5.956089528474431,
+          "postchange_max": 63.84702210282845
+        }
+      ]
+    }
+  ]
+}

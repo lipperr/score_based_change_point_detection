@@ -1,5 +1,11 @@
+"""CENSREC-1-C speech recordings.
+
+Source: Speech Resources Consortium (SRC), National Institute of Informatics (NII)
+http://research.nii.ac.jp/src/en/CENSREC-1-C.html
+Licensing (as stated by the provider): for research and development purposes only.
+"""
+
 import numpy as np
-import pandas as pd
 import matplotlib.pyplot as plt
 from scipy.io.wavfile import read
 from sklearn.preprocessing import StandardScaler
@@ -7,7 +13,7 @@ from sklearn.preprocessing import StandardScaler
 plot_names = {"clean": "CENSREC-1-C CLEAN", "snr20": "CENSREC-1-C SNR=20", "snr15": "CENSREC-1-C SNR=15"}
 
 class CENSREC:
-    def __init__(self, part="", data_part="clean", dim=1, path="data/CENSREC/MAH_", save_path = "results/"):
+    def __init__(self, part="val", data_part="clean", dim=1, path="data/CENSREC/MAH_", save_path = "results/"):
         self.name = "censrec"
         self.part = part
         self.dim = dim

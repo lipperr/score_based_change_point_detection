@@ -1,0 +1,296 @@
+{
+  "name": "FALCON",
+  "validation_file": "results/mixture_falcon_windows_0/falcon_degree0_seed20261016/validation.json",
+  "candidate": {
+    "candidate_id": 44,
+    "parameters": {
+      "p": 5,
+      "beta": 4.0,
+      "n_out_min": 10,
+      "delta_max": 150
+    },
+    "algorithm": {
+      "_target_": "algorithms.fast_contrastive_change_point.FALCON",
+      "p": 5,
+      "beta": 4.0,
+      "design": "hermite",
+      "R": 10.0,
+      "t_min": 20,
+      "n_out_min": 10,
+      "delta_max": 150
+    },
+    "eligible": true,
+    "FA": 0,
+    "ND": 0,
+    "detections": 10,
+    "DD_mean": 36.4,
+    "DD_std": 8.97997772825746,
+    "threshold": 3.5710409752497188,
+    "calibration_maxima": [
+      1.6636721574566726,
+      1.39230664785647,
+      3.5710409752497188,
+      1.7928712657821353,
+      2.123373679886623,
+      2.0918677788541045,
+      1.8067897767347365,
+      2.538766841571602,
+      2.608410366128735,
+      1.8775879360003283
+    ],
+    "validation_runs": [
+      {
+        "run": 0,
+        "alarm_time": 173,
+        "outcome": "detected",
+        "delay": 23
+      },
+      {
+        "run": 1,
+        "alarm_time": 195,
+        "outcome": "detected",
+        "delay": 45
+      },
+      {
+        "run": 2,
+        "alarm_time": 181,
+        "outcome": "detected",
+        "delay": 31
+      },
+      {
+        "run": 3,
+        "alarm_time": 181,
+        "outcome": "detected",
+        "delay": 31
+      },
+      {
+        "run": 4,
+        "alarm_time": 201,
+        "outcome": "detected",
+        "delay": 51
+      },
+      {
+        "run": 5,
+        "alarm_time": 194,
+        "outcome": "detected",
+        "delay": 44
+      },
+      {
+        "run": 6,
+        "alarm_time": 193,
+        "outcome": "detected",
+        "delay": 43
+      },
+      {
+        "run": 7,
+        "alarm_time": 187,
+        "outcome": "detected",
+        "delay": 37
+      },
+      {
+        "run": 8,
+        "alarm_time": 186,
+        "outcome": "detected",
+        "delay": 36
+      },
+      {
+        "run": 9,
+        "alarm_time": 173,
+        "outcome": "detected",
+        "delay": 23
+      }
+    ],
+    "status": "ok",
+    "statistic_paths": [
+      {
+        "run": 0,
+        "before_change": 1.1595026130031076,
+        "prechange_min": 0.0,
+        "prechange_max": 2.016047364411724,
+        "postchange_max": 4.706871404311751
+      },
+      {
+        "run": 1,
+        "before_change": 1.9729625543958098,
+        "prechange_min": 0.0,
+        "prechange_max": 2.9323713814821426,
+        "postchange_max": 5.406817375937494
+      },
+      {
+        "run": 2,
+        "before_change": 2.861986519557002,
+        "prechange_min": 0.0,
+        "prechange_max": 2.9690943444025244,
+        "postchange_max": 4.13584073876225
+      },
+      {
+        "run": 3,
+        "before_change": 0.6952176529752292,
+        "prechange_min": 0.0,
+        "prechange_max": 3.378953778680821,
+        "postchange_max": 6.619508114063363
+      },
+      {
+        "run": 4,
+        "before_change": 0.9146344507441079,
+        "prechange_min": 0.0,
+        "prechange_max": 2.238764451365139,
+        "postchange_max": 5.954145204100144
+      },
+      {
+        "run": 5,
+        "before_change": 1.447380657374222,
+        "prechange_min": 0.0,
+        "prechange_max": 3.144257195852807,
+        "postchange_max": 7.4750751013607175
+      },
+      {
+        "run": 6,
+        "before_change": 0.8087926023229071,
+        "prechange_min": 0.0,
+        "prechange_max": 2.0356082555484813,
+        "postchange_max": 5.169361557594194
+      },
+      {
+        "run": 7,
+        "before_change": 1.157989034082919,
+        "prechange_min": 0.0,
+        "prechange_max": 2.3640934172537484,
+        "postchange_max": 9.973338729676145
+      },
+      {
+        "run": 8,
+        "before_change": 0.48075837209198186,
+        "prechange_min": 0.0,
+        "prechange_max": 1.5842003732625685,
+        "postchange_max": 5.4117146819210245
+      },
+      {
+        "run": 9,
+        "before_change": 0.44555778457069195,
+        "prechange_min": 0.0,
+        "prechange_max": 1.4372403077157532,
+        "postchange_max": 9.301326906406493
+      }
+    ]
+  },
+  "validation_sha256": "3600ade0cc7ace4e9d403dece0248ab52c91ec94053eaff00e45bc1d9da85b1c",
+  "data": {
+    "_target_": "datasets.mixture.SymmetricGaussianMixture",
+    "a_pre": 0.5,
+    "a_post": 0.9,
+    "seed": 20261016,
+    "runs": 10,
+    "calibration_runs": 10,
+    "calibration_size": 150,
+    "size": 300,
+    "cps": 150,
+    "dim": 1,
+    "part": "val"
+  },
+  "saved_source_fingerprints": {
+    "algorithms/fast_contrastive_change_point.py": "a43931dfb2b715d33e1a88806c4424b3128099f07660f1229d8b0f262d4d3b70",
+    "datasets/mixture.py": "a808fea700437f871f8cd51874a086d00b4b43ea410d2afd3cad37f450f6bb81",
+    "mixture_runner.py": "989c8b5f4d29c87e31875fa82739e2a3a6e919adf7bd8176319032720155f76d"
+  },
+  "current_source_fingerprints": {
+    "algorithms/fast_contrastive_change_point.py": "a43931dfb2b715d33e1a88806c4424b3128099f07660f1229d8b0f262d4d3b70",
+    "datasets/mixture.py": "a808fea700437f871f8cd51874a086d00b4b43ea410d2afd3cad37f450f6bb81",
+    "mixture_runner.py": "989c8b5f4d29c87e31875fa82739e2a3a6e919adf7bd8176319032720155f76d"
+  },
+  "runner_changed": false,
+  "previous_test_file": "results/mixture_falcon_windows_0/falcon_degree0_seed20261016/test_candidate_44.json",
+  "previous_summary": {
+    "FA": 0,
+    "ND": 0,
+    "detections": 10,
+    "DD_mean": 58.8,
+    "DD_std": 21.2452347598232
+  },
+  "test_data": {
+    "_target_": "datasets.mixture.SymmetricGaussianMixture",
+    "a_pre": 0.5,
+    "a_post": 0.9,
+    "seed": 20261016,
+    "runs": 10,
+    "calibration_runs": 10,
+    "calibration_size": 150,
+    "size": 300,
+    "cps": 150,
+    "dim": 1,
+    "part": "test"
+  },
+  "test_bank_sha256": "ac5cf4c299f8c2b578e9d5657934314b6dc90a20507708b869ca8877c1e87760",
+  "summary": {
+    "FA": 0,
+    "ND": 0,
+    "detections": 10,
+    "DD_mean": 58.8,
+    "DD_std": 21.2452347598232
+  },
+  "DD_median": 52.5,
+  "DD_max": 100,
+  "test_runs": [
+    {
+      "run": 0,
+      "alarm_time": 250,
+      "outcome": "detected",
+      "delay": 100
+    },
+    {
+      "run": 1,
+      "alarm_time": 242,
+      "outcome": "detected",
+      "delay": 92
+    },
+    {
+      "run": 2,
+      "alarm_time": 206,
+      "outcome": "detected",
+      "delay": 56
+    },
+    {
+      "run": 3,
+      "alarm_time": 210,
+      "outcome": "detected",
+      "delay": 60
+    },
+    {
+      "run": 4,
+      "alarm_time": 221,
+      "outcome": "detected",
+      "delay": 71
+    },
+    {
+      "run": 5,
+      "alarm_time": 199,
+      "outcome": "detected",
+      "delay": 49
+    },
+    {
+      "run": 6,
+      "alarm_time": 189,
+      "outcome": "detected",
+      "delay": 39
+    },
+    {
+      "run": 7,
+      "alarm_time": 192,
+      "outcome": "detected",
+      "delay": 42
+    },
+    {
+      "run": 8,
+      "alarm_time": 194,
+      "outcome": "detected",
+      "delay": 44
+    },
+    {
+      "run": 9,
+      "alarm_time": 185,
+      "outcome": "detected",
+      "delay": 35
+    }
+  ],
+  "runtime_seconds": 9.694296750007197
+}

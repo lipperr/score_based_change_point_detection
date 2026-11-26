@@ -1,30 +1,19 @@
+"""Plot a preprocessed data set (Figs. 3-5)."""
+
 import hydra
 from hydra.utils import instantiate
-from omegaconf import DictConfig
-import pandas as pd
-from pathlib import Path
+import matplotlib
+matplotlib.use("Agg")
 
-from utils import generate_filenames
-
-ROOT_PATH = Path(__file__).absolute().resolve().parent
-
+from utils import dataset_label, output_directory
 
 
 @hydra.main(version_base=None, config_path="configs", config_name="run")
-def main(config: DictConfig):   
-    
-    dataset_name = config.runner.dataset_name
-    custom_names = None
-    if hasattr(config.runner, 'output_names'):
-        custom_names = config.runner.output_names
-    
-    filenames = generate_filenames(alg="", dataset_name=dataset_name, mode = "",
-                                   save_path=config.runner.save_path, custom_names=custom_names)
-    dataset = instantiate(config.data)
-    dataset.display_data(filenames['plot'])
-
-    print(f"Plot saved to: {filenames['plot']}")
+def main(config):
+    path = output_directory(config) / f"{dataset_label(config)}.png"
+    instantiate(config.data).display_data(str(path))
+    print(f"Plot saved to: {path}")
 
 
-if __name__ == "__main__": 
+if __name__ == "__main__":
     main()

@@ -1,0 +1,8 @@
+# The 16 SET configurations with the basis (x, x^2) from Section IV-C (validation data).
+
+set:
+  alpha_list: [1e-5]
+  lambda_list: [1]
+  eta_list: [0.15, 0.2, 0.25, 0.275]
+  gamma_list: [0.5, 1, 1.5, 2]
+  degree_list: [2]

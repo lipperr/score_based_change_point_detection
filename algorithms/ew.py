@@ -175,7 +175,7 @@ class ExpWeightedForecaster:
         compute and return: loss(x, theta) = 0.5 ||\nabla Psi(x) * theta ||^2 - b(x) * theta
         """
         u = self.current_grad.T @ theta
-        loss = 0.5 * u.T @ u - self.current_laplacian.T @ theta
+        loss = 0.5 * u.T @ u - self.current_laplacian.T @ theta + 0.5 * self.gamma * theta.T @ theta
         return loss
     
     def compute_A(self, x):
@@ -194,7 +194,7 @@ class ExpWeightedForecaster:
         """
         :x: - current observation
         self.reference_score = \nabla log p_0(x) 
-        compute b = - \Delta Psi(x) - \nabla Psi(x) @ reference_score(x)
+        compute b = - Delta Psi(x) - nabla Psi(x) @ reference_score(x)
         update cumulative b_s
         """
 

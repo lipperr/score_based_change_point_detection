@@ -1,32 +1,26 @@
-fs:
-  # alpha_list: [1e-7, 1e-6, 1e-5, 1e-4, 1e-3, 1e-2]
-  alpha_list: [1e-6]
-  eta_list: [0.2]
-  # lambda_list: [0.5, 1, 1.5, 1.6]
-  lambda_list: [1]
+# Example 3: configurations selected in the paper.
 
-  # linear
-  # alpha_list: [1e-7, 1e-6, 1e-5, 1e-4, 1e-3, 1e-2]
-  # eta_list: [10]
-  # lambda_list: [10]
+set:
+  alpha_list: [1e-6]
+  lambda_list: [1]
+  eta_list: [0.2]
+  gamma_list: [0.1]
 
 flh:
-  alpha_list: [0.05, 0.2, 0.5, 0.8, 1, 5]
+  alpha_list: [0.2]
+  lambda_list: [1.5]
   eta_list: [0.2]
-  lambda_list: [0.5, 1, 1.5, 1.6]
-
-  # linear
-  # alpha_list: [1e-7, 1e-6, 1e-5, 1e-4, 1e-3, 1e-2]
-  # eta_list: [10]
-  # lambda_list: [10]
+  gamma_list: [1e-6]
 
 falcon:
   p_list: [1]
-  beta_list: [0.3, 0.5, 0.7, 0.9, 1.1, 1.5]
+  beta_list: [0.9]
+  design_list: [multivariate]
 
 kliep:
-  sigma_list: [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.5, 2]
-
+  window_size_list: [20]
+  sigma_list: [0.4]
 
 mstat:
-  sigma_list: [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.5, 2]
+  window_size_list: [20]
+  sigma_list: [2]

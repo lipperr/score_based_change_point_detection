@@ -1,3 +1,5 @@
 _target_: algorithms.kliep.KLIEP
 window_size: 20
 sigma: 0.33
+n_centers: null
+center_seed: 0

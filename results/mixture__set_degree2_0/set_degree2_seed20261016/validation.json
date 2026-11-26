@@ -1,0 +1,1768 @@
+{
+  "data": {
+    "_target_": "datasets.mixture.SymmetricGaussianMixture",
+    "a_pre": 0.5,
+    "a_post": 0.9,
+    "seed": 20261016,
+    "runs": 10,
+    "calibration_runs": 10,
+    "calibration_size": 150,
+    "size": 300,
+    "cps": 150,
+    "dim": 1,
+    "part": "val"
+  },
+  "numpy_version": "2.4.4",
+  "source_fingerprints": {
+    "algorithms/ew.py": "938011112b7c23981fe0e7ce1836ad1fab2915ba924ac36a46b0c8744657a9f0",
+    "algorithms/fs.py": "8da07ac357928f9192718eb426f25e84373f5ba69d22a8f8ad461194dbeeb368",
+    "datasets/mixture.py": "a808fea700437f871f8cd51874a086d00b4b43ea410d2afd3cad37f450f6bb81",
+    "mixture_runner.py": "51840d7057338f89f6a443a0019cdfaa9c4f68b20f8b6bedf8c48649ca6bda34"
+  },
+  "candidates": [
+    {
+      "candidate_id": 0,
+      "parameters": {
+        "alpha": 1e-05,
+        "lambda": 1.0,
+        "eta": 0.15,
+        "gamma": 0.5
+      },
+      "algorithm": {
+        "_target_": "algorithms.fs.FS",
+        "alpha": 1e-05,
+        "ew_params": {
+          "xdim": 1,
+          "lambda_": 1.0,
+          "eta": 0.15,
+          "gamma": 0.5,
+          "basis": {
+            "_target_": "algorithms.ew.PolyBasis",
+            "degree": 2,
+            "xdim": 1,
+            "include_cross": false
+          },
+          "reference_score": false,
+          "eta_type": "const"
+        }
+      },
+      "eligible": false,
+      "FA": 0,
+      "ND": 10,
+      "detections": 0,
+      "DD_mean": null,
+      "DD_std": null,
+      "threshold": 0.0020158898736539754,
+      "calibration_maxima": [
+        0.0002650428934778404,
+        0.0020158898736539754,
+        0.0007158280600094713,
+        0.0002882943321473874,
+        0.0009436567675251695,
+        4.3003692461240917e-05,
+        0.00020573619625707806,
+        0.0,
+        0.0005430799893062499,
+        0.0003771821613511861
+      ],
+      "validation_runs": [
+        {
+          "run": 0,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 1,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 2,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 3,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 4,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 5,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 6,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 7,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 8,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 9,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        }
+      ],
+      "status": "ok"
+    },
+    {
+      "candidate_id": 1,
+      "parameters": {
+        "alpha": 1e-05,
+        "lambda": 1.0,
+        "eta": 0.15,
+        "gamma": 1.0
+      },
+      "algorithm": {
+        "_target_": "algorithms.fs.FS",
+        "alpha": 1e-05,
+        "ew_params": {
+          "xdim": 1,
+          "lambda_": 1.0,
+          "eta": 0.15,
+          "gamma": 1.0,
+          "basis": {
+            "_target_": "algorithms.ew.PolyBasis",
+            "degree": 2,
+            "xdim": 1,
+            "include_cross": false
+          },
+          "reference_score": false,
+          "eta_type": "const"
+        }
+      },
+      "eligible": false,
+      "FA": 0,
+      "ND": 10,
+      "detections": 0,
+      "DD_mean": null,
+      "DD_std": null,
+      "threshold": 0.0011693033293624921,
+      "calibration_maxima": [
+        0.00015986340903495488,
+        0.0011693033293624921,
+        0.00041820469122555437,
+        0.00020041685992211455,
+        0.0005928201974256808,
+        9.216748524387697e-06,
+        0.00015110802060291917,
+        1.4312823054751789e-05,
+        0.0002604035763127399,
+        0.00027981206695670835
+      ],
+      "validation_runs": [
+        {
+          "run": 0,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 1,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 2,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 3,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 4,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 5,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 6,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 7,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 8,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 9,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        }
+      ],
+      "status": "ok"
+    },
+    {
+      "candidate_id": 2,
+      "parameters": {
+        "alpha": 1e-05,
+        "lambda": 1.0,
+        "eta": 0.15,
+        "gamma": 1.5
+      },
+      "algorithm": {
+        "_target_": "algorithms.fs.FS",
+        "alpha": 1e-05,
+        "ew_params": {
+          "xdim": 1,
+          "lambda_": 1.0,
+          "eta": 0.15,
+          "gamma": 1.5,
+          "basis": {
+            "_target_": "algorithms.ew.PolyBasis",
+            "degree": 2,
+            "xdim": 1,
+            "include_cross": false
+          },
+          "reference_score": false,
+          "eta_type": "const"
+        }
+      },
+      "eligible": false,
+      "FA": 0,
+      "ND": 10,
+      "detections": 0,
+      "DD_mean": null,
+      "DD_std": null,
+      "threshold": 0.0007586044152105842,
+      "calibration_maxima": [
+        0.00010367324526328048,
+        0.0007586044152105842,
+        0.0002693332884327049,
+        0.00014613079868475154,
+        0.0004034447242418082,
+        7.187944508713073e-06,
+        0.00011545532066037367,
+        4.189841691015772e-05,
+        0.00014369746595122024,
+        0.00021437672467783386
+      ],
+      "validation_runs": [
+        {
+          "run": 0,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 1,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 2,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 3,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 4,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 5,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 6,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 7,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 8,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 9,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        }
+      ],
+      "status": "ok"
+    },
+    {
+      "candidate_id": 3,
+      "parameters": {
+        "alpha": 1e-05,
+        "lambda": 1.0,
+        "eta": 0.15,
+        "gamma": 2.0
+      },
+      "algorithm": {
+        "_target_": "algorithms.fs.FS",
+        "alpha": 1e-05,
+        "ew_params": {
+          "xdim": 1,
+          "lambda_": 1.0,
+          "eta": 0.15,
+          "gamma": 2.0,
+          "basis": {
+            "_target_": "algorithms.ew.PolyBasis",
+            "degree": 2,
+            "xdim": 1,
+            "include_cross": false
+          },
+          "reference_score": false,
+          "eta_type": "const"
+        }
+      },
+      "eligible": false,
+      "FA": 0,
+      "ND": 10,
+      "detections": 0,
+      "DD_mean": null,
+      "DD_std": null,
+      "threshold": 0.0005278499947394266,
+      "calibration_maxima": [
+        6.932247615409892e-05,
+        0.0005278499947394266,
+        0.00018438408418575136,
+        0.0001105629473112657,
+        0.0002900425462541989,
+        6.166272451757493e-06,
+        9.09173164345134e-05,
+        4.565109156828839e-05,
+        9.700511545673862e-05,
+        0.00016815522537427796
+      ],
+      "validation_runs": [
+        {
+          "run": 0,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 1,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 2,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 3,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 4,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 5,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 6,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 7,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 8,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 9,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        }
+      ],
+      "status": "ok"
+    },
+    {
+      "candidate_id": 4,
+      "parameters": {
+        "alpha": 1e-05,
+        "lambda": 1.0,
+        "eta": 0.2,
+        "gamma": 0.5
+      },
+      "algorithm": {
+        "_target_": "algorithms.fs.FS",
+        "alpha": 1e-05,
+        "ew_params": {
+          "xdim": 1,
+          "lambda_": 1.0,
+          "eta": 0.2,
+          "gamma": 0.5,
+          "basis": {
+            "_target_": "algorithms.ew.PolyBasis",
+            "degree": 2,
+            "xdim": 1,
+            "include_cross": false
+          },
+          "reference_score": false,
+          "eta_type": "const"
+        }
+      },
+      "eligible": false,
+      "FA": 0,
+      "ND": 10,
+      "detections": 0,
+      "DD_mean": null,
+      "DD_std": null,
+      "threshold": 0.0018094326661497462,
+      "calibration_maxima": [
+        0.0003098135706487426,
+        0.0018094326661497462,
+        0.0006938004575260948,
+        0.00028524549337838323,
+        0.0009749534597389697,
+        7.885238700922059e-05,
+        0.00017279897994804116,
+        3.884246964958038e-06,
+        0.0006500660304027406,
+        0.0003078333757855489
+      ],
+      "validation_runs": [
+        {
+          "run": 0,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 1,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 2,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 3,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 4,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 5,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 6,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 7,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 8,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 9,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        }
+      ],
+      "status": "ok"
+    },
+    {
+      "candidate_id": 5,
+      "parameters": {
+        "alpha": 1e-05,
+        "lambda": 1.0,
+        "eta": 0.2,
+        "gamma": 1.0
+      },
+      "algorithm": {
+        "_target_": "algorithms.fs.FS",
+        "alpha": 1e-05,
+        "ew_params": {
+          "xdim": 1,
+          "lambda_": 1.0,
+          "eta": 0.2,
+          "gamma": 1.0,
+          "basis": {
+            "_target_": "algorithms.ew.PolyBasis",
+            "degree": 2,
+            "xdim": 1,
+            "include_cross": false
+          },
+          "reference_score": false,
+          "eta_type": "const"
+        }
+      },
+      "eligible": false,
+      "FA": 0,
+      "ND": 10,
+      "detections": 0,
+      "DD_mean": null,
+      "DD_std": null,
+      "threshold": 0.001006664629720433,
+      "calibration_maxima": [
+        0.00014626092839975513,
+        0.001006664629720433,
+        0.0003952674396536793,
+        0.00019542424774599,
+        0.0005831674486813654,
+        2.48350735532199e-05,
+        0.0001198583536918818,
+        9.82833479601375e-07,
+        0.00029724986392665187,
+        0.00023820137769803296
+      ],
+      "validation_runs": [
+        {
+          "run": 0,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 1,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 2,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 3,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 4,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 5,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 6,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 7,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 8,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 9,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        }
+      ],
+      "status": "ok"
+    },
+    {
+      "candidate_id": 6,
+      "parameters": {
+        "alpha": 1e-05,
+        "lambda": 1.0,
+        "eta": 0.2,
+        "gamma": 1.5
+      },
+      "algorithm": {
+        "_target_": "algorithms.fs.FS",
+        "alpha": 1e-05,
+        "ew_params": {
+          "xdim": 1,
+          "lambda_": 1.0,
+          "eta": 0.2,
+          "gamma": 1.5,
+          "basis": {
+            "_target_": "algorithms.ew.PolyBasis",
+            "degree": 2,
+            "xdim": 1,
+            "include_cross": false
+          },
+          "reference_score": false,
+          "eta_type": "const"
+        }
+      },
+      "eligible": false,
+      "FA": 0,
+      "ND": 10,
+      "detections": 0,
+      "DD_mean": null,
+      "DD_std": null,
+      "threshold": 0.0006461052678048418,
+      "calibration_maxima": [
+        9.398144960925947e-05,
+        0.0006461052678048418,
+        0.00025222454615914103,
+        0.00014177275179427795,
+        0.0003877060974346591,
+        1.1356552294394806e-05,
+        9.754617943968924e-05,
+        1.883826774218278e-05,
+        0.00015118430729899046,
+        0.00018577119824669808
+      ],
+      "validation_runs": [
+        {
+          "run": 0,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 1,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 2,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 3,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 4,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 5,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 6,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 7,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 8,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 9,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        }
+      ],
+      "status": "ok"
+    },
+    {
+      "candidate_id": 7,
+      "parameters": {
+        "alpha": 1e-05,
+        "lambda": 1.0,
+        "eta": 0.2,
+        "gamma": 2.0
+      },
+      "algorithm": {
+        "_target_": "algorithms.fs.FS",
+        "alpha": 1e-05,
+        "ew_params": {
+          "xdim": 1,
+          "lambda_": 1.0,
+          "eta": 0.2,
+          "gamma": 2.0,
+          "basis": {
+            "_target_": "algorithms.ew.PolyBasis",
+            "degree": 2,
+            "xdim": 1,
+            "include_cross": false
+          },
+          "reference_score": false,
+          "eta_type": "const"
+        }
+      },
+      "eligible": false,
+      "FA": 0,
+      "ND": 10,
+      "detections": 0,
+      "DD_mean": null,
+      "DD_std": null,
+      "threshold": 0.00044992584246017486,
+      "calibration_maxima": [
+        6.262895836783855e-05,
+        0.00044992584246017486,
+        0.00017217073953545992,
+        0.00010731126273810787,
+        0.0002755420941724651,
+        9.710909856741612e-06,
+        8.030768464095672e-05,
+        3.334556227940766e-05,
+        9.259628141933263e-05,
+        0.00014877103406973902
+      ],
+      "validation_runs": [
+        {
+          "run": 0,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 1,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 2,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 3,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 4,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 5,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 6,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 7,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 8,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 9,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        }
+      ],
+      "status": "ok"
+    },
+    {
+      "candidate_id": 8,
+      "parameters": {
+        "alpha": 1e-05,
+        "lambda": 1.0,
+        "eta": 0.25,
+        "gamma": 0.5
+      },
+      "algorithm": {
+        "_target_": "algorithms.fs.FS",
+        "alpha": 1e-05,
+        "ew_params": {
+          "xdim": 1,
+          "lambda_": 1.0,
+          "eta": 0.25,
+          "gamma": 0.5,
+          "basis": {
+            "_target_": "algorithms.ew.PolyBasis",
+            "degree": 2,
+            "xdim": 1,
+            "include_cross": false
+          },
+          "reference_score": false,
+          "eta_type": "const"
+        }
+      },
+      "eligible": false,
+      "FA": 0,
+      "ND": 10,
+      "detections": 0,
+      "DD_mean": null,
+      "DD_std": null,
+      "threshold": 0.0016930128942433953,
+      "calibration_maxima": [
+        0.00034468269180010225,
+        0.0016930128942433953,
+        0.0006834428512618729,
+        0.0002813471802873835,
+        0.0010035018118443872,
+        0.00010767174716619365,
+        0.0001540597657090359,
+        3.904947694266525e-05,
+        0.0007434317208421248,
+        0.00026684671180987607
+      ],
+      "validation_runs": [
+        {
+          "run": 0,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 1,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 2,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 3,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 4,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 5,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 6,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 7,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 8,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 9,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        }
+      ],
+      "status": "ok"
+    },
+    {
+      "candidate_id": 9,
+      "parameters": {
+        "alpha": 1e-05,
+        "lambda": 1.0,
+        "eta": 0.25,
+        "gamma": 1.0
+      },
+      "algorithm": {
+        "_target_": "algorithms.fs.FS",
+        "alpha": 1e-05,
+        "ew_params": {
+          "xdim": 1,
+          "lambda_": 1.0,
+          "eta": 0.25,
+          "gamma": 1.0,
+          "basis": {
+            "_target_": "algorithms.ew.PolyBasis",
+            "degree": 2,
+            "xdim": 1,
+            "include_cross": false
+          },
+          "reference_score": false,
+          "eta_type": "const"
+        }
+      },
+      "eligible": false,
+      "FA": 0,
+      "ND": 10,
+      "detections": 0,
+      "DD_mean": null,
+      "DD_std": null,
+      "threshold": 0.0009000186256997722,
+      "calibration_maxima": [
+        0.0001327931590076048,
+        0.0009000186256997722,
+        0.00037923197978528833,
+        0.00019040372169953912,
+        0.0005735672084909993,
+        4.030482971373317e-05,
+        0.00010461504321224169,
+        2.1089097346216334e-06,
+        0.0003183577957273087,
+        0.00021342302720483985
+      ],
+      "validation_runs": [
+        {
+          "run": 0,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 1,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 2,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 3,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 4,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 5,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 6,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 7,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 8,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 9,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        }
+      ],
+      "status": "ok"
+    },
+    {
+      "candidate_id": 10,
+      "parameters": {
+        "alpha": 1e-05,
+        "lambda": 1.0,
+        "eta": 0.25,
+        "gamma": 1.5
+      },
+      "algorithm": {
+        "_target_": "algorithms.fs.FS",
+        "alpha": 1e-05,
+        "ew_params": {
+          "xdim": 1,
+          "lambda_": 1.0,
+          "eta": 0.25,
+          "gamma": 1.5,
+          "basis": {
+            "_target_": "algorithms.ew.PolyBasis",
+            "degree": 2,
+            "xdim": 1,
+            "include_cross": false
+          },
+          "reference_score": false,
+          "eta_type": "const"
+        }
+      },
+      "eligible": false,
+      "FA": 0,
+      "ND": 10,
+      "detections": 0,
+      "DD_mean": null,
+      "DD_std": null,
+      "threshold": 0.000572425899825646,
+      "calibration_maxima": [
+        8.483559645711125e-05,
+        0.000572425899825646,
+        0.0002396707286358435,
+        0.00013776401108778202,
+        0.00037441297423157494,
+        1.5952929219409384e-05,
+        8.660161628526453e-05,
+        3.829976868985341e-06,
+        0.00015772880207265416,
+        0.0001705650007650661
+      ],
+      "validation_runs": [
+        {
+          "run": 0,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 1,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 2,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 3,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 4,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 5,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 6,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 7,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 8,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 9,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        }
+      ],
+      "status": "ok"
+    },
+    {
+      "candidate_id": 11,
+      "parameters": {
+        "alpha": 1e-05,
+        "lambda": 1.0,
+        "eta": 0.25,
+        "gamma": 2.0
+      },
+      "algorithm": {
+        "_target_": "algorithms.fs.FS",
+        "alpha": 1e-05,
+        "ew_params": {
+          "xdim": 1,
+          "lambda_": 1.0,
+          "eta": 0.25,
+          "gamma": 2.0,
+          "basis": {
+            "_target_": "algorithms.ew.PolyBasis",
+            "degree": 2,
+            "xdim": 1,
+            "include_cross": false
+          },
+          "reference_score": false,
+          "eta_type": "const"
+        }
+      },
+      "eligible": false,
+      "FA": 0,
+      "ND": 10,
+      "detections": 0,
+      "DD_mean": null,
+      "DD_std": null,
+      "threshold": 0.00039970070694295146,
+      "calibration_maxima": [
+        5.642214719614458e-05,
+        0.00039970070694295146,
+        0.0001630109386034917,
+        0.00010449551001023849,
+        0.00026421193759063044,
+        1.324396387059057e-05,
+        7.454571290566037e-05,
+        2.5946141164467917e-05,
+        8.850835459384143e-05,
+        0.00013833866091061964
+      ],
+      "validation_runs": [
+        {
+          "run": 0,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 1,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 2,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 3,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 4,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 5,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 6,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 7,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 8,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 9,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        }
+      ],
+      "status": "ok"
+    },
+    {
+      "candidate_id": 12,
+      "parameters": {
+        "alpha": 1e-05,
+        "lambda": 1.0,
+        "eta": 0.275,
+        "gamma": 0.5
+      },
+      "algorithm": {
+        "_target_": "algorithms.fs.FS",
+        "alpha": 1e-05,
+        "ew_params": {
+          "xdim": 1,
+          "lambda_": 1.0,
+          "eta": 0.275,
+          "gamma": 0.5,
+          "basis": {
+            "_target_": "algorithms.ew.PolyBasis",
+            "degree": 2,
+            "xdim": 1,
+            "include_cross": false
+          },
+          "reference_score": false,
+          "eta_type": "const"
+        }
+      },
+      "eligible": false,
+      "FA": 0,
+      "ND": 10,
+      "detections": 0,
+      "DD_mean": null,
+      "DD_std": null,
+      "threshold": 0.001660259696997457,
+      "calibration_maxima": [
+        0.00036188710481965813,
+        0.001660259696997457,
+        0.0006817632677993402,
+        0.00028350167141688587,
+        0.0010185789812595658,
+        0.00012147262321704488,
+        0.0001461651681786691,
+        5.666788720759541e-05,
+        0.0007918017071020245,
+        0.0002534329381802536
+      ],
+      "validation_runs": [
+        {
+          "run": 0,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 1,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 2,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 3,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 4,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 5,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 6,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 7,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 8,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 9,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        }
+      ],
+      "status": "ok"
+    },
+    {
+      "candidate_id": 13,
+      "parameters": {
+        "alpha": 1e-05,
+        "lambda": 1.0,
+        "eta": 0.275,
+        "gamma": 1.0
+      },
+      "algorithm": {
+        "_target_": "algorithms.fs.FS",
+        "alpha": 1e-05,
+        "ew_params": {
+          "xdim": 1,
+          "lambda_": 1.0,
+          "eta": 0.275,
+          "gamma": 1.0,
+          "basis": {
+            "_target_": "algorithms.ew.PolyBasis",
+            "degree": 2,
+            "xdim": 1,
+            "include_cross": false
+          },
+          "reference_score": false,
+          "eta_type": "const"
+        }
+      },
+      "eligible": false,
+      "FA": 0,
+      "ND": 10,
+      "detections": 0,
+      "DD_mean": null,
+      "DD_std": null,
+      "threshold": 0.0008606882781236891,
+      "calibration_maxima": [
+        0.0001265974713433593,
+        0.0008606882781236891,
+        0.0003730920303759433,
+        0.00018813758411617698,
+        0.0005691028420500288,
+        4.696429354211773e-05,
+        0.00010101637541470865,
+        2.561393971811654e-06,
+        0.00032678235887573237,
+        0.00020667889555880947
+      ],
+      "validation_runs": [
+        {
+          "run": 0,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 1,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 2,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 3,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 4,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 5,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 6,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 7,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 8,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 9,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        }
+      ],
+      "status": "ok"
+    },
+    {
+      "candidate_id": 14,
+      "parameters": {
+        "alpha": 1e-05,
+        "lambda": 1.0,
+        "eta": 0.275,
+        "gamma": 1.5
+      },
+      "algorithm": {
+        "_target_": "algorithms.fs.FS",
+        "alpha": 1e-05,
+        "ew_params": {
+          "xdim": 1,
+          "lambda_": 1.0,
+          "eta": 0.275,
+          "gamma": 1.5,
+          "basis": {
+            "_target_": "algorithms.ew.PolyBasis",
+            "degree": 2,
+            "xdim": 1,
+            "include_cross": false
+          },
+          "reference_score": false,
+          "eta_type": "const"
+        }
+      },
+      "eligible": false,
+      "FA": 0,
+      "ND": 10,
+      "detections": 0,
+      "DD_mean": null,
+      "DD_std": null,
+      "threshold": 0.0005449372560519805,
+      "calibration_maxima": [
+        8.077331979805535e-05,
+        0.0005449372560519805,
+        0.00023462682107577848,
+        0.0001360552272888782,
+        0.00036845255751671857,
+        1.9610204391007358e-05,
+        8.31477340490494e-05,
+        2.5238605134703107e-06,
+        0.00015931219001430463,
+        0.00016565783942468215
+      ],
+      "validation_runs": [
+        {
+          "run": 0,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 1,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 2,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 3,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 4,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 5,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 6,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 7,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 8,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 9,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        }
+      ],
+      "status": "ok"
+    },
+    {
+      "candidate_id": 15,
+      "parameters": {
+        "alpha": 1e-05,
+        "lambda": 1.0,
+        "eta": 0.275,
+        "gamma": 2.0
+      },
+      "algorithm": {
+        "_target_": "algorithms.fs.FS",
+        "alpha": 1e-05,
+        "ew_params": {
+          "xdim": 1,
+          "lambda_": 1.0,
+          "eta": 0.275,
+          "gamma": 2.0,
+          "basis": {
+            "_target_": "algorithms.ew.PolyBasis",
+            "degree": 2,
+            "xdim": 1,
+            "include_cross": false
+          },
+          "reference_score": false,
+          "eta_type": "const"
+        }
+      },
+      "eligible": false,
+      "FA": 0,
+      "ND": 10,
+      "detections": 0,
+      "DD_mean": null,
+      "DD_std": null,
+      "threshold": 0.00038111900517634467,
+      "calibration_maxima": [
+        5.3713413311839986e-05,
+        0.00038111900517634467,
+        0.00015927076241339932,
+        0.00010335522033244615,
+        0.0002592921175903484,
+        1.5004793173484243e-05,
+        7.299037556762755e-05,
+        2.3417532290181953e-05,
+        8.874832415273204e-05,
+        0.00013513943249421345
+      ],
+      "validation_runs": [
+        {
+          "run": 0,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 1,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 2,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 3,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 4,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 5,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 6,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 7,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 8,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        },
+        {
+          "run": 9,
+          "alarm_time": null,
+          "outcome": "no_alarm",
+          "delay": null
+        }
+      ],
+      "status": "ok"
+    }
+  ]
+}

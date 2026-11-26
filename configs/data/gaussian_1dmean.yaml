@@ -8,3 +8,6 @@ runs: 10
 cps: 150
 size: 300
 dim: 1
+calibration_runs: 10
+calibration_size: 150
+part: val  # val or test

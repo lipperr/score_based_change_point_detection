@@ -1,64 +1,25 @@
 defaults:
-  - data: "gaussian_3dmean"
+  - data: gaussian_3dstd
+  - algorithm@instances.set: set
+  - algorithm@instances.flh: flh
+  - algorithm@instances.falcon: falcon
+  - algorithm@instances.kliep: kliep
+  - algorithm@instances.mstat: mstat
+  - kwargs: exp4
+  - override hydra/job_logging: disabled
+  - override hydra/hydra_logging: disabled
   - _self_
 
-instances:
-  fs:
-    _target_: algorithms.fs.FS
-    alpha: 1e-4
-    threshold: 0
-    ew_params: 
-      xdim: ${data.dim}
-      lambda_: 0.1
-      eta: 0.2
-      gamma: 0.1
-      basis: 
-        _target_: algorithms.ew.PolyBasis
-        degree: 2
-        xdim: ${data.dim}
-      eta_type: "const"
-    
-
-    
-  flh:
-    _target_: algorithms.flh.FLH
-    alpha: 0.5
-    threshold: 0
-    ew_params: 
-      xdim: ${data.dim}
-      lambda_: 1.5
-      eta: 0.2
-      gamma: 1e-6
-      basis: 
-        _target_: algorithms.ew.PolyBasis
-        degree: 2
-        xdim: ${data.dim}
-      eta_type: "const"
-
-
-  falcon:
-    _target_: algorithms.fast_contrastive_change_point.FALCON
-    p: 1
-    beta: 0.1
-    design: "multivariate" # design='hermite'
-    threshold: 6.46
-
-  kliep:
-    _target_: algorithms.kliep.KLIEP
-    window_size: 20
-    sigma: 0.2
-    threshold: 28.23
-
-  mstat:
-    _target_: algorithms.m_statistic.Mstatistic
-    window_size: 20
-    sigma: 2
-    threshold: 5.23
+data:
+  part: test
 
 runner:
   seed: 1
-  save_path: "results/"
-  dataset_name: "gaussian_3dstd"
-  mode: "changepoint" # TODO "stationary"
+  save_path: results/reproduced
+  dataset_name: null
+  thresholds_dir: null  # folder with stationary_<method>_<data>_ths.csv; null: calibrate
 
-  
+hydra:
+  run:
+    dir: .
+  output_subdir: null

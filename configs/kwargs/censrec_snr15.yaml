@@ -1,0 +1,26 @@
+# CENSREC-1-C, SNR 15: configurations selected in the paper.
+
+set:
+  alpha_list: [1e-5]
+  lambda_list: [1]
+  eta_list: [0.1]
+  gamma_list: [0.01]
+
+flh:
+  alpha_list: [0.1]
+  lambda_list: [0.3]
+  eta_list: [0.2]
+  gamma_list: [0.1]
+
+falcon:
+  # Table 5 prints beta = 1; the printed delay comes from beta = 0.2
+  p_list: [3]
+  beta_list: [0.2]
+
+kliep:
+  window_size_list: [50]
+  sigma_list: [0.6]
+
+mstat:
+  window_size_list: [50]
+  sigma_list: [1.2]

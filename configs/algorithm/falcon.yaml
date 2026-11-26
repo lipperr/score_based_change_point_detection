@@ -1,4 +1,8 @@
 _target_: algorithms.fast_contrastive_change_point.FALCON
-p: 1
+p: 3
 beta: 0.5
-design: "hermite" # design='multivariate'
+design: hermite  # hermite (univariate) or multivariate (linear; p is ignored)
+R: 10.0
+t_min: 20
+n_out_min: 0
+delta_max: 150

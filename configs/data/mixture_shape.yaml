@@ -1,0 +1,11 @@
+_target_: datasets.mixture.SymmetricGaussianMixture
+a_pre: 0.5
+a_post: 0.9
+seed: 20261016
+runs: 10
+calibration_runs: 10
+calibration_size: 150
+size: 300
+cps: 150
+dim: 1
+part: val
